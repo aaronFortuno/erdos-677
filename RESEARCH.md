@@ -1,6 +1,6 @@
 # Erdős 677 — quadern de recerca
 
-29 de desembre de 2026 · Dotze línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
+29 de desembre de 2026 · Tretze línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
 
 La [versió revisada de la prova i els experiments](https://github.com/aaronFortuno/erdos-677/tree/80c1d9161f4ce0e12db1040f5a4c7407f1135960) és pública. La revisió adversarial amb IA ha conclòs sense objeccions pendents. El 29 de desembre el formulari d’Erdős Problem a Day va rebutjar la tramesa per la quota diària. S’ha programat un sol reintent per al 30 de desembre. A data d’aquesta anotació no hi ha justificant de recepció ni veredicte extern.
 
@@ -507,3 +507,76 @@ Fins i tot prohibint hipotèticament totes les ternes alineades sense relació d
 Partint de les prohibicions que sí que hem demostrat, una via suficient per arribar a vuit seria completar les vint ternes del quart grup. En falten dotze per variant, tres de comunes. [remaining.mjs](remaining.mjs) imprimeix la llista de 21 proves pendents. Catorze són candidates al mateix procediment. Les altres set tenen relacions de producte, com $(3/2)\cdot2=3$. Començaria per aquesta identificant les dependències de les dues cadenes i els coeficients que cal ometre, seguint [DIAGONAL.md, §2](DIAGONAL.md). No podem extrapolar el rang de la terna $(3,5,15)$ a les altres sense aquesta comprovació.
 
 **La cota de vuit està pendent. La cota global continua sent 21** amb les exclusions finites externes detallades a [SEVEN.md](SEVEN.md). El control de centres artificials de [POLYNOMIAL.md, §5](POLYNOMIAL.md) segueix vigent per a les noves unions. L'argument local encara permet que els primers centres es trobin molt allunyats i fora de les proporcions estudiades.
+
+## Tretzena via. Les set ternes de producte i la cota de vuit
+
+**29 de desembre de 2026.** Hem completat les 21 ternes que faltaven a la dotzena via. La [demostració](EIGHT.md) estableix que, per a $N\ge2^{10^8}$, hi ha **com a màxim vuit** parells $0\le n$, $m\ge n+7$, $M(n,7)=M(m,7)$ amb $X=n+4$ dins $[N,N+N^{41/100}]$. La restricció només afecta el primer centre. El segon pot quedar fora de l'interval.
+
+La cota de vuit també s'aplica al total de cadascuna de les unions de [la nota anterior](ELEVEN.md), amb les mateixes condicions aritmètiques i les mateixes amplades $N^{2/5}$ i $N^{3/8}$. Això inclou els exemples de tres i de 3.200.001 intervals disjunts. L'amplada més gran, $N^{41/100}$, correspon a un sol interval.
+
+### Què ha canviat al quart grup
+
+Als tres primers grups ja en podíem triar dues com a màxim. Al quart, $\{3/2,3,6,4/3,12,*\}$, amb $*=2$ o 4, en podíem triar tres. Hi ha vint maneres de triar-ne tres. Vuit ja estaven prohibides i en faltaven dotze per variant. Tres de les dotze són comunes. Per això hem necessitat $12+12-3=21$ proves noves. Un cop demostrades, cada grup admet com a màxim dues etiquetes. La suma baixa de $2+2+2+3$ a $2+2+2+2=8$.
+
+Per a cada tria de $*$ hem revisat els 1.981 conjunts de nou etiquetes que passaven les 59 prohibicions anteriors. Cadascun conté exactament una de les dotze ternes noves aplicables.
+
+| Tria | Descartats per les ternes sense producte | Descartats per les ternes de producte | Restants de nou |
+|---|---:|---:|---:|
+| 2 | 1.314 | 667 | 0 |
+| 4 | 1.496 | 485 | 0 |
+
+### Com hem resolt l'obstacle algebraic
+
+Les catorze ternes sense producte funcionen amb el sistema de graus $(9,9,9)$. Per a les altres set hem escollit graus $(10,9,10)$ i ordres $9,5,2,0$ a les capes 12–15. El canvi de paritat fa que només puguem comptar de manera automàtica amb el màxim comú divisor de la segona parella. Les noves estimacions d'error donen marge suficient amb aquest únic divisor.
+
+La dificultat es veu en el primer exemple, $(3/2,2,3)$. Multiplicar primer per $3/2$ i després per 2 produeix el mateix factor que multiplicar directament per 3. Si invertim els dos primers passos, també. Quan imposem les equacions originals, aquestes dues maneres d'encadenar-les creen dependències entre les files de la matriu.
+
+Per a $(r,s,rs)$ hem adaptat les dues cadenes de [DIAGONAL.md](DIAGONAL.md). Dues equacions a la capa 9, dotze a la 10 i trenta a l'11 es recuperen perquè demanarien monomis de grau superior al disponible en les restriccions. Per a les tres últimes hem utilitzat els set zeros de $F$, quatre combinacions de signes i la derivada a l'origen al llarg de cada cadena. La tria de la tercera coordenada, $(\ell,m,k,a,b)=(6,0,5,6,1)$, fa aparèixer els factors $r^2$ i $s^{-1}$. La igualtat final és
+
+$$
+36(s^{-1}-sr^2)W=0.
+$$
+
+Com que $rs>1$, el factor de $W$ és diferent de zero. Per tant, les 47 equacions que traiem es dedueixen de les que mantenim quan imposem els zeros de les capes completes. Aquesta és la justificació algebraica que faltava. Els càlculs de rang modular només entren després.
+
+| Casos de la nova llista | Monomis | Condicions inicials | Equacions omeses | Rang comprovat mòdul 31 |
+|---|---:|---:|---:|---:|
+| 1–7 | 23.400 | 21.903 | 47 | 21.856 |
+| 8–21 | 17.576 | 17.444 | 0 | 17.444 |
+
+Les 21 matrius han donat rang complet després de les omissions justificades. El llindar és el mateix que a la dotzena via. Per a un sol interval el centre de Taylor és exactament $(1,1)$, cosa que estalvia el cost del trasllat. A l'exponent $41/100$ el marge més estret és de 95.844 bits en el cas de grau nou. Per a les unions, el marge més estret és de 91.540 bits.
+
+### Revisió, incidències i reproducció
+
+S'han executat les set matrius de producte i les catorze ordinàries en dues tandes. Després s'han repetit totes 21 amb el verificador definitiu en una sola execució i s'han confirmat tots els rangs. També s'ha repetit el cas 35 de la dotzena via mòdul 37. Les revisions adversarials amb IA han contrastat separadament la demostració, les matrius i els recomptes. La revisió del codi ha trobat una incompatibilitat amb l'antic experiment de grau cinc. Hem limitat el bloc d'omissions nou a la compilació que li correspon i s'han comprovat les dues variants antigues. El resultat negatiu d'aquell experiment continua vigent. La prova actual manté la capa 12 parcial i no necessita recuperar totes les equacions de grau cinc.
+
+La revisió ha comparat 672 sumes de comprovació de files per als dos primers 31 i 37 i ha confirmat que les 1.792 anteriors es mantenen. També ha provat l'eliminació sobre vuit casos de rang conegut. Els revisors no han repetit les grans eliminacions. No hi ha encara revisió humana externa.
+
+```sh
+node probe-chain.mjs
+node cover.mjs
+node eleven.mjs
+node eight.mjs
+node remaining.mjs
+pwsh -NoProfile -File ./VerifyEight.ps1 -PrimeMode 31
+```
+
+Per executar només les set ternes de producte en una sessió nova de PowerShell 7.6 de 64 bits, feu servir `./VerifyEight.ps1 -Case (1..7) -PrimeMode 31`. Les dades ordenades són a [eight-data.mjs](eight-data.mjs). La matriu més gran necessita uns 512 MB més la memòria de treball. Les verificacions de les ternes anteriors es detallen a [ELEVEN.md](ELEVEN.md).
+
+### Per què no n'hi haurà prou amb més ternes alineades
+
+Amb les 71 exclusions emprades per al recompte de cada variant, queden 3.037 conjunts de vuit etiquetes per variant. Són combinacions abstractes. Per a un sol interval, la prohibició addicional de $(3,5,15)$ de [DIAGONAL.md](DIAGONAL.md) en deixa 2.951 per variant. Fins i tot si prohibíssim totes les 152 ternes amb determinant nul mòdul set, encara en quedarien nou. Un exemple és
+
+$$
+\{5/4,15/4,5/2,6,6/5,12,20/3,60\}.
+$$
+
+En aquest exemple cap de les 56 ternes té determinant nul mòdul set. En conseqüència, aquesta família de prohibicions per si sola no permet baixar a set.
+
+Hem obtingut una altra condició necessària. **Si hi ha vuit coincidències**, quatre quocients diferents satisfan $r_1r_2=r_3r_4$ o $r_1r_2r_3=r_4$, amb totes les ternes d'aquests quatre independents mòdul set. El programa ho comprova sobre els dos conjunts de 3.037 possibilitats. El recompte independent ha partit de les 15.000 maneres de triar dos elements de cada grup i ha filtrat les 21 prohibicions que connecten grups diferents. Els dos procediments coincideixen. Les exclusions entre grups són importants. Si només apliquéssim les 50 ternes internes, encara quedarien 152 conjunts sense cap d'aquestes identitats per variant. Amb el filtre de 71 ternes, estudiar només els productes de dos contra dos deixaria encara 155 conjunts en una variant i 178 en l'altra.
+
+**Següent pas concret.** Començaria per $(5/4)(5/2)(6/5)=15/4$. És l'única identitat d'aquest tipus, amb totes les ternes independents, en un dels conjunts de vuit que encara admet el filtre. Cal estudiar les sis ordenacions dels tres primers factors com a cadenes i deduir-ne les equacions dependents abans de construir la matriu. No hem demostrat que aquesta quaterna sigui impossible.
+
+L'assaig directe de [eight.mjs](eight.mjs) amb quatre graus senars iguals i el patró de talls del §6 de la nota és massa gran. A grau 9 ja hi ha més condicions que monomis. El primer grau amb prou monomis per a aquest recompte brut és 33. Una matriu densa de 144.345.033 per 146.410.000 entrades, a un byte per entrada, ocuparia més de 21 petabytes. És un càlcul de dimensions. No hem construït aquesta matriu ni en deduïm cap resultat de rang.
+
+La conjectura general continua oberta. **El límit global de 21** manté les condicions sobre les exclusions finites externes de [SEVEN.md](SEVEN.md). No hem demostrat l'existència de cap coincidència.

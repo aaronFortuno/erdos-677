@@ -1,5 +1,6 @@
 // Scope of the triple method. No claim that untested triples are impossible.
 import assert from 'node:assert/strict';
+import {plan as fourth} from './eight-data.mjs';
 const ratios=[];
 for(let i=-2;i<=2;i++)for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){
   const e=[i,j,k];
@@ -115,12 +116,62 @@ for(const star of ['2','4']){
   console.log({star,hypotheticalMinimum:best,
     options:[...solutions].map(key=>key.split(',').map(Number).map(name).join(' | '))});
 
-  // A different, sufficient plan starting from the 59 proved exclusions.
+  // The actual completion using EIGHT.md, starting from 59 exclusions per choice.
   const last=maskOf(groups[3]);
   const pending=all.filter(t=>(last&t)===t && !proved.includes(t));
   assert.equal(pending.length,12);
   for(const t of pending)todo.set(name(t),productMasks.includes(t));
-  assert.equal(maxima([...proved,...pending]).best,8);
+  const added=fourth.map((triple,k)=>({k:k+1,triple}))
+    .filter(r=>r.triple.split(' ').every(t=>labels.some(z=>z.name===t)))
+    .map(r=>({index:r.k,mask:maskOf(r.triple)}));
+  assert.deepEqual(added.map(r=>r.mask).sort(),[...pending].sort());
+  for(const {index,mask} of added)assert.equal(productMasks.includes(mask),index<=7);
+  const oldNines=maxima(proved).sets;
+  const counts=added.map(({index,mask})=>[index,oldNines.filter(m=>(m&mask)===mask).length]);
+  assert.ok(oldNines.every(m=>added.filter(r=>(m&r.mask)===r.mask).length===1));
+  assert.ok(counts.every(([k,n])=>n>0));
+  const chains=counts.filter(([k])=>k<=7).reduce((a,[k,n])=>a+n,0);
+  assert.equal(chains,star==='2'?667:485);
+  const full=[...proved,...pending];
+  assert.equal(new Set(full).size,71);
+  const eights=maxima(full);
+  assert.deepEqual([eights.best,eights.sets.length],[8,3037]);
+  console.log({star,counts,chains,maximum:eights.best,survivors:eights.sets.length});
+  // Search for a four-label identity with all four subtriples independent.
+  // Choosing one side of the partition to exclude the last item avoids doubles.
+  const balanced=[],unbalanced=[];
+  for(let i=0;i<21;i++)for(let j=i+1;j<21;j++)for(let k=j+1;k<21;k++)for(let l=k+1;l<21;l++){
+    const m=(1<<i)|(1<<j)|(1<<k)|(1<<l);
+    if(all.some(t=>(t&m)===t))continue;
+    const ex=[i,j,k,l].map(x=>labels[x].e);
+    for(let b=1;b<8;b++){
+      if(![0,1,2].every(v=>ex.reduce((sum,e,z)=>sum+((b>>z)&1?1:-1)*e[v],0)===0))continue;
+      ([3,5,6].includes(b)?balanced:unbalanced).push(m);
+    }
+  }
+  const identities=[...balanced,...unbalanced];
+  assert.equal(new Set(identities).size,identities.length);
+  const meets=(m,list)=>list.some(t=>(t&m)===t);
+  const internal=maxima([...used,...pending]);
+  assert.equal(internal.best,8);
+  const diagonal=maskOf('3 5 15');
+  const single=eights.sets.filter(m=>(m&diagonal)!==diagonal);
+  assert.deepEqual([internal.sets.length,internal.sets.filter(m=>!meets(m,identities)).length,
+    single.length],[15000,152,2951]);
+  assert.ok(maxima(all).sets.every(m=>meets(m,balanced)));
+  console.log({star,internalOnly:internal.sets.length,addingDiagonalTo71:single.length});
+  const onlyOneSide=eights.sets.filter(m=>!meets(m,balanced));
+  assert.ok(onlyOneSide.every(m=>meets(m,unbalanced)));
+  const unique=eights.sets.filter(m=>identities.filter(t=>(t&m)===t).length===1);
+  assert.deepEqual([balanced.length,identities.length,onlyOneSide.length,unique.length],
+    star==='2'?[203,324,155,97]:[201,312,178,121]);
+  const model=maskOf('5/4 15/4 5/2 3 6/5 4/3 20/3 60');
+  assert.ok(unique.includes(model));
+  assert.deepEqual(identities.filter(t=>(model&t)===t),[maskOf('5/4 5/2 6/5 15/4')]);
+  const arc=maskOf('5/4 15/4 5/2 6 6/5 12 20/3 60');
+  assert.ok(eights.sets.includes(arc) && !meets(arc,all));
+  console.log({star,independentIdentities:identities.length,noBalanced:onlyOneSide.length,
+    uniqueIdentity:unique.length,arc:name(arc)});
   const witness=maskOf(star==='2'?'5/4 15/4 5/2 15/2 3 10/3 2 6 20/3':
                                    '5/4 15/4 3/2 5 15 10/3 6/5 6 4');
   assert.ok(optimistic.sets.includes(witness));
@@ -132,5 +183,4 @@ for(const star of ['2','4']){
 }
 assert.equal(todo.size,21);
 assert.equal([...todo.values()].filter(Boolean).length,7);
-console.log('Conditional plan for eight. No additional exclusions asserted.');
-for(const [triple,chain] of todo)console.log(chain?'product':'nonproduct',triple);
+console.log('Verified the 21 triples of EIGHT.md and the necessary four-label relations.');

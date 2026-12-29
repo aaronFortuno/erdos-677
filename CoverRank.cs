@@ -22,8 +22,8 @@ public static partial class DiagonalRank {
     static int[] cover;
     static int which;
     static int[] additionalSums;
-    // Use the same degree-nine map with the new primary data.
-    public static bool RunAdditional(int[] data,int[] checksums,bool useScalar){
+    // Product triples in EIGHT.md use the mixed-degree map with 47 proven omissions.
+    public static bool RunAdditional(int[] data,int[] checksums,bool useScalar,bool chain=false){
         Check(data.Length==6 && checksums.Length==16);
         Check(data[0]>0 && data[0]<P && data[1]>0 && data[1]<P && data[2]>0 && data[2]<P);
         Check(data[3]>=-3 && data[3]<=3 && data[4]>=-3 && data[4]<=3);
@@ -31,7 +31,7 @@ public static partial class DiagonalRank {
         cover=data;
         which=5;
         additionalSums=checksums;
-        try { return Run(9,9,9,1,useScalar); }
+        try { return chain ? Run(10,9,10,1,useScalar) : Run(9,9,9,1,useScalar); }
         finally { additionalSums=null; }
     }
     static int CoverPower(int a,int e){
@@ -55,6 +55,7 @@ public static partial class DiagonalRank {
     static void CoverCheck(byte[][] rows,int cols){
         int[] sample=which<5 ? new int[]{0,998,3382,5086,6370,9217,12123,15912,18901,20937,23870,25913,28551,30003,33142,35936}
             : new int[]{0,325,941,1957,2281,3575,4927,5763,6589,7361,8742,9988,11100,12005,14235,17575};
+        if(cols==21856)sample=new int[]{0,325,941,1957,2281,3575,4927,5763,6589,7361,11002,13889,14901,18760,20432,23399};
         int[][] sums={
             new int[]{633472912,526812089,892032578,716843626,669571772,854314254,957589092,9022982,948371486,331136823,558858869,678942141,184109384,24566580,331977787,951869446},
             new int[]{633472912,395614269,412070806,237022403,929879000,753720208,124729528,752451718,316045675,406456013,625493835,483450720,519353513,298296993,199141506,971761902},

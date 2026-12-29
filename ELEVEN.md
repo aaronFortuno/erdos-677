@@ -2,6 +2,8 @@
 
 **Erdős 677 · Research note for review · 29 December 2026**
 
+**Update.** [EIGHT.md](EIGHT.md) completes the plan in §5, lowers the bound to eight on the unions below and gives eight on a single interval of width $N^{41/100}$.
+
 ## Result
 
 Write $M(n,7)=\operatorname{lcm}(n+1,\ldots,n+7)$. For real $N\ge2^{10^8}$ there are **at most nine** integer pairs $0\le n$, $m\ge n+7$, $M(n,7)=M(m,7)$ with first centre $X=n+4$ in

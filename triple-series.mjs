@@ -10,17 +10,29 @@ function exponents(x,y){
   });
   assert.equal(x*y,1);return ans;
 }
-function monomials(degree){
+function monomials(degree,second=degree){
   const rows=[];
   for(let a=0;a<7;a++)for(let b=0;b<7;b++)for(let c=0;c<7;c++)
-  for(let u=0;u<=(degree-a)/2;u++)for(let v=0;v<=(degree-b)/2;v++)for(let w=0;w<=(degree-c)/2;w++)
+  for(let u=0;u<=(degree-a)/2;u++)for(let v=0;v<=(second-b)/2;v++)for(let w=0;w<=(degree-c)/2;w++)
     rows.push([a,b,c,u,v,w]);
   return rows;
 }
 const large=monomials(11),small=monomials(9);
 assert.equal(large.length,35937);
 assert.equal(small.length,17576);
-export function compute(prime,indices,cases,degreeNine=false){
+const mixed=monomials(10,9);
+assert.equal(mixed.length,23400);
+// Identify omitted coordinates by the two chain images, independently of
+// the C# offsets. Arguments of the predicate are (layer,l,m,a,b).
+export function skipChain(n,l,m,a,b){
+  if(n<9 || n>11)return false;
+  const i=seven(a+9-2*m-b), j=seven(b+10-2*l-a), d=29-2*n;
+  if(m===0 && l<7 && j===0 && i+b>d)return true;
+  if(l===0 && m<7 && i===0 && j+a>d)return true;
+  return n===11 && ((l===0 && m===2 && a===1 && (b===6||b===5)) ||
+                    (l===6 && m===0 && a===6 && b===1));
+}
+export function compute(prime,indices,cases,degreeNine=false,productCount=0){
   const mod=x=>((x%prime)+prime)%prime;
   function radical(ex){
     const rem=ex.map(seven);
@@ -59,9 +71,10 @@ export function compute(prime,indices,cases,degreeNine=false){
   }
   function power(a,k){let x=1;const l=prime-1;for(let i=0;i<(k%l+l)%l;i++)x=mod(x*a);return x}
   function sumsFor(spec,number){
-    const high=!degreeNine && number<5, rows=high?large:small;
-    const count=high?35868:17444, full=high?14:10;
-    const sample=high?bigSample:[0,325,941,1957,2281,3575,4927,5763,6589,7361,8742,9988,11100,12005,14235,17575];
+    const chain=number<productCount;
+    const high=!degreeNine && number<5, rows=chain?mixed:high?large:small;
+    const count=chain?21856:high?35868:17444, full=chain?11:high?14:10;
+    const sample=chain?[0,325,941,1957,2281,3575,4927,5763,6589,7361,11002,13889,14901,18760,20432,23399]:high?bigSample:[0,325,941,1957,2281,3575,4927,5763,6589,7361,8742,9988,11100,12005,14235,17575];
     const [a,b,c]=[0,2,4].map(i=>exponents(spec[i],spec[i+1]));
     const [r,s,m,t]=spec.slice(6);
     assert.deepEqual(c,exponents(m,t).map((x,i)=>7*x+r*a[i]+s*b[i]));
@@ -85,8 +98,8 @@ export function compute(prime,indices,cases,degreeNine=false){
     return sample.map(index=>{
       const [a,b,c,u,v,w]=rows[index];
       let hash=0,length=0;
-      for(let n=0;n<=(high?17:14);n++){
-        const cut=high?(n<=14?n:n===15?8:n===16?2:0):(n<=10?n:n===11?8:n===12?5:n===13?1:0);
+      for(let n=0;n<=(chain?15:high?17:14);n++){
+        const cut=chain?(n<=11?n:[9,5,2,0][n-12]):high?(n<=14?n:n===15?8:n===16?2:0):(n<=10?n:n===11?8:n===12?5:n===13?1:0);
         const out=new Int32Array(dim*(cut+1)*(cut+2)/2);
         for(let i=u;i<=n-v-w;i++)for(let j=v;j<=n-i-w;j++){
           const d=new Int32Array(dim);
@@ -103,8 +116,14 @@ export function compute(prime,indices,cases,degreeNine=false){
             if(z)for(let k=0;k<dim;k++)out[offset+k]+=z*d[k];
           }
         }
-        length+=out.length;
-        for(const x of out)hash=(hash*257+mod(x))%1000000007;
+        let offset=0;
+        for(let l=0;l<=cut;l++)for(let m=0;m<=cut-l;m++)for(let k=0;k<dim;k++){
+          const x=out[offset++];
+          if(chain && skipChain(n,l,m,Math.floor(k/7),k%7))continue;
+          length++;
+          hash=(hash*257+mod(x))%1000000007;
+        }
+        assert.equal(offset,out.length);
       }
       assert.equal(length,count);
       return hash;
@@ -112,4 +131,4 @@ export function compute(prime,indices,cases,degreeNine=false){
   }
   return indices.map(i=>sumsFor(cases[i-1],i-1));
 }
-export {large,small,primes,exponents};
+export {large,small,mixed,primes,exponents};

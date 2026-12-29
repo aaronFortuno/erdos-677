@@ -248,6 +248,16 @@ public static partial class DiagonalRank {
                 Check(!skip[origin+u]);skip[origin+u]=true;removed++;
             }
         }
+#if COVER
+        if(d1==10 && d2==9 && d3==10 && layer==11 && cut[layer]==layer){
+            // EIGHT.md: U=(0,2,1,6), V=(0,2,1,5), W=(6,0,6,1) in (l,m,a,b).
+            int origin=off[layer];
+            foreach(int u in new int[]{49*2+7+6,49*2+7+5,49*57+7*6+1}){
+                Check(!skip[origin+u]);skip[origin+u]=true;removed++;
+            }
+            Check(removed==47);
+        }
+#endif
         Note($"Chain and grid constraints removed: {removed}");
         var kept=new List<int>();
         for(int j=0;j<skip.Length;j++)if(!skip[j])kept.Add(j);
@@ -260,7 +270,8 @@ public static partial class DiagonalRank {
         for(int n=0;n<=L;n++){
 #if COVER
             int h=L==17 ? (n<=14?n:n==15?8:n==16?2:0)
-                        : (n<=10?n:n==11?8:n==12?5:n==13?1:0);
+                    : L==15 ? (n<=11?n:n==12?9:n==13?5:n==14?2:0)
+                            : (n<=10?n:n==11?8:n==12?5:n==13?1:0);
 #elif PROGRESSIONS
 #if KERNEL
 #if SHIFT
@@ -280,11 +291,19 @@ public static partial class DiagonalRank {
             off[n+1]=off[n]+49*(h+1)*(h+2)/2;
         }
 #if COVER
-        Check((P==31 || P==37) && d1==d2 && d2==d3);
-        Check((d1==11 && L==17 && off[L+1]==35868) ||
-              (d1==9 && L==14 && off[L+1]==17444));
-        int[] kept=new int[off[L+1]];
-        for(int j=0;j<kept.Length;j++)kept[j]=j;
+        Check(P==31 || P==37);
+        int[] kept;
+        if(L==15){
+            Check(d1==10 && d2==9 && d3==10 && off[L+1]==21903);
+            Check(cover[3]==1 && cover[4]==1 && cover[5]==1);
+            kept=Kept(off,cut,L,d1,d2,d3);
+        }else{
+            Check(d1==d2 && d2==d3);
+            Check((d1==11 && L==17 && off[L+1]==35868) ||
+                  (d1==9 && L==14 && off[L+1]==17444));
+            kept=new int[off[L+1]];
+            for(int j=0;j<kept.Length;j++)kept[j]=j;
+        }
 #elif PROGRESSIONS
 #if KERNEL
         // Append coefficients in the seven powers of B after specializing A.
@@ -356,7 +375,8 @@ public static partial class DiagonalRank {
         }
 #if COVER
         Check((total==35937 && cols==35868 && stride==35872) ||
-              (total==17576 && cols==17444 && stride==17456));
+              (total==17576 && cols==17444 && stride==17456) ||
+              (total==23400 && cols==21856 && stride==21856));
         Note($"p={P} cover, degrees {d1} {d2} {d3}, L={L}, {total} monomials, {cols} conditions");
 #elif PROGRESSIONS
         Note($"p={P} progressions, degrees {d1} {d2} {d3}, L={L}, {total} monomials, {cols} conditions");
