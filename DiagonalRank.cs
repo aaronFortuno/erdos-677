@@ -80,6 +80,14 @@ public static class DiagonalRank {
     }
     // Add A B to the destination mod P. A has four rows, B is packed.
     // All entries in [0,P-1]. The dot products are nonnegative and fit int32.
+    // Each signed byte is nonnegative. For P<=101 the two products
+    // accumulated in each int16 lane total at most 2*100^2 < 32767.
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    static Vector256<int> Dot4(Vector256<int> acc,Vector256<byte> x,Vector256<sbyte> y){
+        if(AvxVnni.IsSupported)return AvxVnni.MultiplyWideningAndAdd(acc,x,y);
+        var pairs=Avx2.MultiplyAddAdjacent(x,y);
+        return Avx2.Add(acc,Avx2.MultiplyAddAdjacent(pairs,Vector256.Create((short)1)));
+    }
     static unsafe void Four(byte* a0,byte* a1,byte* a2,byte* a3,byte* b,int k,int n,
                             byte* d0,byte* d1,byte* d2,byte* d3){
         int* buf=stackalloc int[64];
@@ -90,17 +98,17 @@ public static class DiagonalRank {
                 var x=Avx.LoadVector256((sbyte*)b);
                 var y=Avx.LoadVector256((sbyte*)(b+32));
                 var h=Vector256.Create(*(int*)(a0+r)).AsByte();
-                v00=AvxVnni.MultiplyWideningAndAdd(v00,h,x);
-                v01=AvxVnni.MultiplyWideningAndAdd(v01,h,y);
+                v00=Dot4(v00,h,x);
+                v01=Dot4(v01,h,y);
                 h=Vector256.Create(*(int*)(a1+r)).AsByte();
-                v10=AvxVnni.MultiplyWideningAndAdd(v10,h,x);
-                v11=AvxVnni.MultiplyWideningAndAdd(v11,h,y);
+                v10=Dot4(v10,h,x);
+                v11=Dot4(v11,h,y);
                 h=Vector256.Create(*(int*)(a2+r)).AsByte();
-                v20=AvxVnni.MultiplyWideningAndAdd(v20,h,x);
-                v21=AvxVnni.MultiplyWideningAndAdd(v21,h,y);
+                v20=Dot4(v20,h,x);
+                v21=Dot4(v21,h,y);
                 h=Vector256.Create(*(int*)(a3+r)).AsByte();
-                v30=AvxVnni.MultiplyWideningAndAdd(v30,h,x);
-                v31=AvxVnni.MultiplyWideningAndAdd(v31,h,y);
+                v30=Dot4(v30,h,x);
+                v31=Dot4(v31,h,y);
             }
             Avx.Store(buf,v00);Avx.Store(buf+8,v01);
             Avx.Store(buf+16,v10);Avx.Store(buf+24,v11);
@@ -117,7 +125,7 @@ public static class DiagonalRank {
     static unsafe void Update(byte[][] a, int start,int from,byte[] pack,int k,int n,
                               byte[][] dest,int to,int count){
         Check(start+count<=a.Length && start+count<=dest.Length && pack.Length==n*k);
-        bool fast=AvxVnni.IsSupported && !scalar;
+        bool fast=Avx2.IsSupported && !scalar;
         Parallel.For(0,(count+3)/4,Options,g=>{
             int i=start+4*g;
             if(fast && i+3<start+count){
@@ -247,7 +255,15 @@ public static class DiagonalRank {
         int[] off=new int[L+2],cut=new int[L+1];
         for(int n=0;n<=L;n++){
 #if PROGRESSIONS
+#if KERNEL
+#if ODD
+            int h=n<=17?n:n==18?17:n==19?7:0;
+#else
+            int h=n<=16?n:n==17?16:n==18?6:0;
+#endif
+#else
             int h=n<=16?n:n==17?14:n==18?5:0;
+#endif
 #else
             int h=Math.Min(n,weight*(L-n)/100);
 #endif
@@ -255,19 +271,57 @@ public static class DiagonalRank {
             off[n+1]=off[n]+49*(h+1)*(h+2)/2;
         }
 #if PROGRESSIONS
+#if KERNEL
+        // Append coefficients in the seven powers of B after specializing A.
+#if ODD
+        Check(P==11 && d1==13 && d2==13 && d3==13 && L==20);
+#else
+        Check(P==11 && d1==12 && d2==13 && d3==12 && L==19);
+#endif
+        var original=new List<int>();
+        var extra=new List<int>();
+        for(int n=0;n<=L;n++){
+            int q=off[n];
+            for(int i=0;i<=cut[n];i++)for(int j=0;j<=cut[n]-i;j++,q+=49){
+#if ODD
+                if((n==18 && i+j>15)||(n==19 && i+j>5))extra.Add(q);
+#else
+                if((n==17 && i+j>14)||(n==18 && i+j>5))extra.Add(q);
+#endif
+                else for(int t=0;t<49;t++)original.Add(q+t);
+            }
+            Check(q==off[n+1]);
+        }
+#if ODD
+        Check(original.Count==63602 && extra.Count==50);
+#else
+        Check(original.Count==54439 && extra.Count==40);
+#endif
+        int[] kept=original.ToArray();
+#else
         // Every coordinate must be retained for PROGRESSIONS.md.
         Check(d1==12 && d2==13 && d3==12 && L==19 && off[L+1]==54439);
         int[] kept=new int[off[L+1]];
         for(int j=0;j<kept.Length;j++)kept[j]=j;
+#endif
 #else
         int[] kept=Kept(off,cut,L,d1,d2,d3);
 #endif
         cols=kept.Length;
+#if KERNEL
+        cols+=7*extra.Count;
+#endif
         int stride=(cols+15)/16*16;
 #if PROGRESSIONS
+#if FOURTH
+        // A^7=2, B^7=4, C=B^2/A, C^7=8 in characteristic 11.
+        var A=Branch(2,L);var B=Branch(4,L);var C=Branch(8,L);
+        int inverseTwo=Inv(2);
+#else
         // A^7=4, B^7=3, C=B^2/A, C^7=5 in characteristic 11.
         var A=Branch(4,L);var B=Branch(3,L);var C=Branch(5,L);
         int inverseFour=Inv(4);
+#endif
 #else
         var A=Branch(3,L);var B=Branch(5,L);var C=Branch(15,L);
 #endif
@@ -280,7 +334,15 @@ public static class DiagonalRank {
         }
 #if PROGRESSIONS
         Note($"p={P} progressions, degrees {d1} {d2} {d3}, L={L}, {total} monomials, {cols} conditions");
+#if KERNEL
+#if ODD
+        Check(total==64000 && cols==63952 && stride==63952);
+#else
+        Check(total==54760 && cols==54719 && stride==54720);
+#endif
+#else
         Check(total==54760 && stride==54448);
+#endif
 #else
         Note($"p={P} degrees {d1} {d2} {d3}, L={L}, weight={weight}/100, {total} monomials, {cols} conditions");
         Check(total>=cols && (long)total*stride<1950000000L);
@@ -302,8 +364,13 @@ public static class DiagonalRank {
                     for(int h=0;h<7;h++)if(x[h]!=0)
                     for(int k=0;k<7;k++)if(y[k]!=0)
 #if PROGRESSIONS
+#if FOURTH
+                        tmp[7*((h+7-l)%7)+(k+2*l)%7]+=x[h]*y[k]*z[l]
+                            *(h<l?inverseTwo:1)*(k+2*l>=7?4:1)*(k+2*l>=14?4:1);
+#else
                         tmp[7*((h+7-l)%7)+(k+2*l)%7]+=x[h]*y[k]*z[l]
                             *(h<l?inverseFour:1)*(k+2*l>=7?3:1)*(k+2*l>=14?3:1);
+#endif
 #else
                         tmp[7*((h+l)%7)+(k+l)%7]+=x[h]*y[k]*z[l]*(h+l>=7?3:1)*(k+l>=7?5:1);
 #endif
@@ -352,6 +419,19 @@ public static class DiagonalRank {
                 }
                 var dst=rows[idx++]=new byte[stride];
                 for(int l=0;l<kept.Length;l++)dst[l]=row[kept[l]];
+#if KERNEL
+                int next=kept.Length;
+                foreach(int pos in extra)for(int j=0;j<7;j++){
+                    int z=0;
+#if FOURTH
+                    for(int i=6;i>=0;i--)z=(8*z+row[pos+7*i+j])%P;
+#else
+                    for(int i=6;i>=0;i--)z=(9*z+row[pos+7*i+j])%P;
+#endif
+                    dst[next++]=(byte)z;
+                }
+                Check(next==kept.Length+7*extra.Count);
+#endif
             }
             Check(idx==(ii+1<tasks.Count?tasks[ii+1].idx:total));
         });
@@ -359,7 +439,7 @@ public static class DiagonalRank {
     }
     public static bool Run(int d1,int d2,int d3,int weight,bool useScalar=false){
         clock.Restart(); scalar=useScalar;
-        Note("VNNI="+(AvxVnni.IsSupported && !scalar));
+        Note("VNNI="+(AvxVnni.IsSupported && !scalar)+", AVX2="+(Avx2.IsSupported && !scalar));
         var matrix=Matrix(d1,d2,d3,weight,out int cols);
         Note("Matrix ready.");
         bool ok=Full(matrix,cols);
