@@ -1,6 +1,6 @@
 # Erdős 677 — quadern de recerca
 
-29 de desembre de 2026 · Dinou línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
+29 de desembre de 2026 · Vint línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
 
 La [versió revisada de la prova i els experiments](https://github.com/aaronFortuno/erdos-677/tree/80c1d9161f4ce0e12db1040f5a4c7407f1135960) és pública. La revisió adversarial amb IA ha conclòs sense objeccions pendents. El 29 de desembre el formulari d’Erdős Problem a Day va rebutjar la tramesa per la quota diària. S’ha programat un sol reintent per al 30 de desembre. A data d’aquesta anotació no hi ha justificant de recepció ni veredicte extern.
 
@@ -1061,3 +1061,13 @@ A l'ordre dotze provarem d'acoblar set grups abans d'imposar totes les anul·lac
 A l'ordre onze queda una altra pregunta ben delimitada. Per decidir si la capa 47 ja és suficient, cal provar que alguna de les 58 formes lineals es pot definir en característica zero o trobar un certificat de rang racional complet en aquesta capa. Repetir la mateixa agrupació a 72.661 no pot millorar el resultat.
 
 La cota local de vuit coincidències a l'amplada $N^{41/100}$ es manté. La conjectura general continua oberta.
+
+## Vintena via. Les dues quaternes i els grups acoblats
+
+### Tancament de l'ordre onze
+
+Hem recuperat el registre complet de la segona quaterna. La comprovació havia acabat abans de perdre's la connexió. L'última matriu té rang 35.670 sobre 35.728 columnes. Totes les 75.026 files sense agrupar donen zero en aplicar-hi les 58 formes lineals. Les tres famílies amb exponents passius $(9,10)$ arriben successivament a 40, 54 i 58 direccions noves. Coincideixen també les 22 aportacions individuals i les quinze unions de dues famílies amb les de la primera quaterna.
+
+Per tant, **a les dues quaternes tenim rang racional complet de 246.960 a l'ordre onze començant a la capa 46**. La [prova actualitzada](DUAL.md) inclou tots dos casos. Queda obert si la 47 ja és suficient. La revisió independent ha comprovat els registres, el signe, les arrels, l'ordre de les comprovacions i els guanys. També ha llegit el fitxer desat de 8.289.140 bytes i ha verificat les 3.364 entrades de la matriu identitat de les coordenades lliures. No ha repetit l'eliminació gran.
+
+El pas següent és l'assaig acoblat de la parella $(1,2)$ amb exponents $(11,10)$ definit al final de la dinovena via. Cal quantificar quantes direccions noves queden després de descomptar les que ja teníem a la capa 47.

@@ -4,7 +4,7 @@
 
 ## Result
 
-For the ordered example $(5/4,5/2,6/5,15/4)$ of [LAYERS.md](LAYERS.md), put $J=J_{11}=B_7 D^4$. The rational ranks now satisfy
+For the two ordered examples in [LAYERS.md](LAYERS.md), put $J=J_{11}=B_7 D^4$. The rational ranks now satisfy
 $$
  \dim_{\mathbb Q} J(W_{46})=246960,\qquad
  246902\le \dim_{\mathbb Q} J(W_{47})\le246960.
@@ -15,7 +15,7 @@ By [FORMAL-JETS.md](FORMAL-JETS.md), after restriction of scalars the projection
 
 ### Rank gains
 
-For this example the following table records the rank gained by each family separately over the compressed space $V$ of §1, always in reduction. Passive indices are in increasing order and $E=50-x-y$. Each input count and prefix rank is per passive root choice. Variable indices start at one.
+For both examples the following table records the rank gained by each family separately over the compressed space $V$ of §1, always in reduction. Passive indices are in increasing order and $E=50-x-y$. Each input count and prefix rank is per passive root choice. Variable indices start at one.
 
 | Active indices | Passive exponents $(x,y)$ | Drops $n$ | $E$ | Inputs | Exact and reduced prefix rank | Gain |
 |---|---|---:|---:|---:|---:|---:|
@@ -29,13 +29,11 @@ For this example the following table records the rank gained by each family sepa
 Among the four-drop families take $(1,2),(1,3),(1,4)$ in that order with passive exponents $(9,10)$. The successive cumulative gains are 40, 54 and 58. These three gains are checked again using just the unswapped four-drop families. Swapping the passive exponents in any one of these families adds nothing once its original version has been included in this order. The three original tests at $(10,10)$ alone would have missed this completion. The five-drop results provide further checks.
 
 In fact two four-drop families suffice. Use the following six samples in order,
-$
+$$
  (1,2),(1,3),(1,4)\text{ at }(9,10),\qquad
  (2,3),(2,4),(3,4)\text{ at }(8,10).
-$
+$$
 For two distinct samples the joint gain is 58 if both are in the second triple or if the two active pairs are disjoint. In every other case the joint gain is 54. For example, $(2,3)$ and $(2,4)$ together suffice, as do $(1,2)$ and $(3,4)$. The gain spaces for $(1,2)$ and $(1,3)$ each have dimension 40, intersect in dimension 26 and together give exactly the 54-dimensional gain space for $(2,3)$, by the three pairwise ranks. This describes the reduction at this prime.
-
-The second example $(6,12,6/5,60)$ has the same compressed rank and the 58 vectors were generated. Its final dual check is **pending verification** after loss of the local connection. The explicit gains in the driver are checks to be tested for that case. No full rational rank is asserted here for it.
 
 ## 1. Recovering a full annihilator
 
@@ -112,7 +110,7 @@ pwsh -NoProfile -File ./VerifyJetRank.ps1 -Stage Twelve
 if ($LASTEXITCODE) {throw 'Prefix check failed'}
 pwsh -NoProfile -File ./VerifyJetRank.ps1 -Stage Ceilings -Threads 2
 if ($LASTEXITCODE) {throw 'Control check failed'}
-foreach ($case in 'Product') {
+foreach ($case in 'Product','Balanced') {
     $file = "../jet11-$case.bin"
     pwsh -NoProfile -File ./VerifyJetRank.ps1 -Case $case -Stage Full -Threads 8 -SaveDual $file
     if ($LASTEXITCODE) {throw 'Rank check failed'}
@@ -121,4 +119,4 @@ foreach ($case in 'Product') {
 }
 ~~~
 
-To test the pending second case use `Balanced` in place of `Product`. The full step repeats the large elimination of [JET-RANK.md](JET-RANK.md). The dual step regenerates the sparse stack and checks the file against it. It can be repeated without the large elimination.
+The full step repeats the large elimination of [JET-RANK.md](JET-RANK.md). The dual step regenerates the sparse stack and checks the file against it. It can be repeated without the large elimination.
