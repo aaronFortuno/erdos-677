@@ -2,6 +2,8 @@
 
 29 de desembre de 2026 · Resultat parcial per a revisió externa. La conjectura general continua oberta.
 
+La [versió revisada de la prova i els experiments](https://github.com/aaronFortuno/erdos-677/tree/80c1d9161f4ce0e12db1040f5a4c7407f1135960) és pública. La revisió adversarial amb IA ha conclòs sense objeccions pendents. El 29 de desembre el formulari d’Erdős Problem a Day va rebutjar la tramesa per la quota diària. S’ha programat un sol reintent per al 30 de desembre. A data d’aquesta anotació no hi ha justificant de recepció ni veredicte extern.
+
 ## Pregunta i tria
 
 Per a enters n ≥ 0, k ≥ 1, posem M(n,k) = mcm(n+1,…,n+k). Si m ≥ n+k, és sempre M(m,k) diferent de M(n,k)? L'enunciat de [Bloom](https://www.erdosproblems.com/677) s'ha contrastat a través de la [transcripció](https://erdosproblemaday.com/problem/677) i de [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/677.lean). La pàgina de Bloom no era accessible directament. He comprovat els dos articles originals d’Erdős de 1979, [Mathematics Magazine, p. 67](https://www.renyi.hu/~p_erdos/1979-22.pdf) i [Acta, p. 78](https://www.renyi.hu/~p_erdos/1979-23.pdf#page=8).
