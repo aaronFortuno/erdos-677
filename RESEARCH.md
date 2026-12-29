@@ -1,6 +1,6 @@
 # Erdős 677 — quadern de recerca
 
-29 de desembre de 2026 · Onze línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
+29 de desembre de 2026 · Dotze línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
 
 La [versió revisada de la prova i els experiments](https://github.com/aaronFortuno/erdos-677/tree/80c1d9161f4ce0e12db1040f5a4c7407f1135960) és pública. La revisió adversarial amb IA ha conclòs sense objeccions pendents. El 29 de desembre el formulari d’Erdős Problem a Day va rebutjar la tramesa per la quota diària. S’ha programat un sol reintent per al 30 de desembre. A data d’aquesta anotació no hi ha justificant de recepció ni veredicte extern.
 
@@ -452,3 +452,58 @@ El control negatiu `pwsh -NoProfile -File ./VerifyCover.ps1 -Case 6 -Control31` 
 Hi ha també un límit combinatori a aquesta estratègia. Fins i tot prohibint hipotèticament totes les ternes alineades en què cap dels tres quocients és el producte dels altres dos, encara quedarien conjunts de nou etiquetes. Per arribar a vuit amb aquest mètode caldria afrontar les relacions de producte que generen les cadenes de [DIAGONAL.md](DIAGONAL.md), o bé introduir altres restriccions.
 
 **El màxim global continua sent 21** amb les exclusions finites externes de [SEVEN.md](SEVEN.md). No hem demostrat que existeixi cap coincidència. El [control de centres artificials](POLYNOMIAL.md) segueix vigent amb les noves amplades. Per avançar globalment cal controlar també punts que no s'acostin a les proporcions tractades.
+
+## Dotzena via. De dotze a nou en intervals més amples
+
+**29 de desembre de 2026.** La [nota amb la demostració](ELEVEN.md) estudia les coincidències de mínim comú múltiple entre blocs disjunts de set enters, comptant cada parell de blocs una sola vegada. En concret, per a $N\ge2^{10^8}$ hi ha **com a màxim nou parells** amb primer centre $X=n+4$ dins $[N,N+N^{2/5}]$. El segon centre $Y=m+4$ pot ser fora de l'interval. La cota anterior era dotze a l'amplada $N^{3/8}$.
+
+### Les catorze ternes i els dos passos addicionals
+
+El pla anterior s'ha provat amb graus $(9,9,9)$ i ordres $8,5,1,0$ a les capes 11–14. Cada matriu té 17.444 condicions i 17.576 monomis. Els catorze primers casos han donat rang 17.444 mòdul 31. Dels 1.868 conjunts de dotze etiquetes inicials, després de cada terna en queden
+
+$$
+1413,\ 1057,\ 729,\ 503,\ 295,\ 207,\ 152,\ 97,\ 61,\ 37,\ 20,\ 9,\ 2,\ 0.
+$$
+
+Hem passat a dues tandes de tretze matrius més. D'aquestes, vint-i-cinc han donat rang complet mòdul 37. Els índexs de la taula són els de [les dades de les ternes noves](eleven-data.mjs), començant per 1. Sempre fem servir les vint exclusions anteriors de [COVER.md](COVER.md). Els resultats són els mateixos per a cadascuna de les dues tries de 2 o 4.
+
+| Ternes noves utilitzades | Mida màxima compatible | Conjunts d'aquesta mida |
+|---|---:|---:|
+| Cap | 12 | 1.868 |
+| 1–14 | 11 | 731 |
+| 1–25 i 27 | 11 | 2 |
+| 1–25, 27 i 35 | 10 | 768 |
+| 1–25 i 27–40 | 9 | 1.981 |
+
+Els recomptes són de combinacions d'etiquetes. No són exemples de coincidències. El cas 26, $(6/5,6,30)$, ha fallat al panell de la posició 5.760 mòdul 37 amb 382 pivots de 384, i a la posició 1.536 mòdul 31 amb 377. Aquestes fallades no decideixen el rang sobre els racionals. Hem descartat la terna de tots els recomptes provats. Les dues combinacions d'onze que haurien quedat després de la segona tanda contenen $(5/3,10/3,6/5)$. És el cas 35, que hem tornat a executar per separat amb rang complet mòdul 37.
+
+### Per què nou
+
+La demostració final es pot seguir sense enumerar els subconjunts. Les 21 etiquetes es reparteixen en grups de 5, 5, 5 i 6. Als tres primers grups hem prohibit totes les maneres de triar-ne tres. Així en podem prendre com a màxim dues de cadascun. Al quart, $(3/2,3,6)$ i $(4/3,12,*)$ són dues ternes prohibides, on $*$ és 2 o 4. Si tenim dues etiquetes de la primera terna, tant $4/3$ com 12 queden eliminades. Si en tenim com a màxim una, la segona terna només en pot aportar dues. Són $2+2+2+3=9$. Per a cada tria de $*$ n'hi ha prou amb 14 ternes anteriors i 24 de noves. La taula del §1 de la nota les identifica una per una.
+
+### Millores de l'amplada i de les unions
+
+Hem refet l'argument del màxim comú divisor amb $N_0=4999$ i $s_0=710$. Això dona $\gcd(X,Y)>X^{71/500}$ per a qualsevol dels quocients admesos. Per al grau nou, fins a l'ordre 14, n'hi ha prou amb $7^{\lfloor n/3\rfloor}$ per eliminar els denominadors en 7 de la sèrie normalitzada. La norma de cada columna té en compte quantes potències ja aporta el seu monomi. Així estalviem com a mínim 726.654 bits en l'estimació dels determinants. Finalment, per traslladar un coeficient de Taylor d'ordre $j$ només queden $n-j$ potències del centre. El cost ponderat baixa de 39.200 a 23.912. El marge més ajustat a l'amplada $N^{2/5}$ és de 91.540 bits al llindar inicial.
+
+La cota de nou s'aplica al conjunt de tots els intervals permesos en una mateixa unió. Els inicis són $dN/D$, amb $D\le d<2D$, $D$ coprimer amb 12.617 i $d^2\equiv D^2\pmod{12617}$. Per a l'amplada $N^{2/5}$ demanem $2D\le N^{1/10000000}$. El valor $D=345$ dona tres inicis ja al llindar, amb $d=345,469,678$. Per a $N^{3/8}$ n'hi ha prou amb $2D\le N^{1/3000000}$. Ara podem agafar $D=400000\cdot12617+1$ i comptar **3.200.001 intervals disjunts** de cop. Tenen grans espais entre ells.
+
+### Comprovacions, revisió i reproducció
+
+S'han executat les eliminacions modulars completes en tres tandes i s'han contrastat setze files de cada càlcul amb una segona construcció de les sèries. Les revisions adversarials amb IA han reproduït els recomptes per altres recorreguts, han contrastat les identitats algebraiques i han comprovat els denominadors, els marges i la prova dels quatre grups. Una revisió ha detectat que la comprovació de desbordament de la convolució encara feia servir el màxim antic de 26. L'hem canviat pel màxim real de cada primer, 30 o 32. L'estimació corregida cap en un enter de 32 bits. Els revisors no han repetit les grans eliminacions. No hi ha encara revisió humana externa.
+
+```sh
+node cover.mjs
+node eleven.mjs
+node remaining.mjs
+pwsh -NoProfile -File ./VerifyEleven.ps1
+```
+
+La darrera ordre executa les 39 matrius noves utilitzables en un procés nou de PowerShell 7.6 de 64 bits. Per repetir el control fallit per separat cal afegir `-Case 26`. Les ordres dels rangs anteriors són a [COVER.md](COVER.md) i [KERNEL.md](KERNEL.md).
+
+### El límit de nou i el pas següent
+
+Fins i tot prohibint hipotèticament totes les ternes alineades sense relació de producte, encara quedarien 24 conjunts de nou en la variant del 2 i 16 en la del 4. En aquest escenari, per cobrir-los amb ternes de producte en calen almenys quatre i dues, respectivament. Són experiments combinatoris condicionals.
+
+Partint de les prohibicions que sí que hem demostrat, una via suficient per arribar a vuit seria completar les vint ternes del quart grup. En falten dotze per variant, tres de comunes. [remaining.mjs](remaining.mjs) imprimeix la llista de 21 proves pendents. Catorze són candidates al mateix procediment. Les altres set tenen relacions de producte, com $(3/2)\cdot2=3$. Començaria per aquesta identificant les dependències de les dues cadenes i els coeficients que cal ometre, seguint [DIAGONAL.md, §2](DIAGONAL.md). No podem extrapolar el rang de la terna $(3,5,15)$ a les altres sense aquesta comprovació.
+
+**La cota de vuit està pendent. La cota global continua sent 21** amb les exclusions finites externes detallades a [SEVEN.md](SEVEN.md). El control de centres artificials de [POLYNOMIAL.md, §5](POLYNOMIAL.md) segueix vigent per a les noves unions. L'argument local encara permet que els primers centres es trobin molt allunyats i fora de les proporcions estudiades.

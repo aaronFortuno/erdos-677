@@ -21,6 +21,19 @@ public static partial class DiagonalRank {
     };
     static int[] cover;
     static int which;
+    static int[] additionalSums;
+    // Use the same degree-nine map with the new primary data.
+    public static bool RunAdditional(int[] data,int[] checksums,bool useScalar){
+        Check(data.Length==6 && checksums.Length==16);
+        Check(data[0]>0 && data[0]<P && data[1]>0 && data[1]<P && data[2]>0 && data[2]<P);
+        Check(data[3]>=-3 && data[3]<=3 && data[4]>=-3 && data[4]<=3);
+        Check(data[5]>0 && data[5]<P);
+        cover=data;
+        which=5;
+        additionalSums=checksums;
+        try { return Run(9,9,9,1,useScalar); }
+        finally { additionalSums=null; }
+    }
     static int CoverPower(int a,int e){
         if(e<0)return CoverPower(Inv(a),-e);
         int x=1;
@@ -66,9 +79,9 @@ public static partial class DiagonalRank {
         for(int j=0;j<sample.Length;j++){
             long h=0;
             for(int i=0;i<cols;i++)h=(h*257+rows[sample[j]][i])%1000000007;
-            Check(h==sums[which][j],$"Cover row {sample[j]} mismatch: {h}");
+            Check(h==(additionalSums??sums[which])[j],$"Cover row {sample[j]} mismatch: {h}");
         }
-        Note($"Matched {sample.Length} row checksums from cover.mjs.");
+        Note($"Matched {sample.Length} row checksums from triple-series.mjs.");
     }
     public static bool RunCover(int index,bool useScalar){
         Check(index>=1 && index<=triples.Length);

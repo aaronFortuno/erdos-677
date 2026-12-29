@@ -2,6 +2,8 @@
 
 **Erdős 677 · Research note for review · 29 December 2026**
 
+[ELEVEN.md](ELEVEN.md) strengthens the shorter-interval result below to nine, including the allowed unions, and extends the width to $N^{2/5}$.
+
 ## Statement
 
 Let $M(n,7)$ be the least common multiple of $n+1,\ldots,n+7$. If $N\ge2^{10^8}$, at most **14** integer pairs $0\le n$, $m\ge n+7$, $M(n,7)=M(m,7)$ have first centre $X=n+4$ in
