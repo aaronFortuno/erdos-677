@@ -1,6 +1,6 @@
 # Erdős 677 — quadern de recerca
 
-29 de desembre de 2026 · Quinze línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
+29 de desembre de 2026 · Setze línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
 
 La [versió revisada de la prova i els experiments](https://github.com/aaronFortuno/erdos-677/tree/80c1d9161f4ce0e12db1040f5a4c7407f1135960) és pública. La revisió adversarial amb IA ha conclòs sense objeccions pendents. El 29 de desembre el formulari d’Erdős Problem a Day va rebutjar la tramesa per la quota diària. S’ha programat un sol reintent per al 30 de desembre. A data d’aquesta anotació no hi ha justificant de recepció ni veredicte extern.
 
@@ -734,3 +734,71 @@ Dues revisions adversarials amb IA han contrastat separadament els arguments i l
 Començar amb $(5/4,5/2,6/5,15/4)$ i generar la família ampliada de 187.173 vectors de [TENTH.md, §4](TENTH.md) mantenint les correccions de cada índex. Per fer reproduïble la tria, es pot escollir el primer representant admissible en ordre lexicogràfic per a cada classe de la capa 49 que cal cancel·lar. Comprovar que les capes 48 i 49 s'anul·len abans de projectar a 50. Després cal calcular el rang sobre els racionals de les 172.872 sortides de l'ordre deu, començant pels blocs que admeten tots els multiplicadors. Si el rang és insuficient, quedaran altres combinacions de la mateixa capa i les capes anteriors per estudiar.
 
 **Abast.** El pas de 8 a 7 a l'amplada $N^{41/100}$ continua obert. Es manté la cota local de tres dels intervals curts de [FOUR-AFFINE.md](FOUR-AFFINE.md) i la cota global de 21 sota les hipòtesis externes de [SEVEN.md](SEVEN.md).
+
+## Setzena via. Rang racional complet de l'ordre deu
+
+**29 de desembre de 2026.** Hem resolt el test pendent de la quinzena via per a les dues quaternes de prova. La família de 187.173 vectors de la capa 50 cobreix totes les 172.872 coordenades després de projectar a l'ordre deu. La [demostració i el certificat de rang](TENTH-RANK.md) parteixen de la construcció de [TENTH.md, §4](TENTH.md) amb les correccions triades en ordre lexicogràfic.
+
+| Quaterna ordenada | Rang racional | Dimensió del nucli en aquesta família |
+|---|---:|---:|
+| $(5/4,5/2,6/5,15/4)$ | 172.872 | 14.301 |
+| $(6,12,6/5,60)$ | 172.872 | 14.301 |
+
+En termes planers, podem prescriure qualsevol combinació de valors de sortida i sempre hi ha alguna combinació de les entrades que la produeix. Diverses entrades poden donar el mateix resultat. La diferència entre dues entrades que produeixen la mateixa sortida pertany a un espai de dimensió 14.301. Aquesta xifra no representa un estalvi d'equacions. Les equacions que volíem comprovar són independents.
+
+### Què ha permès acabar el càlcul
+
+Primer hem reconstruït els 136.178 vectors directes, les 14.427 primeres diferències i les 36.568 segones diferències. Per a cada signe hem inclòs 53.488 termes de correcció per anul·lar la capa 49. Hem comprovat també el coeficient que cada correcció deixa a la capa 50. Ometre'l hauria alterat el problema.
+
+La simplificació consisteix a introduir una forma lineal $\Lambda(t)=\sum s_i c_i t_i$, on $c_i=2(\alpha_i^{-2}-1)$ i els signes provenen de la identitat de productes. Molts dels vectors es poden escriure com un monomi multiplicat per $\Lambda$ o $\Lambda^2$, després de restar termes que ja tenim entre els vectors directes. Hi ha una explicació algebraica. Si a cada costat de la identitat multipliquem les sortides $Y_i$ i completem amb les entrades $X_i$ de l'altre costat, la diferència dels dos productes perd el seu terme principal. En dividir pel producte de les quatre entrades, el primer terme que queda és un múltiple de $\Lambda$. El quadrat produeix la cancel·lació doble.
+
+El primer intent de substituir directament tots els vectors per aquestes formes deixa 5.187 segones diferències amb errors que el test de suport directe no absorbeix. Les hem deixat fora del certificat reduït. Amb els 181.986 vectors restants ha estat suficient. La revisió independent ha proposat una segona manera de generar-los mitjançant intervals d'exponents. Els dos procediments coincideixen exactament en els 837 grups de cada signe. La prova explica també per què funciona la tria de representants de les correccions.
+
+### De 172.872 a 24.094 coordenades pendents
+
+L'operador projectat és $J_{10}=B_6 D^4$. Hi ha 84 coeficients per punt, sis punts i 343 coordenades racionals per element de $K$. Com a l'ordre nou, una única especialització mòdul 72.661 permet triar una base candidata sobre el cos dels radicals. Hem comprovat la inversibilitat de la mateixa base a les 343 especialitzacions. Després hem desfet la transformada per recuperar les restriccions racionals de cada multiplicador.
+
+Dels 504 grups de la base, 255 admeten tots els multiplicadors. Entre tots 504 aporten 148.778 coordenades. Ens en falten 24.094. De les 33.208 columnes suplementàries hem pres les primeres 24.576. La transposada de la matriu del quocient, de 24.576 files per 24.094 columnes, ha donat 24.094 pivots en els dos exemples.
+
+$$
+148778+24094=172872,\qquad 187173-172872=14301.
+$$
+
+La matriu rectangular inicial hauria tingut 32.356.970.856 entrades. La matriu reduïda en té 592.134.144. Amb enters de 32 bits i dues columnes de farciment ocupa uns 2,37 GB, a més de les taules auxiliars. L'eliminació per blocs conserva exactament els enters abans de reduir-los. El certificat utilitza un menor no nul en un cos finit, que implica el mateix límit inferior sobre els racionals. No hi ha cap decisió de rang basada en una tolerància numèrica.
+
+### Què implica per a l'objectiu de baixar de vuit a set
+
+En aquests dos exemples, les identitats que només fan servir les dades de Taylor de les sis cadenes fins a l'ordre deu, amb les anul·lacions anteriors, no permeten recuperar cap condició central. Les capes 49 i 50 juntes no havien estat suficients. La 48 completa la imatge. Això evita descomptar condicions que cal conservar. No determina el rang de la matriu auxiliar sencera.
+
+La verificació racional afecta aquestes dues quaternes. Per a les 2.790 ordenacions mantenim el resultat sobre l'espai generat amb coeficients a $K$ de la quinzena via. La cota de vuit a l'amplada $N^{41/100}$ i l'abast de les cotes anteriors no canvien.
+
+### Primera exploració de l'ordre onze
+
+La [nota sobre l'ordre onze](ORDER-ELEVEN.md) estudia les mateixes dues quaternes. L'objectiu passa a 720 coordenades sobre $K$, equivalents a 246.960 sobre els racionals. Hem demostrat aquests rangs de l'espai generat sobre $K$.
+
+| Capes d'inici admeses | Rang sobre $K$ | Dèficit sobre $K$ |
+|---|---:|---:|
+| 50 | 555 | 165 |
+| 49 i 50 | 632 | 88 |
+| 48 a 50 | 710 | 10 |
+| 47 a 50 | 720 | 0 |
+
+La cònica continua donant informació. A les capes 50 i 49 hem identificat explícitament cinc i sis direccions del nucli, respectivament, que expliquen els rangs corresponents juntament amb els menors calculats. A la 48, fins i tot admetent totes les cancel·lacions, el màxim és 710. A la 47, les terceres diferències porten el rang a 716. Per arribar a 720 hem utilitzat el terme cúbic del desenvolupament original i hem anul·lat el terme quadràtic en una de les parelles.
+
+A diferència de l'ordre deu, a l'onze encara no disposem de prou entrades racionals explícites. N'hem afegit 8.071 amb el cub de la diferència de productes i 10.290 amb la segona construcció de la capa 47. Juntament amb les 187.173 anteriors, sumen 205.534 vectors independents abans de projectar. A aquesta llista li falten com a mínim 41.426 entrades. Això no demostra que l'espai complet sigui insuficient.
+
+### Reproducció i revisió
+
+```powershell
+node tenth-family.mjs
+pwsh -NoProfile -File ./VerifyTenth.ps1 -Threads 7
+node order-eleven.mjs
+```
+
+Les opcions `-Stage Basis` i `-Stage Split` permeten comprovar les etapes prèvies sense reservar la matriu gran. Per al resultat racional cal l'execució completa. `-Case Product` i `-Case Balanced` separen les dues quaternes. Durant la revisió hem detectat i corregit una distinció entre majúscules i minúscules que podia fer que una petició de comprovació breu executés el càlcul complet.
+
+Les revisions adversarials amb IA han reconstruït totes dues llistes de 181.986 classes per una via independent, contrastat 12.096 entrades projectades i comprovat les transformades, els desplaçaments i l'eliminació per blocs amb intercanvis de files i un cas dependent. No s'han repetit independentment les dues eliminacions grans completes. A l'ordre onze una altra eliminació, mòdul 65.537 i amb una fórmula diferent, ha reproduït la seqüència de cinc rangs en els dos exemples. No hi ha encara revisió humana externa.
+
+### Pas següent concret
+
+Abans de preparar una matriu racional a l'ordre onze, cal ampliar l'espai d'entrades. Per a la primera quaterna, construir una matriu dispersa que agrupi els monomis que comencen a 47, 48, 49 o 50 per índex i classe del radical. Cal conservar els termes fins a grau tres de la sèrie de cada branca. Si $P$ dona les capes 47 a 49 i $Q$ dona la 50, la dimensió exacta disponible és el rang de la matriu apilada de $P$ i $Q$ menys el rang de $P$. Una cota inferior modular de cadascun dels dos rangs per separat no justificaria la resta sobre els racionals. El primer objectiu és obtenir vectors nous amb anul·lacions anteriors exactes i comprovar la seva independència mòdul un primer, o trobar una cota superior que obligui a incorporar la capa 46.

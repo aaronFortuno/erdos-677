@@ -22,7 +22,7 @@ For every allowed ordered quadruple we obtain the following **dimensions of the 
 | $J_{10}(W_{49})$ | 494 | 10 |
 | $J_{10}(W_{48})$ | 504 | 0 |
 
-For rational rank the target is $504\cdot343=172872$. Direct inputs provide at most 136,178. We prove that $W_{49}$ still provides at most 163,583. Before projection we construct 187,173 independent rational inputs in $W_{48}$. The rational rank with $W_{48}$ is open in this note. In particular, treating the first two deficits as recoverable equations would overlook the possible contributions of earlier layers.
+For rational rank the target is $504\cdot343=172872$. Direct inputs provide at most 136,178. We prove that $W_{49}$ still provides at most 163,583. Before projection we construct 187,173 independent rational inputs in $W_{48}$. [TENTH-RANK.md](TENTH-RANK.md) proves rational surjectivity for both test examples. In particular, treating the first two deficits as recoverable equations would overlook the possible contributions of earlier layers.
 
 ## 1. Upper bounds using the conic
 
@@ -89,7 +89,7 @@ The gap of at least 9,289 concerns the truncation at 49, even when allowing all 
 
 ## 4. Enough independent inputs before projection
 
-We can go further on the input side. We give an explicit first family of **185,801 rationally independent vectors in $W_{48}$**, including the 136,178 direct ones. This exceeds the target 172,872. The rank of the projected family remains to be determined.
+We can go further on the input side. We give an explicit first family of **185,801 rationally independent vectors in $W_{48}$**, including the 136,178 direct ones. This exceeds the target 172,872. We next enlarge this family by including ties.
 
 Fix a starting index and a distinguished pair $j$. Start with $e_j=0$ and choose the other exponents. Move on the residue line of §3, scaling its direction so that $e_j$ runs through $0,\ldots,t-1$ for $t=2$ or 3. Use representatives in $0,\ldots,6$, allowing wraparound. We keep the line segment only if all exponents along it are allowed. Each other coordinate moves by $1$ or $-1$ modulo seven, so the number of initial choices there is
 
@@ -131,7 +131,7 @@ $$
 \dim_{\mathbb Q}W_{48}\ge150605+12649+12187+11732=187173.
 $$
 
-To certify rational surjectivity one could now project this independent family, choosing one permitted representative for each of the two radical classes used in each clean-up. A failure on this family would still leave other cancellations to test.
+The [rational calculation](TENTH-RANK.md) uses this enlarged family and the lexicographically first representative for each of the two radical classes in each clean-up. For both examples the rank is 172,872. For a separate higher-order calculation see [ORDER-ELEVEN.md](ORDER-ELEVEN.md).
 
 ## Reproduction
 

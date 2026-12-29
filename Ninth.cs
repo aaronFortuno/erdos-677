@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using System.Runtime.Intrinsics;
 using System.Runtime.Intrinsics.X86;
 
-public static class Ninth {
+public static partial class Ninth {
     const int P=72661, D=343, N=336, Free=216, Extra=44;
     const int Width=N+Extra;
     static readonly Stopwatch watch=new Stopwatch();
