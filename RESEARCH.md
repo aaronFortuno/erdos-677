@@ -1,6 +1,6 @@
 # Erdős 677 — quadern de recerca
 
-29 de desembre de 2026 · Catorze línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
+29 de desembre de 2026 · Quinze línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
 
 La [versió revisada de la prova i els experiments](https://github.com/aaronFortuno/erdos-677/tree/80c1d9161f4ce0e12db1040f5a4c7407f1135960) és pública. La revisió adversarial amb IA ha conclòs sense objeccions pendents. El 29 de desembre el formulari d’Erdős Problem a Day va rebutjar la tramesa per la quota diària. S’ha programat un sol reintent per al 30 de desembre. A data d’aquesta anotació no hi ha justificant de recepció ni veredicte extern.
 
@@ -667,3 +667,70 @@ A l'ordre nou, la projecció de la nota té 336 coordenades sobre el cos dels ra
 Començaria per $(5/4,5/2,6/5,15/4)$. Cal calcular el rang de la projecció d'ordre nou amb els 216 multiplicadors lliures, passar al quocient per la seva imatge i afegir-hi les coordenades parcials de les altres 344 posicions. Si encara falta rang, caldrà comprovar quines combinacions de monomis que comencen abans de la capa 50 poden anul·lar les capes anteriors i aportar les direccions que falten. Un dèficit en aquesta primera prova tot sol no demostraria cap estalvi.
 
 **La cota de vuit es manté a l'amplada gran.** No hem exclòs les quaternes en tot aquest rang. La cota global continua sent 21 sota les hipòtesis externes de [SEVEN.md](SEVEN.md). Les proves locals no les necessiten. El control de centres artificials de [POLYNOMIAL.md, §5](POLYNOMIAL.md) s'ha actualitzat per incloure les noves unions.
+
+## Quinzena via. La cònica i les cancel·lacions entre capes
+
+**29 de desembre de 2026.** Hem resolt la qüestió d'independència de l'ordre nou per a les dues quaternes de prova. La resposta depèn de si admetem les cancel·lacions de la capa anterior. Hem avançat també a l'ordre deu, on cal retrocedir una capa més.
+
+### Què hem verificat a l'ordre nou
+
+Mantenim els graus $(31,32,32,32)$ i la primera capa parcial $n=50$. Per als quatre quocients estudiem alhora les sis cadenes. A cada cadena, de les derivades fins a l'ordre nou en queden 56 combinacions que comparteixen informació amb els coeficients centrals. Això dona $6\cdot56=336$ coordenades sobre el cos $K$ dels radicals, cadascuna equivalent a 343 coordenades racionals. La [prova completa d'aquest càlcul](NINTH.md) explica també per què la interpolació de l'ordre vuit encara funciona amb l'ordre nou.
+
+| Quaterna ordenada | Rang racional només amb la capa 50 | Incorporant la capa 49 | Objectiu |
+|---|---:|---:|---:|
+| $(5/4,5/2,6/5,15/4)$ | 114.905 | 115.248 | 115.248 |
+| $(6,12,6/5,60)$ | 114.905 | 115.248 | 115.248 |
+
+La pregunta era si les 136.178 dimensions disponibles cobrien les 115.248 sortides. **Per si soles, no.** La projecció perd 343 dimensions de sortida i té un nucli de dimensió 21.273 entre les entrades. Les entrades eren independents abans de projectar-les. Després de projectar-les ens importa la independència de les files, perquè volem poder prescriure totes les sortides.
+
+### L'origen exacte del dèficit
+
+El primer indici va ser el mateix rang 335 sobre 336 en els dos patrons, tant mòdul 101 com mòdul 10.007. Una baixada de rang modular no demostra una dependència sobre els racionals. Hem buscat la causa en les equacions.
+
+Invertint les coordenades, els sis punts de les cadenes són en un mateix pla i en una mateixa cònica llisa. Les dues equacions apareixen sumant les diferències entre els extrems successius de cada cadena, primer amb els quadrats i després amb les quartes potències. En els monomis que comencen a 50, després de treure un factor comú, la projecció actua sobre formes de grau 17. Sobre la cònica només disposen de 35 coeficients independents. Els sis punts, en canvi, demanen sis dades cadascun al llarg de la corba. D'aquí surt la condició que faltava, perquè $6\cdot6=36$.
+
+### Com recuperem la direcció que faltava
+
+A la capa 49 prenem l'índex $(15,12,11,11)$. Dues combinacions de monomis poden donar-hi valors oposats. La suma s'anul·la en aquesta capa com exigeix el sistema, però a la 50 deixa un terme que els monomis directes no podien donar, amb índex $(16,12,11,11)$. Les altres tres contribucions s'eliminen amb monomis directes. Podem triar qualsevol multiplicador de $K$ per al nou terme.
+
+Hem demostrat que aquesta nova direcció queda fora de l'espai anterior per a les **2.790 quaternes ordenades**. El rang sobre $K$ passa de 335 a 336 en totes, i la família afegida aporta exactament 343 dimensions racionals noves a cadascuna. El rang racional de partida s'ha determinat completament per a les dues quaternes de la taula. Per a la resta encara no sabem si s'arriba a 115.248.
+
+Això resol un possible parany. Si haguéssim descomptat les 343 condicions a partir dels termes directes, hauríem ignorat polinomis que satisfan totes les anul·lacions anteriors. **En els dos exemples, aquests tests fins a l'ordre nou no permeten eliminar cap equació central per si sols.** No afirmem que totes les equacions centrals siguin independents sobre l'espai real de polinomis auxiliars.
+
+### Com hem certificat el rang racional
+
+Hem escollit el primer 72.661, on tenim les set arrels de cadascun dels tres radicals. Per comprovar el rang sobre $K$ ens serveix una especialització amb determinant no nul. Per certificar el rang racional hem treballat amb les 343 especialitzacions alhora. Una transformada inversa sobre els tres exponents mòdul set retorna les coordenades que havíem de mantenir separades.
+
+En les dues quaternes, 335 monomis directes ben triats aporten 106.855 dimensions racionals. En falten 8.050 per arribar a 114.905. N'hem triat 44 més i hem projectat els seus 9.303 multiplicadors admesos sobre aquestes 8.050 coordenades pendents. La matriu resultant té rang 8.050 en tots dos casos. La versió densa que treballem ocupa uns 600 MB. No hem construït ni la matriu rectangular original d'aquest test ni la gran matriu auxiliar de quatre quocients.
+
+### Un pas més enllà, l'ordre deu
+
+La [nota de l'ordre deu](TENTH.md) estudia les mateixes 2.790 quaternes. Ara la projecció té 504 coordenades sobre $K$, equivalents a 172.872 sobre els racionals. La cònica ens permet comptar també què passa en les direccions transversals. Hem obtingut els rangs següents per a totes les quaternes.
+
+| Capes d'inici admeses abans de cancel·lar | Rang de l'espai generat sobre $K$ | Dèficit sobre $K$ |
+|---|---:|---:|
+| 50 | 484 | 20 |
+| 49 i 50 | 494 | 10 |
+| 48, 49 i 50 | 504 | 0 |
+
+A la capa 48 hem pogut combinar tres termes amb pesos $1,-2,1$ i cancel·lar la resta de la contribució a 49. Això torna a aportar direccions abans inaccessibles. Els càlculs sobre $K$ permeten multiplicadors que en l'argument racional cal justificar un a un.
+
+Sobre els racionals, fins i tot admetent totes les cancel·lacions des de 49, hi ha **com a màxim 163.583 dimensions**. En faltarien almenys 9.289. En incorporar 48 hem construït una família de 185.801 vectors racionals independents **abans de projectar**. Són 136.178 de directes, 14.427 de primeres diferències i 11.732 de segones diferències per cadascuna de les tres parelles de grau parell. En la revisió hem pogut admetre també els empats triant sempre el primer índex admissible. Això hi afegeix 1.372 vectors i porta el total a **187.173**. El recompte supera l'objectiu, però l'experiència de l'ordre nou mostra per què cal verificar el rang de la imatge.
+
+### Reproducció i revisió
+
+```powershell
+node four-boxes.mjs
+node tenth-counts.mjs
+pwsh -NoProfile -File ./VerifyNinth.ps1
+```
+
+El verificador admet les opcions `-Case Field`, `-Case Product`, `-Case Balanced` i `-Case Ten` per separar els càlculs. La versió completa comprova les dues orientacions i les dues projeccions.
+
+Dues revisions adversarials amb IA han contrastat separadament els arguments i la implementació. S'han reproduït els 2.790 rangs de l'ordre nou i les dues eliminacions racionals amb una fórmula alternativa per a les entrades, unes altres arrels, una altra transformada inversa i una altra eliminació. A l'ordre deu s'han revisat els límits de dimensió, la construcció de les columnes i els recomptes. La comparació independent de la matriu generada ha comprovat 848.064 entrades entre els dos ordres i els dos exemples. No s'ha repetit de manera independent tota l'eliminació de les 2.790 quaternes a l'ordre deu. No hi ha encara revisió humana externa.
+
+### Pas següent concret
+
+Començar amb $(5/4,5/2,6/5,15/4)$ i generar la família ampliada de 187.173 vectors de [TENTH.md, §4](TENTH.md) mantenint les correccions de cada índex. Per fer reproduïble la tria, es pot escollir el primer representant admissible en ordre lexicogràfic per a cada classe de la capa 49 que cal cancel·lar. Comprovar que les capes 48 i 49 s'anul·len abans de projectar a 50. Després cal calcular el rang sobre els racionals de les 172.872 sortides de l'ordre deu, començant pels blocs que admeten tots els multiplicadors. Si el rang és insuficient, quedaran altres combinacions de la mateixa capa i les capes anteriors per estudiar.
+
+**Abast.** El pas de 8 a 7 a l'amplada $N^{41/100}$ continua obert. Es manté la cota local de tres dels intervals curts de [FOUR-AFFINE.md](FOUR-AFFINE.md) i la cota global de 21 sota les hipòtesis externes de [SEVEN.md](SEVEN.md).

@@ -2,6 +2,8 @@
 
 **Erdős 677 · Length seven · Research note for review · 29 December 2026**
 
+**Update.** [NINTH.md](NINTH.md) answers the rank question at the end of this note for both test cases. [TENTH.md](TENTH.md) extends the field calculations to the next order.
+
 ## 1. Which tests can help?
 
 Use the polynomial space, field $K$ and six chain points of [FOUR-CHAINS.md, §§1–3](FOUR-CHAINS.md). Take $(d_1,d_2,d_3,d_4)=(31,32,32,32)$, with the orientations as there. At $n=50$ the prescription in §5 of that note uses $h=46$ for both margins, with $g=27$. In the chart $t_4=1$ the retained data are the Taylor coefficients of $H=H_{50}$ through total order 46 at $p=(1,1,1)$. A jet of order $k$ at a point means all Taylor coefficients through total order $k$ there.
@@ -108,7 +110,7 @@ $$
 
 when $\beta_i\le\ell_i$ for all $i$, and zero otherwise. This follows by applying the radial formula in §3 at $x=q+y$, putting $s=1+u$ and extracting the coefficient of $y^\beta$.
 
-Run `node four-jets.mjs` for the finite check. The calculation does not build the large polynomial matrix. The first untested order is nine. The map $B_5(TH)$ then has $6\binom83=336$ outputs, so the 216 monomials alone would no longer suffice. This does not imply an actual saving.
+Run `node four-jets.mjs` for the finite check. The calculation does not build the large polynomial matrix. The next order is nine. The map $B_5(TH)$ then has $6\binom83=336$ outputs, so the 216 monomials alone would no longer suffice. This does not imply an actual saving.
 
 A count for the next experiment is available with `node four-boxes.mjs`. There are 560 choices of the nonnegative $b_i$ with the required parities and sum 27. The corresponding 292,418 monomials starting at layer 50 span 136,178 rational coordinates there. Indeed for each index the number is exactly the number of distinct triples
 
@@ -117,4 +119,4 @@ $$
 \qquad 0\le e_i\le\min(6,b_i).
 $$
 
-The 344 indices omitted from (3) contribute 62,090 of these rational dimensions. Thus there are enough input dimensions for the prospective $336\cdot343=115248$ outputs. Surjectivity on this larger space has not been tested.
+The 344 indices omitted from (3) contribute 62,090 of these rational dimensions. Thus there are enough input dimensions for the prospective $336\cdot343=115248$ outputs. [NINTH.md](NINTH.md) proves that the direct space falls short, then uses a cancellation from the previous layer.
