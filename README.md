@@ -1,14 +1,24 @@
 # Shared primes of disjoint intervals
 
-**A partial result on [Erdős problem 677](https://erdosproblemaday.com/problem/677)** · 29 December 2026
+**Two partial results on [Erdős problem 677](https://erdosproblemaday.com/problem/677)** · 29 December 2026
 
 Research project initiated by Aarón Fortuño. AI-assisted research draft for external review. The unrestricted conjecture remains open.
 
-[Read the proof](PROOF.md) · [Run the checks](check.mjs) · [Sample output](sample.txt) · [Research log in Catalan](RESEARCH.md)
+[First proof](PROOF.md) · [Density theorem](DENSITY.md) · [Density checks](density.mjs) · [Run the checks](check.mjs) · [Sample output](sample.txt) · [Research log in Catalan](RESEARCH.md)
 
 For a block of $k$ successive positive integers starting after $n$, write $M(n,k)$ for its least common multiple. Erdős asked if two disjoint blocks of the same length can have equal LCMs.
 
-## What the proof gives
+## Almost every starting point, all lengths at once
+
+The [second note](DENSITY.md) bounds the number of integers $0\le n\le X$ for which **any** disjoint later block of equal or greater length can have the same LCM as a block starting at $n+1$. The upper bound is
+
+$$
+O\left(\frac{X}{\log X\,\log\log X}\right).
+$$
+
+Thus outside one set of density zero every length works simultaneously. No explicit finite percentage follows. The proof uses rational spacing, a variance bound for prime powers and a count on strictly concave curves. It is independent of the exponential-sum argument below.
+
+## A height bound for every starting point in range
 
 Write $L=\log k$ and $Z=\exp(L^{3/2}/(1000\sqrt{\log L}))$. For all sufficiently large $k$, whenever $0\le n\le Z$, $m\ge n+k$ and $\ell\ge k$, we get
 
@@ -38,6 +48,8 @@ Run `node check.mjs` with Node.js 20 or later from the repository directory. The
 - A constructed example shows why testing one fixed collection of primes cannot settle the unrestricted problem.
 - The larger illustration uses $m=6k^2$ and the shorter band $(kL,kL^2]$ for speed. It reports log-weight ratios using floating point. These small sizes lie outside the asserted asymptotic guarantee. No experiment is used to infer a theorem.
 
+Run `node density.mjs` to check the second note. It tests product defects and concavity, rational spacing and LCM coverage on 14,976 block pairs, and covariance on 720 choices of two prime powers and a window length. Finite tests use small integer cutoffs to produce shared factors. A separate floating-point illustration measures the variation of the truncated sum at $X=4{,}000{,}000$.
+
 ## Contribution and limits
 
-Aarón Fortuño initiated the research and requested an independent critical check before submission. OpenAI Codex (GPT-6) selected the problem, searched the literature, developed and wrote the argument and code, and ran the experiments. A separate GPT-6 agent reviewed the proof adversarially and suggested the unrestricted-later-start corollary. The mathematical tools and antecedents are credited in the proof. Neither human peer review nor a proof-assistant verification is claimed. No claim of priority is made.
+Aarón Fortuño initiated the research and requested an independent critical check before submission. OpenAI Codex (GPT-6) selected the problem, searched the literature, developed and wrote the argument and code, and ran the experiments. A separate GPT-6 agent reviewed the proof adversarially and suggested the unrestricted-later-start corollary. Two further independent GPT-6 reviews checked the density theorem, including one fresh review of its final argument. The mathematical tools and antecedents are credited in the notes. Neither human peer review nor a proof-assistant verification is claimed. No claim of priority is made.
