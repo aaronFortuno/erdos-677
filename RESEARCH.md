@@ -1,6 +1,6 @@
 # Erdős 677 — quadern de recerca
 
-29 de desembre de 2026 · Quatre resultats parcials i una nota de mètode per a revisió externa. La conjectura general continua oberta.
+29 de desembre de 2026 · Cinc línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
 
 La [versió revisada de la prova i els experiments](https://github.com/aaronFortuno/erdos-677/tree/80c1d9161f4ce0e12db1040f5a4c7407f1135960) és pública. La revisió adversarial amb IA ha conclòs sense objeccions pendents. El 29 de desembre el formulari d’Erdős Problem a Day va rebutjar la tramesa per la quota diària. S’ha programat un sol reintent per al 30 de desembre. A data d’aquesta anotació no hi ha justificant de recepció ni veredicte extern.
 
@@ -156,4 +156,43 @@ La revisió adversarial amb IA ha comprovat els graus, les multiplicitats, l’a
 
 **Què hem après.** Amb un sol punt no ens serveix substituir el segon per aquestes dues aproximacions i cancel·lar tots els termes per sota del pes previst. L’enter que volíem fer menor que 1 en valor absolut ja és zero per construcció. La prova depèn de la racionalitat dels coeficients, necessària per transportar les cancel·lacions a les set branques conjugades. Això delimita aquest mètode. Encara cal una manera d’excloure una coincidència aïllada.
 
-**Pas següent concret.** Tornar al recompte de set termes amb tres quocients alhora. Provar primer $3,5,15$, per als quals $\sqrt[7]{15}=\sqrt[7]{3}\sqrt[7]{5}$. Així el grup és disjunt del parell $2,4$ ja estudiat. El cos conjunt té dimensió com a màxim 49. En el model de graus iguals $d=23$ i pesos iguals de la secció 3 de [SEVEN.md](SEVEN.md), hi ha $75^3=421\,875$ monomis i com a màxim $49\binom{38}{3}=413\,364$ equacions per als índexs de suma fins a 35. Això deixa espai per anul·lar coeficients, però no justifica que puguem prescriure'n un de no nul. Primer cal estudiar el rang de la projecció al grau 35 explotant l’estructura de producte, sense construir la matriu densa. Després caldria cobrir pesos diferents i centres molt allunyats. Només si es cobrissin tots els casos es podria reduir el 21.
+**Pla a l’inici de la cinquena via.** Tornar al recompte de set termes amb tres quocients alhora. Provar primer $3,5,15$, per als quals $\sqrt[7]{15}=\sqrt[7]{3}\sqrt[7]{5}$. Així el grup és disjunt del parell $2,4$ ja estudiat. El cos conjunt té dimensió com a màxim 49. En el model de graus iguals $d=23$ i pesos iguals de la secció 3 de [SEVEN.md](SEVEN.md), hi ha $75^3=421\,875$ monomis i com a màxim $49\binom{38}{3}=413\,364$ equacions per als índexs de suma fins a 35. Això deixa espai per anul·lar coeficients, però no justifica que puguem prescriure'n un de no nul. Primer cal estudiar el rang de la projecció al grau 35 explotant l’estructura de producte, sense construir la matriu densa. Després caldria cobrir pesos diferents i centres molt allunyats. Només si es cobrissin tots els casos es podria reduir el 21.
+
+## Cinquena via. Els quocients 3, 5 i 15
+
+**Resultat d’aquesta iteració.** Hem demostrat restriccions conjuntes sobre les mides de tres possibles coincidències. La cota global continua sent 21. Les demostracions de [TRIPLES.md](TRIPLES.md) i [AFFINE.md](AFFINE.md) tracten punts enters de les corbes. Els recomptes també fan servir la unicitat i l’exclusió conjunta del 2 i el 4 de [SEVEN.md](SEVEN.md).
+
+El centre del primer bloc de set és $X=n+4$ i el del segon és $Y=m+4$. La corba associada a un quocient $r$ ve donada per $F(Y)=rF(X)$, on $F(X)$ multiplica els set enters centrats en $X$. Per passar a 20 n’hi hauria prou de descartar que hi hagués simultàniament un punt per a cadascun dels tres quocients, encara que fossin tres parelles de blocs del tot diferents.
+
+### Dues escales diferents
+
+- **Distància en nombres enters.** Si $T$ és el menor dels tres primers centres i $T\ge 2^{100\,000\,000}$, el més gran ha de superar $T+T^{1/40000}$. A l’extrem inferior, la separació exigida supera $2^{2500}$ unitats. Com a fracció de $T$ és minúscula. La prova més general també cobreix centres que segueixin tres expressions afins d’un mateix enter amb coeficients petits.
+- **Distància en logaritmes.** Ordenem $h_i=\log_2 X_i$. Si $h_1\ge2^{40}$, no es poden donar alhora $h_2\ge65536h_1$ i $h_3\ge1024h_2$. Aquest llindar és superior al de les cerques finites reportades. Quan $h_1\ge10^8$, també hi ha d’haver una relació lineal aproximada amb coeficients enters entre els tres logaritmes. La desigualtat (1) de TRIPLES.md explicita els límits dels coeficients i de l’error. Pot ser poc restrictiva a prop del llindar.
+
+### Per què funcionen aquestes proves
+
+1. **El primer terme que sobreviu.** L’assaig amb grau 23 deixa 8.511 incògnites més que equacions. No sabem si podem imposar el valor d’un coeficient concret de grau total 35. Hem canviat els graus segons les mides i hem acotat on pot aparèixer el primer terme que no s’anul·la. Si no hi hagués cap altre terme de pes prou proper, el primer dominaria la suma. En deduïm la relació aproximada.
+2. **Punts molt allunyats.** Un polinomi auxiliar hauria de tenir moltes derivades nul·les en les dues primeres variables. Un wronskià amb derivades mixtes elimina el tercer punt i dos wronskians d’una variable donen cotes de multiplicitat incompatibles. Fer el primer determinant sobre les constants evita introduir denominadors dependents del primer punt.
+3. **Punts molt propers.** El mètode de Runge aprofita que a l’infinit només calen 49 coordenades racionals, mentre que sobre un paràmetre afí variable les arrels permeten 343 combinacions independents. Les permutacions de les arrels al voltant dels punts de ramificació justifiquen aquesta independència. Un recompte amb 3.430 monomis i 931 condicions produeix un enter de valor absolut menor que 1. La norma polinòmica impedeix que s’anul·li per a un paràmetre massa gran.
+
+### De tres quocients a tots els candidats
+
+Els exponents del 2, el 3 i el 5 de cada quocient permeten representar els candidats com a punts del pla projectiu sobre set elements. El 2 i el 4 hi comparteixen posició. Hi ha 152 grups de tres punts alineats i les proves s’apliquen a cadascun d’aquests grups. En qualsevol intent d’arribar a 21 calen almenys 13 vectors de coeficients independents per a les relacions aproximades. Si tots utilitzen les tres coordenades, en calen almenys 19. La independència es refereix als vectors de coeficients. Els errors de les relacions entre els logaritmes continuen sent presents.
+
+Per a qualsevol $N\ge 2^{100\,000\,000}$, prenguem intervals $[N,N+N^{1/40000}]$ de primers centres. Cadascun pot tenir un inici diferent.
+
+| Nombre d’intervals | Màxim de coincidències en la unió |
+|---:|---:|
+| 1 | 8 |
+| 2 | 15 |
+| 3 | 19 |
+
+Per tant, si hi hagués 20 o 21 coincidències grans, caldrien almenys quatre intervals d’aquest tipus per cobrir-les. En canvi, en escala logarítmica n’hi ha prou amb nou intervals molt més amples $[u,65536u)$ per cobrir les 21 alçades. Són afirmacions compatibles. Les cotes locals no requereixen reproduir els càlculs externs per sota del llindar. Per al recompte global sobre tots els inicis mantenim la dependència dels treballs de Julsgaard o Cheung Wang descrita en la tercera via.
+
+### Controls, revisió i límit de l’argument
+
+Executeu `node triples.mjs`. El programa verifica marges amb aritmètica entera, contrasta dues enumeracions dels subconjunts sense tres punts alineats, calcula les unions i comprova les constants de la prova afí. Els recomptes en les dues opcions, conservant el 2 o el 4, coincideixen. Les quatre revisions adversarials amb IA han cobert el terme inicial, les multiplicitats, l’extensió projectiva i l’argument de Runge. S’ha corregit un factor 100 sobrer en un test de la mida del sistema triangular. La desigualtat corregida dona un quocient inferior a 0,891, per sota de 0,90. L’observació d’un revisor sobre els subconjunts de vuit elements ha motivat el recompte de les unions. Ni la revisió amb IA ni els controls substitueixen una revisió matemàtica externa.
+
+**Bloqueig comprovat.** La família de centres enters $L^2+iL$, amb $0\le i\le20$ i $L$ prou gran, supera alhora les condicions necessàries de mida dels dos textos. Ho justifiquem al final d’AFFINE.md. No hi ha cap segon centre $Y$ construït en aquest control. Això mostra que, si ens quedem només amb aquestes desigualtats, no podem descartar el 21.
+
+**Pas següent concret.** Per als quocients 3, 5 i 15, estudiar les cancel·lacions quan diversos pesos gairebé coincideixen. Normalitzar per $X_1$ i mantenir les dues proporcions $X_1^2/X_2^2$ i $X_1^2/X_3^2$ en els coeficients principals. Primer cal determinar si els polinomis homogenis del primer grau supervivent tenen algun zero comú positiu a prop de $(1,1)$. Un certificat d’absència de zeros i una cota efectiva del mínim permetrien cobrir una zona que s’escapa de la prova afí. En preparar-lo caldrà conservar els coeficients de les branques de les corbes que s’han perdut en passar només a desigualtats de mides.
