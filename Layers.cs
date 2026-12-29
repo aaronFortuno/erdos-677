@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 
-public sealed class Layers {
+public sealed partial class Layers {
     const int Radix=24, Unit=343, Span=Radix*Radix*Radix*Unit;
     static readonly int[] stride={Radix*Radix*Unit,Radix*Unit,Unit,0};
     // [w^j] C_k(X(Z))/Z^k for w=Z^(-2)/7. See LAYERS.md.
@@ -131,10 +131,8 @@ public sealed class Layers {
             Fill(i+1,level,pos+stride[i]*start[i]);
         }
     }
-    int Run(int s,int end,HashSet<int> omitKeys=null){
-        Check((s==1||s==-1)&&(end==49||end==50));
-        sign=s;depth=end-47;omit=omitKeys;
-        int d=depth,rank=0;
+    void Init(int s){
+        sign=s;
         int[] num=s==1?new[]{5,5,6}:new[]{6,12,6};
         int[] den=s==1?new[]{4,2,5}:new[]{1,1,5};
         // x=24+v. This is (num*den)^4 times r^floor(v/7).
@@ -146,6 +144,12 @@ public sealed class Layers {
             key3[x,y,z]=((x+4)%7*7+(y+4)%7)*7+(z+4)%7;
             mul3[x,y,z]=Scale(0,x)*Scale(1,y)*Scale(2,z);
         }
+    }
+    int Run(int s,int end,HashSet<int> omitKeys=null){
+        Check((s==1||s==-1)&&(end==49||end==50));
+        sign=s;depth=end-47;omit=omitKeys;
+        int d=depth,rank=0;
+        Init(s);
         piv=new Item[(d+1)*Span][];
         for(int level=d;level>=0;level--){
             limit=level==0&&end==50?45:0;

@@ -194,3 +194,21 @@ const extra=49*(3*(169-92)+6*(52-18)+3*(108-52)+6*(11-4)+3*10+3);
 assert.equal(extra,33222);
 assert.equal(339570-286258-extra,20090);
 console.log({extra,upper:286258+extra,deficit:339570-286258-extra});
+
+// Ordinary active prefixes for the coupled selector test. The shorter
+// prefix drops the last active equation group and keeps the same starts.
+if(process.argv.includes('--coupled')){
+    const {readFileSync}=await import('node:fs');
+    const source=readFileSync(new URL('./Coupled.cs',import.meta.url),'utf8');
+    const tail=source.split('int[][] tail={')[1].split('};')[0];
+    const actual=[...tail.matchAll(/new int\[\]\{([^}]+)\}/g)].map(m=>m[1].split(',').map(BigInt));
+    assert.deepEqual(actual,table.slice(0,10));
+    for(const sign of [1,-1])for(let i=0;i<3;i++)for(let j=i+1;j<4;j++){
+        if(i===0)assert.equal(exact(sign,i,j,11,11,4).rank,231);
+        for(const [sum,full,short] of (i===0?[[19,224,175],[20,259,203]]:[[18,210,168],[19,245,196]])){
+            assert.equal(exact(sign,i,j,sum,0,5).rank,full);
+            assert.equal(exact(sign,i,j,sum+1,0,4).rank,short);
+            console.log({sign,active:[i+1,j+1],sum,full,short});
+        }
+    }
+}

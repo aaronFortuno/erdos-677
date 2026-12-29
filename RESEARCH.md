@@ -1071,3 +1071,41 @@ Hem recuperat el registre complet de la segona quaterna. La comprovació havia a
 Per tant, **a les dues quaternes tenim rang racional complet de 246.960 a l'ordre onze començant a la capa 46**. La [prova actualitzada](DUAL.md) inclou tots dos casos. Queda obert si la 47 ja és suficient. La revisió independent ha comprovat els registres, el signe, les arrels, l'ordre de les comprovacions i els guanys. També ha llegit el fitxer desat de 8.289.140 bytes i ha verificat les 3.364 entrades de la matriu identitat de les coordenades lliures. No ha repetit l'eliminació gran.
 
 El pas següent és l'assaig acoblat de la parella $(1,2)$ amb exponents $(11,10)$ definit al final de la dinovena via. Cal quantificar quantes direccions noves queden després de descomptar les que ja teníem a la capa 47.
+
+### Un selector incomplet encara pot servir
+
+En lloc d'imposar a cada variable passiva que anul·li per si sola totes les correccions, fem servir les set potències inicials i cancel·lem successivament tot el que permet el grau disponible. Si falta una potència en l'últim pas, la seva contribució queda com una equació més de la capa 49. Permetem que es cancel·li amb les altres eleccions passives de la mateixa família. Cada família ha d'anul·lar el seu propi prefix. Totes comparteixen les coordenades finals de la capa 50.
+
+La primera prova amb $(1,2)$, exponents passius $(11,10)$ i quatre passos té 25.970 entrades. El rang del prefix ordinari és 9.947 i el de les equacions conjuntes és 11.172. Per tant, les correccions costen 1.225 condicions independents i queden 14.798 combinacions al nucli. A la primera quaterna, afegir aquesta família a $W_{47}$ ha donat 343 dimensions noves mòdul 72.661, i intercanviar els dos exponents n'ha afegit 343 més. El guany depèn de l'ordre d'inserció.
+
+Hem ampliat els 24 grups anteriors amb 42 famílies de quatre passos i 30 de cinc. Per a cada quaterna es generen 1.454.418 entrades entre les 96 famílies, amb 18.305.322 termes abans d'agrupar-los. La suma dels rangs modulars dels prefixos privats és 920.787. Les 96 aportacions modulars han coincidit una a una per a les dues quaternes.
+
+| Famílies | Guany modular | Aportació mínima demostrada sobre els racionals |
+|---|---:|---:|
+| 18 inicials de quatre passos | 9.849 | 9.849 |
+| 6 inicials de cinc passos | 1.617 | 1.617 |
+| 42 noves de quatre passos | 10.962 | 10.920 |
+| 30 noves de cinc passos | 17.346 | 16.674 |
+
+### Què ha fallat i com hem pogut certificar el resultat
+
+L'eliminació directa amb enters de totes les capes a partir de la 46 ha sobrepassat els límits de l'assaig. També s'ha interromput l'intent de combinar $W_{47}$ i una sola família en una mateixa eliminació exacta. Els recomptes intermedis d'aquestes proves no intervenen en cap cota. Fins i tot treballant per famílies, alguns enters de l'eliminació dels prefixos superaven els 2.000 bits. Hem provat l'ordre transposat, la correcció dels factors actius i l'ajornament de files costoses. Els prefixos ordinaris d'una, dues o tres capes deixaven massa llibertat a les correccions.
+
+La clau ha estat retenir quatre capes ordinàries i totes les equacions residuals. Per als cinc passos recuperem per separat el cost de la cinquena capa ordinària amb el càlcul exacte de les parelles actives. Quan totes dues variables passives es queden curtes en les parelles que inclouen el primer índex, acotem per separat les dues correccions al mateix nucli. Si ometem una família, les que vénen després poden guanyar més dimensions, així que podem conservar els increments modulars de les altres com a mínims en el càlcul modular reduït. Elevem el rang conjunt d'aquest subconjunt i en restem les **cotes superiors racionals** dels prefixos.
+
+Partim de 286.258 dimensions conegudes a $W_{47}$. De les 326.032 obtingudes mòdul 72.661, en reservem 42 per una família de quatre passos, 525 per tres famílies de cinc i 147 per dotze famílies petites que encara no hem certificat en aquest sentit. La [prova](COUPLED.md) i la [taula completa](coupled.tsv) donen
+$$
+ \dim_{\mathbb Q} W_{46}\ge 307027,\qquad
+ \dim_{\mathbb Q} W_{45}\ge 325318.
+$$
+Guanyem almenys **5.838 dimensions fora de l'abast de la construcció anterior**, que tenia sostre 319.480. Les 714 que no comptem són el marge de la certificació actual. No sabem si es perden realment. Tampoc podem interpretar la diferència amb 339.570 com el dèficit de l'ordre dotze. La projecció $J_{12}$ encara pot identificar direccions independents.
+
+La revisió adversarial ha detectat que el límit provisional de 30.000 termes no justificava l'acumulació en un enter de 32 bits. L'hem substituït per $\binom{13}{8}=1287$ a partir de les vuit quantitats no negatives que reparteixen fins a cinc passos. El recompte exhaustiu ha donat un màxim de 73 per fila en totes dues quaternes. La revisió també ha recalculat la taula de Faber per inversió de Lagrange, els totals i set mostres de rangs modulars en cadascuna de les quaternes amb una altra base. No ha repetit les grans eliminacions. Per reproduir el càlcul, executeu `pwsh -NoProfile -File ./VerifyLayers.ps1` i `pwsh -NoProfile -File ./VerifyCoupled.ps1`. Es poden separar les etapes `Active`, `Prefixes` i `Modular`.
+
+### El quocient que només poden cobrir divuit famílies
+
+Fins i tot disposant de tot $W_{46}$, les sis famílies antigues de cinc passos sumen com a màxim 1.617 dimensions i en calen almenys 1.715 per la cota de rang 985 sobre $K$. Falten com a mínim 98. Per veure on han d'actuar les noves famílies, hem pres l'espai $S$ generat sobre $K$ per les projeccions dels monomis amb sumes per parelles com a màxim 31 o 32, segons si la parella conté el primer índex o no. Té dimensió 986 sobre $K$. El quocient de la sortida per $S$ té doncs dimensió racional $4\cdot343=1372$.
+
+Entre les 96 famílies només 18 poden aportar-hi res. Són les de cinc passos en què la suma activa arriba a 32 o 33 respectivament. Només cal conservar els termes finals que no mouen cap exponent passiu. Els nuclis d'aquestes 18 famílies sumen com a màxim 1.764 dimensions. Aquí el rang modular del prefix sí que serveix directament per acotar per dalt la dimensió del nucli racional. Podem perdre com a màxim 392 dimensions si volem cobrir aquest quocient. Cadascuna de les tres famílies amb exponents $(9,9)$ ha de donar almenys 98 dimensions independents de totes les altres. Aquesta condició afecta la construcció de prefixos separats i es manté encara que hi afegim tot $W_{46}$.
+
+El pas següent és calcular sobre aquest quocient les tres famílies $(9,9)$ i les tres $(8,9)$ amb selectors complets, conservant els 343 components de la sortida. El resultat local de vuit en intervals d'amplada $N^{41/100}$ es manté. La conjectura general continua oberta.
