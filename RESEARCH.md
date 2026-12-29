@@ -1,6 +1,6 @@
 # Erdős 677 — quadern de recerca
 
-29 de desembre de 2026 · Tres resultats parcials per a revisió externa. La conjectura general continua oberta.
+29 de desembre de 2026 · Quatre resultats parcials i una nota de mètode per a revisió externa. La conjectura general continua oberta.
 
 La [versió revisada de la prova i els experiments](https://github.com/aaronFortuno/erdos-677/tree/80c1d9161f4ce0e12db1040f5a4c7407f1135960) és pública. La revisió adversarial amb IA ha conclòs sense objeccions pendents. El 29 de desembre el formulari d’Erdős Problem a Day va rebutjar la tramesa per la quota diària. S’ha programat un sol reintent per al 30 de desembre. A data d’aquesta anotació no hi ha justificant de recepció ni veredicte extern.
 
@@ -94,4 +94,66 @@ Executeu `node seven.mjs`. Vegeu [la sortida](seven-output.txt). Les primeres 24
 
 Dues revisions adversarials independents amb IA han treballat sobre les dues parts de l'argument. La primera ha reproduït els 266 rangs amb una recurrència diferent. La segona ha indicat que la cota directa del grau del wronskià és $36D+75\le41D$ per a $D\ge16$, mentre que $40D$ quedava sense justificar per a alguns $D$ petits. També ha precisat el factor d'escala a les resultants crítiques. S'han incorporat totes dues correccions. Una tercera revisió ha comprovat la redacció de la versió individual i ha reproduït els 242 primers rangs per inversió de Lagrange. També s’ha explicitat la cota dels productes durant la normalització dels pivots. Cal revisió externa. El reintent programat per al 30 de desembre correspon a la primera nota.
 
-**Pas següent.** Per a un punt únic, estudiar si es pot construir un polinomi auxiliar que utilitzi una aproximació racional independent a l'arrel setena en lloc del segon punt enter. He fet el primer recompte per a una aproximació $p/q$ amb error d'ordre $q^{-2}$. Amb grau $d$ en l'aproximació i grau $e$ de paritat fixada en el punt de la corba, tenim aproximadament $7de/2$ coeficients. Si $d\log q=e\log X$, els índexs de Taylor que caldria cancel·lar ocupen el triangle $i/d+j/e\le1$, amb set condicions racionals per parella. El terme principal torna a ser $7de/2$. Així el recompte de dimensions, tot sol, no garanteix el marge que sí teníem amb dos punts enters grans. Caldrà justificar qualsevol guany quantitatiu i controlar els denominadors. L'argument de dues solucions no proporciona aquest guany per si sol.
+**Pla que origina la quarta via.** Per a un punt únic, estudiar si es pot construir un polinomi auxiliar que utilitzi una aproximació racional independent a l'arrel setena en lloc del segon punt enter. He fet el primer recompte per a una aproximació $p/q$ amb error d'ordre $q^{-2}$. Amb grau $d$ en l'aproximació i grau $e$ de paritat fixada en el punt de la corba, tenim aproximadament $7de/2$ coeficients. Si $d\log q=e\log X$, els índexs de Taylor que caldria cancel·lar ocupen el triangle $i/d+j/e\le1$, amb set condicions racionals per parella. El terme principal torna a ser $7de/2$. Així el recompte de dimensions, tot sol, no garanteix el marge que sí teníem amb dos punts enters grans. Caldrà justificar qualsevol guany quantitatiu i controlar els denominadors. L'argument de dues solucions no proporciona aquest guany per si sol.
+
+## Quarta via. On falla la substitució i què s'estén a totes les llargades
+
+29 de desembre de 2026. La [nota sobre aproximacions racionals](ANCHOR.md) i el [recompte uniforme per quocient](BANDS.md) són resultats diferents. Cap dels dos resol la conjectura. La cota específica de set termes es manté en 21 parelles com a màxim, amb la dependència dels càlculs externs ja indicada.
+
+### El punt aïllat
+
+Una coincidència de llargada set amb centre $X=n+4$ i centre posterior $Y$ ja proporciona dues fraccions, $Y/X$ i $(Y^2-4)/(X^2-4)$. Les hem de reduir abans de comparar els denominadors amb els d'altres aproximacions. Si $r$ és el quocient de productes, les dues fraccions s'aproximen respectivament a $\alpha=r^{1/7}$ i $\alpha^2$.
+
+- **Obstrucció aritmètica.** En presència d'aquest punt, a una distància prou gran de l'origen, les fraccions reduïdes independents d'error com a màxim $C/q^2$ no poden tenir $\log q/\log X$ estrictament dins de certs intervals amb un marge fix als extrems. Els intervals són $(6/7,8/7)$ per a $\alpha$ i $(10/7,18/7)$ per a $\alpha^2$. És conseqüència de la separació entre fraccions diferents i de la mida de la fracció que subministra el punt.
+- **Obstrucció algebraica.** En els mateixos intervals, incloent-hi ara els extrems, demanar totes les cancel·lacions del model equilibrat obliga el polinomi auxiliar a anul·lar-se sobre el gràfic de la funció que dona aquella fracció. Substituir-hi la fracció del punt mateix tampoc no dona l'enter no nul que necessitem. Hem demostrat la versió general per a una corba plana llisa amb els punts de l'infinit conjugats i una funció racional que compleix les hipòtesis de la nota.
+
+Aquesta és una limitació precisa del mètode provat. No implica que tots els usos d'aproximacions racionals estiguin exclosos.
+
+### Una cota uniforme per a $k\ge7$
+
+Per a cada llargada i cada quocient de productes fix, si $x=2n+k+1\ge 2^{60}k^5$, la quantitat de parelles amb mcm igual està limitada per
+
+$$
+4\big(\lceil10\log_2 k\rceil+\lceil\log_2(32k)\rceil\big).
+$$
+
+Per a $k$ prou gran, la primera nota ja exclou tots els inicis per sota d'aquest llindar. El recompte total és per tant $O(A_k\log k)$, on $A_k$ és el nombre de quocients candidats segons les valoracions primeres. $A_k$ també creix amb $k$. El factor logarítmic és **per quocient**, no pas un límit logarítmic per al total de tots els casos.
+
+1. Per a punts de mides comparables, el determinant enter de quatre files $(x^2,xy,y^2,1)$ és massa petit per ser diferent de zero. Si hi hagués cinc punts dins de $[U,U^2]$, una funció inversa coincidiria en cinc llocs amb un polinomi de grau dos. Les derivades tercera i quarta donen la contradicció.
+2. Una sola derivada no bastava per al nostre test uniforme. En explorar els paràmetres reals, el numerador de la tercera derivada canviava de signe. La combinació amb la quarta separa els casos $7\le k\le15$ i $k\ge16$. El buit entre $1/16^2$ i $1/15^2$ és important per al certificat.
+3. Per a $h=\log_2 x\ge k^{10}$, dues coincidències d'un mateix quocient no poden tenir un quocient dels logaritmes dels primers centres igual o superior a $32k$. El wronskià té com a màxim sis columnes independentment de $k$. Això controla la multiplicitat de l'anul·lació i permet comptar franges de logaritmes.
+4. La comparació és amb el teorema H de [Cheung Wang](https://github.com/Ethan-prog-netizen/erdos-677-partial-results-2026-12/blob/main/ep677/Erdos_677_Partial_Results.tex). Per als punts grans, el seu terme $2kT_k$ per quocient té ordre $k\log k\log\log k$. Es tracta d'una comparació amb aquesta cota concreta, sense certificació de prioritat.
+
+Si acceptem el càlcul extern del teorema G de la mateixa font fins a $x<2^{65537}$, podem concretar els primers recomptes nous.
+
+| Llargada | Quocients candidats | Màxim per quocient | Màxim total |
+|---:|---:|---:|---:|
+| 8 | 13 | 88 | 1.144 |
+| 9 | 31 | 100 | 3.100 |
+| 10 | 37 | 108 | 3.996 |
+
+Són cotes superiors. No s'ha trobat cap coincidència. El teorema general per sobre del llindar no fa servir aquesta cerca externa.
+
+### Verificació
+
+Executeu `node bands.mjs`. Les 448 desigualtats de coeficients s'han comprovat amb enters de precisió arbitrària. El codi també enumera els quocients de la taula i recompta les franges per duplicació. Una revisió adversarial amb IA ha recalculat el certificat mitjançant les sèries de les funcions hiperbòliques i coeficients de Bernstein. Una altra ha revisat l'argument per a centres molt allunyats i ha comprovat la taula. S'hi ha explicitat la integralitat dels polinomis en la cota de les resultants i el cas $n=0$ en la via alternativa que usa el teorema A. Una tercera revisió ha comprovat les dues obstruccions. Totes tres són revisions amb IA. Continua pendent la revisió externa.
+
+La còpia local torna a estar disponible. S'hi han recuperat les notes i els càlculs de set termes que ja eren públics. El reintent programat del formulari continua vinculat a la primera nota.
+
+### Prova conjunta de les dues fraccions i límit actual
+
+També he provat de combinar les dues fraccions del mateix punt. Si $g_1=\gcd(X,Y)$ i $g_2=\gcd(X^2-4,Y^2-4)$, els divisors comuns de $g_1$ i $g_2$ divideixen 4. Passa el mateix amb els dos denominadors reduïts. Tot i així, hem comprovat que cancel·lar tots els termes de Taylor fins al pes indicat a la [nota de mètode](ANCHOR.md) obliga el polinomi a anul·lar-se sobre els dos gràfics alhora. La mateixa prova funciona amb qualsevol nombre finit de funcions racionals del mateix punt. Aquesta extensió també ha superat la revisió adversarial amb IA.
+
+### El cas límit, primer per separat i després conjuntament
+
+He estudiat què passa si permetem conservar tots els termes de Taylor que es troben exactament al llindar. El recompte elemental de zeros i pols deixa oberta la possibilitat d’una igualtat. Si el polinomi encara funcionés, dues classes de divisors de la corba quocient haurien de satisfer una relació lineal.
+
+- Per a cadascuna de les dues fraccions per separat, la [primera prova](ANCHOR.md) usa l’absència de torsió racional demostrada segons la proposició de Julsgaard sobre les corbes de llargada set. No hem repetit els seus recomptes. Amb `node boundary.mjs` es comproven 22 matrius de còniques i 22 de quàrtiques, amb rangs 6 i 15 respectivament mòdul 10007. La revisió independent ha reproduït els mateixos rangs mòdul 1009.
+- Per a les dues juntes, el [suplement](JOINT.md) prova la independència de $7O'-H'$ i $7S'-2H'$ mòdul torsió per als **22 quocients**. Així queda descartada la igualtat conjunta. Aquest certificat també cobreix les dues proves individuals, prescindint del resultat extern sobre la torsió. Es basa en el mètode de [Khuri-Makdisi](https://arxiv.org/abs/math/0409209) i en la idea del [verificador de rang de Julsgaard](https://github.com/T-Julsgaard/Erdos677/blob/master/src/verification/length_seven_curves/verify_677_length_seven_rank_six.py). La independència d’aquestes dues classes concretes no es dedueix de la cota inferior del rang global.
+- Executeu `node joint.mjs --controls`. S’han usat els primers 11, 13 i 17. El programa comprova directament els multiplicadors proposats i totes les direccions possibles mòdul $p$, treballant mòdul $p^2$. No cal suposar correctes els ordres dels grups finits. Els controls comproven que detectem també la classe zero i la dependència. Per exemple, per al quocient 4, amb $p=11$ la direcció $V+9U$ s’anul·la. Canviant a $p=13$ cap direcció s’anul·la. Per als quocients 12 i $10/3$ s’ha fet servir $p=17$.
+
+La revisió adversarial amb IA ha comprovat els graus, les multiplicitats, l’aritmètica modular i el criteri de no anul·lació. Ha fet explicitar a l’enunciat del suplement que el polinomi ha de ser racional. S’hi ha inclòs un contraexemple si es retira aquesta hipòtesi. Encara cal una revisió externa.
+
+**Què hem après.** Amb un sol punt no ens serveix substituir el segon per aquestes dues aproximacions i cancel·lar tots els termes per sota del pes previst. L’enter que volíem fer menor que 1 en valor absolut ja és zero per construcció. La prova depèn de la racionalitat dels coeficients, necessària per transportar les cancel·lacions a les set branques conjugades. Això delimita aquest mètode. Encara cal una manera d’excloure una coincidència aïllada.
+
+**Pas següent concret.** Tornar al recompte de set termes amb tres quocients alhora. Provar primer $3,5,15$, per als quals $\sqrt[7]{15}=\sqrt[7]{3}\sqrt[7]{5}$. Així el grup és disjunt del parell $2,4$ ja estudiat. El cos conjunt té dimensió com a màxim 49. En el model de graus iguals $d=23$ i pesos iguals de la secció 3 de [SEVEN.md](SEVEN.md), hi ha $75^3=421\,875$ monomis i com a màxim $49\binom{38}{3}=413\,364$ equacions per als índexs de suma fins a 35. Això deixa espai per anul·lar coeficients, però no justifica que puguem prescriure'n un de no nul. Primer cal estudiar el rang de la projecció al grau 35 explotant l’estructura de producte, sense construir la matriu densa. Després caldria cobrir pesos diferents i centres molt allunyats. Només si es cobrissin tots els casos es podria reduir el 21.

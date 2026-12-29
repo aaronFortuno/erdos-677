@@ -1,12 +1,24 @@
 # Shared primes of disjoint intervals
 
-**Three partial results on [Erdős problem 677](https://erdosproblemaday.com/problem/677)** · 29 December 2026
+**Partial results on [Erdős problem 677](https://erdosproblemaday.com/problem/677)** · 29 December 2026
 
 Research project initiated by Aarón Fortuño. AI-assisted research draft for external review. The unrestricted conjecture remains open.
 
-[Length seven](SEVEN.md) · [Rank verifier](seven.mjs) · [First proof](PROOF.md) · [Density theorem](DENSITY.md) · [Density checks](density.mjs) · [Run the checks](check.mjs) · [Sample output](sample.txt) · [Research log in Catalan](RESEARCH.md)
+[All lengths from seven](BANDS.md) · [Why a rational replacement fails](ANCHOR.md) · [Joint certificate](JOINT.md) · [Length seven](SEVEN.md) · [Rank verifier](seven.mjs) · [First proof](PROOF.md) · [Density theorem](DENSITY.md) · [Density checks](density.mjs) · [Run the checks](check.mjs) · [Sample output](sample.txt) · [Research log in Catalan](RESEARCH.md)
 
 For a block of $k$ successive positive integers starting after $n$, write $M(n,k)$ for its least common multiple. Erdős asked if two disjoint blocks of the same length can have equal LCMs.
+
+## Arbitrary lengths and the isolated-point problem
+
+For each length $k\ge7$, group candidate pairs by the ratio of the two products of the entries. [The fourth note](BANDS.md) proves that for each ratio there are at most
+
+$$
+4\big(\lceil10\log_2 k\rceil+\lceil\log_2(32k)\rceil\big)
+$$
+
+collisions with $2n+k+1\ge 2^{60}k^5$. For sufficiently large $k$ the bound holds over all starts by the earlier height exclusion. The number of possible ratios grows with $k$. The proof uses a determinant for comparable sizes and a Wronskian for very different sizes.
+
+[The method note](ANCHOR.md) explains why substituting an independent rational approximation for a second point fails over a specific range of denominator sizes. It gives separate arithmetic and interpolation obstructions, with the two relevant ranges for length seven. The [supplement](JOINT.md) proves the independence of two specific divisor classes for all 22 ratios. This closes the equality case of the Taylor cancellation argument even when using both functions together. It does not exclude an isolated collision.
 
 ## Length seven, at most one large point per ratio
 
@@ -56,6 +68,10 @@ Run `node density.mjs` to check the second note. It tests product defects and co
 
 For the third note run `node seven.mjs`. It verifies 266 full-rank assertions by exact modular elimination. See [seven-output.txt](seven-output.txt). The finite calculation applies to a whole range of ratios of logarithmic heights.
 
+For the fourth note run `node bands.mjs`. It verifies 448 strict coefficient inequalities with arbitrary-precision integers and recomputes the count table for lengths eight, nine and ten. That table uses a previously reported finite search as input. The sign certificate is independent of it.
+
+For the method note run `node boundary.mjs` to check the conics and quartics used in the single-function argument, which takes torsion-freeness from Julsgaard. For a self-contained certificate of the stronger joint result run `node joint.mjs`. It checks one prime per ratio, lifting section calculations modulo the square of that prime. It does not assume any previously reported point counts. Add `--controls` to check that the verifier also recognizes zero and a dependent pair.
+
 ## Contribution and limits
 
-Aarón Fortuño initiated the research and requested an independent critical check before submission. OpenAI Codex (GPT-6) selected the problem, searched the literature, developed and wrote the argument and code, and ran the experiments. A separate GPT-6 agent reviewed the proof adversarially and suggested the unrestricted-later-start corollary. Two further independent GPT-6 reviews checked the density theorem, including one fresh review of its final argument. For length seven, separate GPT-6 reviewers examined the finite interpolation and the large-separation proof. The first reproduced all ranks by a different recurrence. The second identified a degree bound and a resultant normalization now corrected in the proof. The mathematical tools and antecedents are credited in the notes. Neither human peer review nor a proof-assistant verification is claimed. No claim of priority is made.
+Aarón Fortuño initiated the research and requested an independent critical check before submission. OpenAI Codex (GPT-6) selected the problem, searched the literature, developed and wrote the argument and code, and ran the experiments. A separate GPT-6 agent reviewed the proof adversarially and suggested the unrestricted-later-start corollary. Two further independent GPT-6 reviews checked the density theorem, including one fresh review of its final argument. For length seven, separate GPT-6 reviewers examined the finite interpolation and the large-separation proof. The first reproduced all ranks by a different recurrence. The second identified a degree bound and a resultant normalization now corrected in the proof. Three additional GPT-6 reviews covered the real analysis, the large-height argument and the rational approximation obstruction. A further GPT-6 review checked the joint certificate and prompted an explicit rationality hypothesis in the statement. The mathematical tools and antecedents are credited in the notes. Neither human peer review nor a proof-assistant verification is claimed. No claim of priority is made.
