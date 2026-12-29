@@ -1,6 +1,6 @@
 # Erdős 677 — quadern de recerca
 
-29 de desembre de 2026 · Dos resultats parcials per a revisió externa. La conjectura general continua oberta.
+29 de desembre de 2026 · Tres resultats parcials per a revisió externa. La conjectura general continua oberta.
 
 La [versió revisada de la prova i els experiments](https://github.com/aaronFortuno/erdos-677/tree/80c1d9161f4ce0e12db1040f5a4c7407f1135960) és pública. La revisió adversarial amb IA ha conclòs sense objeccions pendents. El 29 de desembre el formulari d’Erdős Problem a Day va rebutjar la tramesa per la quota diària. S’ha programat un sol reintent per al 30 de desembre. A data d’aquesta anotació no hi ha justificant de recepció ni veredicte extern.
 
@@ -71,4 +71,26 @@ $$
 
 Tot primer de $i d_i$ divideix $w_i$ i queda exclòs de $w_i^{d_i}+1$. Els factors ciclotòmics $\Phi_{2s}(w_i)$ amb $s\mid d_i$ d'aquest darrer enter són coprimers dos a dos. Un primer comú donaria una arrel múltiple de $z^{d_i}+1$ mòdul aquell primer, que hauria de dividir $d_i$. Cada factor és $O_k(n^{\varphi(d_i)/d_i})$ perquè $\varphi(2s)=\varphi(s)\le\varphi(d_i)$. Així, per a $T$ prou gran, totes les potències de primer que divideixen alguna entrada són inferiors a $\sqrt n$. Aquesta construcció no proporciona cap parella de mcm iguals ni arriba al rang intermedi $k\ge H(X)$.
 
-**Pas següent.** Dins dels casos excepcionals, treballar amb les condicions conjuntes sobre els dos blocs. Per a $k=7$ i cada quocient de defectes admissible, contrastar les restriccions de la corba de productes amb el repartiment de les potències de primer entre les 49 cel·les dels mcd. Caldrà una condició que no se segueixi ja de la mateixa equació de productes. La construcció anterior serveix de control per descartar vies que requereixin una potència gran en un sol bloc.
+**Pla de treball per a la tercera via.** Dins dels casos excepcionals, treballar amb les condicions conjuntes sobre els dos blocs. Per a $k=7$ i cada quocient de defectes admissible, contrastar les restriccions de la corba de productes amb el repartiment de les potències de primer entre les 49 cel·les dels mcd. Caldrà una condició que no se segueixi ja de la mateixa equació de productes. La construcció anterior serveix de control per descartar vies que requereixin una potència gran en un sol bloc.
+
+## Tercera via. Unicitat per quocient per als blocs de set
+
+El 29 de desembre de 2026 hem obtingut una [cota del nombre de coincidències per a set termes](SEVEN.md). Si $F(X)=X(X^2-1)(X^2-4)(X^2-9)$, una coincidència amb centres $X=n+4$ i $Y=m+4$ exigeix $F(Y)=rF(X)$ amb un dels 22 quocients $r$. Per a cadascun d'aquests quocients, la prova dona com a màxim un punt enter amb $Y>X\ge2^{100\,000\,000}$. El recompte no localitza cap punt.
+
+Per sota del llindar, [Julsgaard](https://github.com/T-Julsgaard/Erdos677) comunica una exclusió fins a $n=2^{134\,217\,728}$ i [Cheung Wang, teorema G](https://github.com/Ethan-prog-netizen/erdos-677-partial-results-2026-12/blob/main/ep677/Erdos_677_Partial_Results.tex) fins a $2^{176\,000\,000}$. Acceptant qualsevol d'aquests dos càlculs previs, sense haver-los repetit, el límit global és de **22 parelles com a màxim**. El teorema H de la segona referència dona, en substituir $k=7$, una cota general d'aproximadament $4,95\cdot10^{25}$. Aquesta comparació és amb un resultat concret i no certifica prioritat.
+
+### Itinerari i obstacle
+
+1. A la graella de 49 mcd he provat d'explotar la reciprocitat quadràtica entre les parts dels termes que només tenen primers superiors a 5. No he pogut eliminar cap quocient. En el cas $r=4$ l'aparent relació diagonal es redueix a una identitat. Per exemple, en la notació additiva dels símbols de Hilbert, $(x,-y)=(x/y,x-y)$. Prenent $x=X+i$, $y=Y+i$ i sumant, queda $(1/4,X-Y)=0$.
+2. En comptes d'allargar les cerques finites, he suposat que hi havia dos punts grans amb el mateix quocient. L'aproximació simètrica de Julsgaard i el producte truncat de Cheung Wang obliguen el quocient dels logaritmes dels primers centres a ser més gran que 1,7.
+3. Entre 1,7 i 16 es pot construir un polinomi enter en els dos punts, amb un únic terme dominant després de les cancel·lacions. L'avaluació seria un enter no nul de valor absolut inferior a un. Els rangs de les matrius garanteixen les cancel·lacions i el terme supervivent.
+4. Per damunt de 16 no podem resoldre una llista finita de matrius d'aquesta mena. Mantenint el segon grau en 3, el principi del colomar produeix un polinomi auxiliar. El control de les derivades força una multiplicitat de zero que el wronskià de sis funcions com a màxim no pot assolir.
+5. Les dues vies necessiten dos punts. Encara que la cota fos exacta a cada corba, queda pendent excloure un punt aïllat. La conjectura continua oberta.
+
+### Reproducció i revisió
+
+Executeu `node seven.mjs`. Vegeu [la sortida](seven-output.txt). Les 242 matrius corresponen a 22 quocients per 11 intervals. El càlcul és una part finita de la prova i no mostreja possibles valors de $n$. El verificador s'ha executat amb JavaScript V8. La sessió local de Windows no ha permès iniciar processos ni escriure la còpia local. Aquesta revisió s'ha desat directament al repositori públic.
+
+Dues revisions adversarials independents amb IA han treballat sobre les dues parts de l'argument. La primera ha reproduït els 242 rangs amb una recurrència diferent. La segona ha indicat que la cota directa del grau del wronskià és $36D+75\le41D$ per a $D\ge16$, mentre que $40D$ quedava sense justificar per a alguns $D$ petits. També ha precisat el factor d'escala a les resultants crítiques. S'han incorporat totes dues correccions. Cal revisió externa. El reintent programat per al 30 de desembre correspon a la primera nota.
+
+**Pas següent.** Per intentar descartar un punt únic, explorar primer el quocient 4. La seva pendent a l'infinit és el quadrat de la del quocient 2. Es poden comparar les expansions amb un únic cos de grau set. Un primer control és intentar excloure la coexistència d'un punt gran a cadascuna de les dues corbes, incloent-hi els casos de centres comparables. Fins i tot una exclusió conjunta encara permetria un únic punt en una de les corbes.

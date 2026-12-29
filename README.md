@@ -1,12 +1,16 @@
 # Shared primes of disjoint intervals
 
-**Two partial results on [Erdős problem 677](https://erdosproblemaday.com/problem/677)** · 29 December 2026
+**Three partial results on [Erdős problem 677](https://erdosproblemaday.com/problem/677)** · 29 December 2026
 
 Research project initiated by Aarón Fortuño. AI-assisted research draft for external review. The unrestricted conjecture remains open.
 
-[First proof](PROOF.md) · [Density theorem](DENSITY.md) · [Density checks](density.mjs) · [Run the checks](check.mjs) · [Sample output](sample.txt) · [Research log in Catalan](RESEARCH.md)
+[Length seven](SEVEN.md) · [Rank verifier](seven.mjs) · [First proof](PROOF.md) · [Density theorem](DENSITY.md) · [Density checks](density.mjs) · [Run the checks](check.mjs) · [Sample output](sample.txt) · [Research log in Catalan](RESEARCH.md)
 
 For a block of $k$ successive positive integers starting after $n$, write $M(n,k)$ for its least common multiple. Erdős asked if two disjoint blocks of the same length can have equal LCMs.
+
+## Length seven, at most one large point per ratio
+
+For $F(x)=x(x^2-1)(x^2-4)(x^2-9)$ the [third note](SEVEN.md) proves a count on the 22 candidate curves $F(Y)=rF(X)$. For each ratio there is at most one integral point with $Y>X\ge 2^{100\,000\,000}$. Using either previously reported finite exclusion by Julsgaard or Cheung Wang below that threshold gives at most **22 disjoint equal-LCM pairs in total** at length seven. We did not rerun their searches. We have no example, and the argument cannot exclude the first point on a curve.
 
 ## Almost every starting point, all lengths at once
 
@@ -50,6 +54,8 @@ Run `node check.mjs` with Node.js 20 or later from the repository directory. The
 
 Run `node density.mjs` to check the second note. It tests product defects and concavity, rational spacing and LCM coverage on 14,976 block pairs, and covariance on 720 choices of two prime powers and a window length. Finite tests use small integer cutoffs to produce shared factors. A separate floating-point illustration measures the variation of the truncated sum at $X=4{,}000{,}000$.
 
+For the third note run `node seven.mjs`. It verifies 242 full-rank assertions by exact modular elimination. See [seven-output.txt](seven-output.txt). The finite calculation applies to a whole range of ratios of logarithmic heights.
+
 ## Contribution and limits
 
-Aarón Fortuño initiated the research and requested an independent critical check before submission. OpenAI Codex (GPT-6) selected the problem, searched the literature, developed and wrote the argument and code, and ran the experiments. A separate GPT-6 agent reviewed the proof adversarially and suggested the unrestricted-later-start corollary. Two further independent GPT-6 reviews checked the density theorem, including one fresh review of its final argument. The mathematical tools and antecedents are credited in the notes. Neither human peer review nor a proof-assistant verification is claimed. No claim of priority is made.
+Aarón Fortuño initiated the research and requested an independent critical check before submission. OpenAI Codex (GPT-6) selected the problem, searched the literature, developed and wrote the argument and code, and ran the experiments. A separate GPT-6 agent reviewed the proof adversarially and suggested the unrestricted-later-start corollary. Two further independent GPT-6 reviews checked the density theorem, including one fresh review of its final argument. For length seven, separate GPT-6 reviewers examined the finite interpolation and the large-separation proof. The first reproduced all ranks by a different recurrence. The second identified a degree bound and a resultant normalization now corrected in the proof. The mathematical tools and antecedents are credited in the notes. Neither human peer review nor a proof-assistant verification is claimed. No claim of priority is made.
