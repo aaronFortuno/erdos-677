@@ -1144,3 +1144,52 @@ Tampoc no ajuda combinar abans de temps aquestes quinze distribucions per a una 
 El pas següent és canviar la suma inicial. Per exemple, per a $(1,2)$ i $(10,8)$, la correcció passiva de quatre passos arriba a $(14,8)$ a la capa 49. Cal admetre termes independents que **comencin** precisament allà, amb suma activa 27, i calcular el residu després d'eliminar les coordenades radicals que aquests termes poden cobrir. Els termes de reparació també s'han d'incorporar a la sortida de grau 50. Com que les reparacions comencen a la capa 49, cal comprovar si el nou prefix deixa més llibertat a la part extrema de la sortida.
 
 El límit local de vuit en intervals d'amplada $N^{41/100}$ es manté. Encara no tenim la surjectivitat racional de l'ordre dotze ni una resolució general del problema d'Erdős.
+
+## Vint-i-dosena via. Reparacions independents a les capes 49 i 48
+
+Hem canviat la suma passiva inicial tal com suggeria el bloqueig anterior. A les dotze famílies extremes que no havíem comptat a la cota racional, la correcció de quatre passos arriba a un lloc ben identificat de la capa 49. Hi afegim monomis que hi comencen directament. Podem decidir-ne els coeficients després de conèixer el residu de la família. Això amplia l'espai de la construcció sense sortir dels inputs admesos a $W_{45}$.
+
+Per a les parelles que inclouen el primer índex, els cinc blocs que poden rebre la correcció disposen de 245, 343, 343, 343 i 294 coordenades radicals. El primer no té res a corregir perquè les seves entrades inicials són independents. Al darrer podrien faltar 49 coordenades de les 490 disponibles al nucli ordinari. Per a les altres parelles els dos extrems tenen entrades inicials independents i els tres blocs interiors són complets. Això ja permetia recuperar almenys $6\cdot441+6\cdot49=2940$ dimensions i arribar a 328.258.
+
+Durant la revisió ha aparegut la manera de recuperar també les 49 que quedaven en dubte per a cadascuna de les primeres sis famílies. Ordenant primer la parella activa i després les dues passives amb la més alta al davant, el lloc problemàtic és $(15,12,14,8)$. Hi arribem des de $(14,12,14,8)$, que comença a la capa 48. Les dues diferències de productes tenen valor inicial zero. En sumar-les, anul·len la correcció de la variable passiva alta i fan aparèixer exactament la classe radical que falta a la primera variable. Les dues altres correccions es poden reparar a la capa 49.
+
+El revisor que ha proposat la segona reparació ha comprovat la identitat en 4.116 casos modulars. La [demostració](REPAIRS.md) treballa directament sobre els racionals. Hem verificat també que, quan conservem l'última capa activa a les set avaluacions, el rang és complet sobre les 199 o 151 entrades de cada tipus. Això fa que les direccions rescatades siguin visibles en els coeficients extrems i independents de la part comptada a la vintena via.
+
+Després hem trobat una prova més curta que estalvia la reparació a la capa 48. A la posició activa $(15,12)$ les entrades es divideixen en dos grups de valors inicials $A$ i $B$. La primera equació dona $A+B=0$. Mirant $(16,12)$, només hi pot arribar una correcció des de $(15,12)$ i s'obté $A+\alpha_1^{-2}B=0$. Com que $\alpha_1^{-2}\ne1$, tenim $A=B=0$. Dins de cada grup les potències són independents. Això explica també l'assaig que eliminava les catorze entrades actives d'aquest extrem. El rang del prefix baixava de 189 a 175 i el nucli conservava les deu dimensions.
+
+L'assaig intermedi que excloïa les catorze entrades actives amb el primer exponent 15 a la suma 27 ha revelat una simplificació. El rang del prefix baixava de 189 a 175 mòdul 72.661, conservant les deu dimensions del nucli. De fet, separant les dues potències del primer radical, les posicions $(15,12)$ i $(16,12)$ imposen $A+B=0$ i $A+\alpha_1^{-2}B=0$. Per tant, $A=B=0$ i, per independència, s'anul·len totes les entrades d'aquest extrem. La reparació a la capa 49 ja és suficient. Hem conservat també la construcció alternativa de la capa 48.
+
+La cota abans de projectar puja, doncs, a
+$$
+ \dim_{\mathbb Q}W_{45}\ge325318+6\cdot490+6\cdot49=328552.
+$$
+Són 3.234 dimensions més que a la construcció certificada anterior. L'obstrucció de 49 de la vint-i-unena via continua sent vàlida per als prefixos separats. Les reparacions utilitzen termes que aquella construcció no permetia combinar.
+
+Hem repetit la projecció amb les divuit famílies extremes, primer suprimint l'extrem esmentat en les sis reparacions de suma activa 32 i després amb tots els inputs. En tots dos exemples, les sis famílies reparades de suma 32 donen 343 dimensions modulars cadascuna i les altres sis, 49. Però juntes amb les sis inicials es queden en **1.155 dimensions modulars**. Guanyem llibertat abans de projectar i tot aquest guany podria desaparèixer en aquest quocient. Per evitar deduir una dependència racional d'un sol primer hem tornat a les equacions.
+
+## Vint-i-tresena via. La capa 45 sencera és insuficient sobre els racionals
+
+La [demostració general per als dos exemples](RATIONAL-45.md) considera qualsevol combinació admesa a partir de la capa 45. Ja no fixem selectors ni demanem prefixos privats. El resultat principal d'aquesta iteració és
+$$
+ 248115\le\dim_{\mathbb Q} J_{12}(W_{45})\le339381<339570.
+$$
+Falten **com a mínim 189 dimensions**, fins i tot amb totes les cancel·lacions possibles. Si volem rang racional complet en aquest espai de treball, cal començar a la capa **44 o abans**. Per al rang sobre $K$ havíem demostrat que la 45 era suficient. La diferència és que multiplicar lliurement per elements de $K$ pot generar moltes coordenades que les equacions amb coeficients racionals no deixen escollir per separat.
+
+### Per què no es poden omplir
+
+1. Relaxem els límits de totes les parelles a 32. En coordenades invertides ampliem l'espai amb els múltiples de la cúbica i del quadrat del pla. Podem demostrar que l'espai resultant $S'$ té rang exactament 989 sobre $K$. Fins i tot amb aquesta ampliació falta una dimensió sobre $K$, equivalent a 343 coordenades racionals.
+2. Només les tres parelles que no contenen el primer índex poden arribar a suma 33. Quan fixem els altres dos exponents, les 151 entrades de la parella tenen 150 condicions independents sobre el cos generat per les dues arrels passives. La combinació que queda està determinada per un únic factor en aquest cos de dimensió racional 49.
+3. Per a cada parella, totes les distribucions passives amb exponents com a màxim 13 aporten **conjuntament** com a molt 49 dimensions al quocient per $S'$. Ho demostrem eliminant múltiples de la cúbica i reduint l'altra part a una avaluació sobre una recta amb coeficients del cos passiu.
+4. Les tres excepcions amb exponents $(3,14)$ comparteixen els coeficients dels extrems. Un sol coeficient determina els tres blocs i ha de pertànyer a dues còpies escalades de cossos diferents. La intersecció té dimensió com a màxim set.
+
+Per tant, a les 343 coordenades que falten només hi podem aportar $3\cdot49+7=154$ dimensions com a màxim. D'aquí surt la diferència de 189. També hem acotat el rang racional de l'espai sencer en el primer quocient de 1.372 dimensions entre 1.155 i 1.183. Queden com a màxim 28 dimensions de marge en aquell càlcul. El fet que els productes de les raons dels extrems coincideixin mòdul 72.661 desaconsella intentar descartar les tres excepcions només per incompatibilitat cíclica.
+
+### Comprovacions i següent pas
+
+Els càlculs de les capes i dels nous blocs es reprodueixen amb `node pair-lift.mjs --coupled`, `node cubic-count.mjs` i `pwsh -NoProfile -File ./VerifyJetRank.ps1 -Stage Boundary -Threads 4`, juntament amb les comprovacions prèvies de les capes i l'ordre onze. Els nous certificats utilitzen menors no nuls per provar independència i arguments de dimensió en característica zero per a les cotes superiors. Les revisions independents han comprovat els recomptes, els extrems, les reparacions i la separació dels cossos. Una altra recurrència ha reproduït els sis quocients dels extrems i dotze proves d'injectivitat. No han repetit totes les eliminacions grans. No tenim revisió humana ni formalització en un assistent de proves.
+
+El següent espai és $W_{44}$. Abans d'intentar la matriu racional completa, convé provar la projecció al quocient per $S'$, que només té 343 coordenades racionals. Les cotes de parelles per a sis passos són 32 i 33, igual que per a cinc. Per tant, les mateixes tres parelles de suma 33 continuen sent decisives. Hem incorporat els inicis actius de suma **27** als de suma 28 a 32. En els sis casos apareixen 277 entrades, un prefix de rang 259 i un rang de 267 en afegir la sortida a l'avaluació principal, tot mòdul 72.661. Ho ha reproduït la revisió amb una segona recurrència. Així, al cos finit tenim 18 dimensions al nucli actiu i vuit direccions visibles en aquesta avaluació. No se'n dedueix que les divuit dimensions sobrevisquin en característica zero.
+
+Hem interromput la primera eliminació exacta de sis passos després de més de tres minuts sense haver completat la primera parella. L'opció `node pair-lift.mjs --coupled --exact44` reprodueix l'intent. Per comprovar el prefix n'hi ha prou amb les correccions fins a ordre cinc. El pas següent és obtenir una cota superior racional de 259 amb una eliminació per blocs i mesurar la imatge de les divuit possibles direccions al quocient per $S'$, conservant les set avaluacions compatibles. També cal comprovar quines correccions passives es poden reparar a les capes 48 i 49.
+
+El problema general d'Erdős continua obert. El resultat de vuit en intervals d'amplada $N^{41/100}$ no canvia.

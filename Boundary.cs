@@ -7,6 +7,17 @@ public static partial class Ninth {
         var families=new List<Family>();
         for(int i=0;i<3;i++)for(int j=i+1;j<4;j++)
             families.Add(i==0?new Family(i,j,9,9,5,189,199):new Family(i,j,8,9,5,150,151));
+        // Each added family has its entire ordinary kernel available modulo S.
+        // The extra starts at 48 and 49 in REPAIRS.md project to zero here.
+        for(int i=0;i<3;i++)for(int j=i+1;j<4;j++){
+            if(i==0){
+                families.Add(new Family(i,j,10,8,5,189,199,true));
+                families.Add(new Family(i,j,8,10,5,189,199,true));
+            }else{
+                families.Add(new Family(i,j,9,8,5,150,151,true));
+                families.Add(new Family(i,j,7,10,5,150,151,true));
+            }
+        }
         var keys=new SortedSet<int>();
         foreach(var f in families)
             for(int a=f.E-5-Deg(f.j)/2;a<=Deg(f.i)/2+5;a++)keys.Add(f.Key(a,f.E-a));
@@ -16,7 +27,7 @@ public static partial class Ninth {
             if(d<0||a+Math.Max(b,Math.Max(c,d))>31||Math.Max(b+c,Math.Max(b+d,c+d))>32)continue;
             box.Add(new[]{a,b,c,d});
         }
-        Check(box.Count==1372&&keys.Count==60,"Pair domain");
+        Check(box.Count==1372&&keys.Count==180,"Pair domain");
         var cols=box.OrderBy(z=>((long)(z[0]*2601+z[1]*51+z[2])*74590631)%100000007).Concat(keys.Select(Ex)).ToArray();
         var U=new int[24*24*24][][];
         foreach(int k in keys)U[k]=new int[D][];
@@ -101,9 +112,11 @@ public static partial class Ninth {
                 Put(local,(double[])row.Clone());Put(gain,row);
             }
             Check(RankOf(local)==(i==0?343:49),"Individual quotient rank");
-            Check(RankOf(gain)==new[]{343,686,1029,1078,1127,1155}[step++],"Cumulative quotient rank");
-            Log($"Pair {i+1},{j+1} rank {RankOf(local)}, accumulated {RankOf(gain)}");
+            Check(RankOf(gain)==(step<5?new[]{343,686,1029,1078,1127}[step]:1155),"Cumulative quotient rank");
+            step++;
+            Log($"Pair {i+1},{j+1} ({f.x},{f.y}) rank {RankOf(local)}, accumulated {RankOf(gain)}");
         }
+        Check(step==18,"All quotient blocks");
     }
     }
     public static void CheckBoundary(int sign,int threads){

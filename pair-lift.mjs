@@ -211,4 +211,75 @@ if(process.argv.includes('--coupled')){
             console.log({sign,active:[i+1,j+1],sum,full,short});
         }
     }
+
+    // The full active prefix plus the terminal layer at all seven roots.
+    // Moving the artificial target up by one keeps the same earliest start.
+    for(const sign of [1,-1])for(let i=0;i<3;i++)for(let j=i+1;j<4;j++){
+        const end=i===0?32:33;
+        const {rank,num}=pair(sign,i,j,49-end,0,6);
+        assert.equal(rank,num);
+        assert.equal(num,i===0?199:151);
+        const repairs=i===0?[[14,8],[8,14]]:[[13,8],[7,14]];
+        for(const [x,y] of repairs) {
+            const counts=[];
+            for(let a=end-5-16;a<=Math.floor((i===0?31:32)/2);a++){
+                const pass=[x,y];
+                const top=[31,32,32,32].map((d,k)=>Math.min(6,d-2*(k===i?a:k===j?end-5-a:pass.shift())));
+                const keys=new Set();
+                for(let e=0;e<=top[0];e++)for(let f=0;f<=top[1];f++)
+                for(let g=0;g<=top[2];g++)for(let h=0;h<=top[3];h++)
+                    keys.add(((e+h)%7*7+(f+h)%7)*7+(g+sign*h+7)%7);
+                counts.push(keys.size);
+            }
+            const edge=x===13?294:245;
+            assert.deepEqual(counts,[edge,343,343,343,i===0?294:edge]);
+            console.log({sign,active:[i+1,j+1],end,rank,x,y,counts});
+        }
+    }
+
+    // The layer-48 repairs use two remaining free powers. Verify the
+    // five excluded shifts and that gamma^7 differs from one.
+    for(const sign of [1,-1]){
+        const ratios=sign===1?[[5,4],[5,2],[6,5],[15,4]]:[[6,1],[12,1],[6,5],[60,1]];
+        for(let k=1;k<4;k++){
+            const sig=[1,1,sign,-1][k], [a,b]=ratios[0], [c,d]=ratios[k];
+            assert.notEqual(a*(sig===1?c:d),b*(sig===1?d:c));
+            const test=sig===1?[[2,0,3,1,5],[1,4,0,3,3]]:[[2,4,3,3,6],[1,0,0,1,1]];
+            for(const [u,v,w,t,line] of test){
+                assert.equal((v-sig*u+7)%7,line);
+                assert.equal((t-sig*w+7)%7,line);
+            }
+            const absent=Array.from({length:7},(_,h)=>h).filter(h=>
+                ![0,1].some(u=>(h+sig*u+7)%7<=4));
+            assert.deepEqual(absent,[test[0][4]]);
+        }
+        for(const ex of [[14,13,14,8],[14,12,14,9]]){
+            assert.equal(ex.reduce((t,v,i)=>t+Math.max(0,6-(i===0?31:32)+2*v),0),5);
+        }
+    }
+
+    // Extremal active outputs used in RATIONAL-45.md. Prefix has
+    // exact rank 150, so a nonzero endpoint witnesses rank 151.
+    for(const sign of [1,-1]){
+        const expected=sign===1?[55786,19276,71437]:[6445,9164,25041];
+        let index=0;
+        for(let i=1;i<3;i++)for(let j=i+1;j<4;j++){
+            const {rank,num,out}=pair(sign,i,j,8,9,5);
+            assert.deepEqual([rank,num,out.length],[150,151,1]);
+            const w=new Map(out[0].map(([v,c])=>[v[i],c]));
+            assert.ok(w.get(14)&&w.get(19));
+            const ratio=w.get(19)*pow(w.get(14),-1)%p;
+            assert.equal(ratio,expected[index++]);
+            console.log({sign,active:[i+1,j+1],ratio});
+        }
+    }
+
+    // Initial active test for start 44. Both ranks are modular only.
+    // The --exact44 option can be very slow due to coefficient growth.
+    for(const sign of [1,-1])for(let i=1;i<3;i++)for(let j=i+1;j<4;j++){
+        const {rank,num,out}=pair(sign,i,j,8,9,6);
+        assert.deepEqual([num,rank,out.length],[277,259,8]);
+        console.log({sign,active:[i+1,j+1],start:44,num,rank,principal:out.length});
+        if(process.argv.includes('--exact44'))console.log(exact(sign,i,j,8,9,6));
+    }
 }

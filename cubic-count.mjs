@@ -47,3 +47,14 @@ for(let n=4;n<=18;n++){
     }
     console.log({n,A,B,d,c,h,delta});
 }
+
+// Uniform cap 32 and the unrestricted rational obstruction.
+const relaxed=[count(46,14,0),count(44,14,0),count(43,13,0),count(41,13,0)];
+assert.deepEqual(relaxed,[3402,2453,2888,2044]);
+const codim=relaxed[0]-relaxed[1]-relaxed[2]+relaxed[3];
+const envelope=504+codim-4+384;
+const upper45=envelope*343+3*49+7;
+assert.equal(envelope,989);
+assert.equal(upper45,339381);
+assert.equal(990*343-upper45,189);
+console.log({relaxed,codim,envelope,upper45});

@@ -4,12 +4,15 @@ public static partial class Ninth {
     static int Deg(int i){return i==0?31:32;}
     sealed class Family {
         public int i,j,r,s,x,y,n,E,expected,number;
-        public Family(int i,int j,int x,int y,int n,int expected,int number){
+        public Family(int i,int j,int x,int y,int n,int expected,int number,bool repaired=false){
             this.i=i;this.j=j;this.x=x;this.y=y;this.n=n;
             this.expected=expected;this.number=number;
             int[] p=Enumerable.Range(0,4).Except(new[]{i,j}).ToArray();
             r=p[0];s=p[1];E=50-x-y;
-            Check(Deg(r)-2*x>=6+2*(n-1)&&Deg(s)-2*y>=6+2*(n-1),"Selector degree");
+            if(repaired){
+                // Only used on the quotient by S, after the rational lifts in REPAIRS.md.
+                Check(n==5&&(i==0?(x==10&&y==8||x==8&&y==10):(x==9&&y==8||x==7&&y==10)),"Repair family");
+            }else Check(Deg(r)-2*x>=6+2*(n-1)&&Deg(s)-2*y>=6+2*(n-1),"Selector degree");
         }
         public int Key(int a,int b,int dx=0,int dy=0){
             int[] t=new int[4];
