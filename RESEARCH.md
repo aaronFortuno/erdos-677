@@ -1,6 +1,6 @@
 # Erdős 677 — quadern de recerca
 
-29 de desembre de 2026 · Set línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
+29 de desembre de 2026 · Nou línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
 
 La [versió revisada de la prova i els experiments](https://github.com/aaronFortuno/erdos-677/tree/80c1d9161f4ce0e12db1040f5a4c7407f1135960) és pública. La revisió adversarial amb IA ha conclòs sense objeccions pendents. El 29 de desembre el formulari d’Erdős Problem a Day va rebutjar la tramesa per la quota diària. S’ha programat un sol reintent per al 30 de desembre. A data d’aquesta anotació no hi ha justificant de recepció ni veredicte extern.
 
@@ -317,4 +317,73 @@ L’exemple anterior $L^4+iL^3$ per a $0\le i\le20$ queda descartat perquè l’
 
 **Bloqueig.** Amb els graus actuals, demanar totes les coordenades fins a la capa 19 requeriria 75.460 sortides per a 54.760 incògnites. Això impossibilita la sobrejectivitat de l’aplicació completa però deixa oberta la possibilitat d’obtenir alguna forma concreta. La prova local no exclou que les 21 coincidències es reparteixin entre intervals diferents.
 
-**Pas següent concret.** Aprofitar els 321 graus de llibertat de la matriu actual. Després d’imposar que les 54.439 sortides siguin nul·les, calcular sobre el nucli les formes de grau 15 de la capa 17 en les desviacions $s-1,t-1$. Comprovar si tenen un zero projectiu comú. Si no en tenen, caldrà convertir el resultat modular en una cota real efectiva per a les formes i controlar els denominadors. L’objectiu de fons és poder tractar una regió sencera de proporcions, incloses les que no s’acosten a 1. Fer créixer només l’exponent local no bastarà per resoldre el problema global.
+**Pla de la setena via.** Aprofitar els 321 graus de llibertat de la matriu actual. Després d’imposar que les 54.439 sortides siguin nul·les, calcular sobre el nucli les formes de grau 15 de la capa 17 en les desviacions $s-1,t-1$. Comprovar si tenen un zero projectiu comú. Si no en tenen, caldrà convertir el resultat modular en una cota real efectiva per a les formes i controlar els denominadors. L’objectiu de fons és poder tractar una regió sencera de proporcions, incloses les que no s’acosten a 1. Fer créixer només l’exponent local no bastarà per resoldre el problema global.
+
+## Vuitena via. Què podem imposar amb els 321 graus de llibertat
+
+**Resultat.** Per als blocs de set, baixem de 18 a **17** en intervals més amples. Les dues estimacions exactes són a [KERNEL.md](KERNEL.md). N'hi ha prou de recordar aquestes versions simplificades, sempre amb $X=n+4$ i sense restringir el segon centre.
+
+| Llindar de $N$ | Amplada a partir de $N$ | Màxim |
+|---|---:|---:|
+| $2^{100\,000\,000}$ | $N^{409/500}$ | 17 |
+| $2^{650\,000\,000}$ | $N^{5/6}$ | 17 |
+
+La resposta a la pregunta pendent és que les formes de grau 15 de la capa 17 **no tenen cap zero projectiu comú**. Hem mantingut les 54.439 condicions racionals i hem afegit només set coordenades per cada coeficient nou sobre el cos $E=\mathbb Q(c^{1/7})$. El rang de la matriu ampliada és 54.719. Per tant, dels 321 graus de llibertat en podem emprar 280 simultàniament després d'estendre els escalars. En queden 41. No es pot inferir d'això que totes les prescripcions es puguin fer amb coeficients racionals.
+
+El segon canvi és posar grau 13 als tres parells. Cada monomi conté ara un factor de cadascun dels tres mcd. L'argument del producte truncat de Cheung Wang dona $\gcd(X,Y)>X^{7/50}$ amb constants explícites. Així, qualsevol valor enter no nul de l'auxiliar és almenys el producte dels tres mcd, fins i tot si comparteixen primers. Això permet guanyar amplada ja amb la matriu racional. Per obtenir la segona cota prenem la norma a través de les set immersions d'$E$. A les altres sis només tenim les anul·lacions de la matriu inicial. Aplicar a totes set les cancel·lacions addicionals seria incorrecte.
+
+La quarta terna disjunta és $(5/3,10/3,20/3)$. Amb les tres de la via anterior cal ometre com a mínim quatre de les 21 etiquetes. La cinquena terna $(15/2,15,30)$ se solapa amb $(15,30,60)$ i no podem descomptar una cinquena etiqueta. Si n'hi hagués exactament 17 haurien de faltar 15 o 30. El verificador troba 54 patrons mínims d'omissió entre les etiquetes de les cinc ternes.
+
+També obtenim la cota de 17 **en total** per a algunes unions d'intervals separats. Per exemple, per al primer llindar, els intervals d'amplada $N^{81/100}/4$ que comencen a $N$, $7N/4$ i $23N/12$. La progressió d'índexs del §6 permet augmentar el nombre d'intervals amb $N$.
+
+### Càlculs i revisió
+
+Els [tres càlculs de rang](https://github.com/aaronFortuno/erdos-677/actions/runs/52527126862) han donat rang complet mòdul 11 a la [versió del verificador](https://github.com/aaronFortuno/erdos-677/tree/de42deae3a3b491ca53072f2ba32e186d7b3a032). La primera execució local dels graus 13 es va interrompre i no l'hem comptada. El cas original sí que s'havia completat localment. La reproducció pública va emprar AVX-VNNI al cas original i AVX2 als altres dos.
+
+| Cas | Monomis | Files racionals | Files afegides | Rang comprovat |
+|---|---:|---:|---:|---:|
+| Original | 54.760 | 54.439 | 280 | 54.719 |
+| Odd | 64.000 | 63.602 | 350 | 63.952 |
+| Fourth | 64.000 | 63.602 | 350 | 63.952 |
+
+Dues revisions adversarials amb IA han separat la demostració matemàtica i el codi. La segona ha contrastat dotze files de mostra amb un càlcul diferent, ha provat quatre matrius petites i ha revisat l'alternativa AVX2. Els revisors no han tornat a executar les tres grans eliminacions per si mateixos. Les comprovacions aritmètiques s'han ampliat després del càlcul dels rangs.
+
+Per reproduir les comprovacions, cal executar cada eliminació en un procés independent de PowerShell 7.6 de 64 bits. La matriu més gran ocupa uns 4,1 GB més la memòria de treball.
+
+```sh
+node kernel.mjs
+pwsh -NoProfile -File ./VerifyKernel.ps1 -Case Original
+pwsh -NoProfile -File ./VerifyKernel.ps1 -Case Odd
+pwsh -NoProfile -File ./VerifyKernel.ps1 -Case Fourth
+```
+
+## Novena via. Quatre coincidències amb un paràmetre comú
+
+**Resultat.** La [prova polinòmica](POLYNOMIAL.md) redueix de 8 a **3** el màxim en intervals curts i amplia l'exponent d'$1/40000$ a $1/38000$. Per a $N\ge2^{10^8}$ la mateixa cota de tres s'aplica al conjunt sencer
+
+$$
+\bigcup_{\substack{1\le a\le N^{1/10000000}\\ a\in\mathbb Z}}
+[aN,aN+N^{1/38000}].
+$$
+
+Al llindar ja són 1.024 intervals. Amb sis unions com aquesta, encara que tinguin bases diferents, cobrim com a màxim 18 coincidències grans.
+
+Per què quatre punts ajuden? Amb tres etiquetes no alineades, el nombre de coordenades dels radicals podia ser tan gran com el de combinacions de les arrels. Amb quatre etiquetes hi ha 2.401 combinacions i com a màxim 343 coordenades. El problema és demostrar que el polinomi que construïm no s'anul·la idènticament. Un primer argument de continuació exigia controlar els valors crítics dels polinomis. En la revisió ha sorgit una manera de prescindir d'aquesta hipòtesi. Les rotacions de les arrels setenes a l'infinit permeten moure les arrels d'una equació i deixar quietes les d'una altra. Amb una transposició local i commutadors successius podem actuar sobre un sol factor. Això prova la independència necessària sobre $\mathbb Q(Z)$.
+
+El recompte uniforme dels coeficients era massa car per recuperar l'amplada de la sisena via. Hem escollit com a paràmetre la part entera del menor quocient $X_i/a_i$. Per a aquest índex el residu és menor que $a_i$. A la resta els assignem límits diferents segons el grau de cada monomi. Amb 43.218 monomis i 10.290 condicions la desigualtat final encara té més de 178.000 bits de marge al llindar. El §3 detalla el càlcul.
+
+**Famílies a escales molt diferents.** Per a un mateix enter $L\ge2^{10^8}$, tots els centres $h(L)$ de polinomis enters de grau entre 1 i 400, coeficient principal positiu i suma dels valors absoluts dels coeficients com a màxim 21 permeten en conjunt tres coincidències com a màxim. Això inclou els 8.400 centres $L^j+iL^{j-1}$, $1\le j\le400$, $0\le i\le20$. L'exemple de grau 5 cau amb la cota de 17. El de grau 7 sobreviu als tests de distància però queda exclòs per aquest argument si hi volem posar quatre coincidències. No s'ha trobat cap coincidència real.
+
+La primera revisió adversarial amb IA ha proposat el pas a quatre punts i l'argument de les rotacions. Una altra ha examinat de manera independent la prova completa i les constants dels graus fins a 400. La tercera ha revisat l'elecció de coeficients de mides diferents, la unió d'intervals i el control probabilístic. El fitxer de comprovacions aritmètiques de la vuitena via inclou també els recomptes d'aquesta. La revisió humana externa continua pendent.
+
+### Per què encara hi caben 21 etiquetes
+
+El §5 de la nota polinòmica dona un control que no depèn d'un patró triat a mà. Si per a cada etiqueta triem un primer centre a l'atzar entre $N$ i $2N$ en una classe admissible mòdul 60, la probabilitat que els 21 passin alhora tots els tests de mides, distàncies, direccions racionals i paràmetres comuns de les notes tendeix a 1. La prova és un recompte asimptòtic. Només se satisfan les restriccions examinades. No es construeixen els segons centres que exigeix l'equació de productes. No és una estimació de la probabilitat d'una coincidència.
+
+**Bloqueig global.** La cota per a tots els inicis continua sent 21, condicionada a les exclusions finites externes de [SEVEN.md](SEVEN.md). No hem demostrat que la conjectura sigui certa per a longitud set ni per a totes les longituds.
+
+### Pas següent concret
+
+El [§8 de la vuitena nota](KERNEL.md) trasllada el producte truncat a les 49 cel·les de la graella de mcd. Totes satisfan $X^{7/50}<\gcd(X-i,Y-j)<1440X^{4/25}$ per a $-3\le i,j\le3$. En el primer dels tres parells, imposar que el factor polinòmic s'anul·li a $(1,\eta)$, $\eta=\pm1$, força també el zero a $(-1,-\eta)$. Amb el zero de l'origen obtenim dos divisors més i el divisor de l'avaluació passa de $T^{21/50}$ a més de $T^{7/10}/2$.
+
+Cal provar el rang amb una base de 39 binomis en aquest parell i 40 en cadascun dels altres dos. Per als ordres $14,3,0$ hi ha 62.400 columnes i 62.279 files. El canvi de signe $\sigma$ de la primera arrel transforma $\eta$ en $\sigma\eta$. Per això es pot triar $\eta=\sigma$ a cada terna. Primer cal contrastar les files generades per diferències. Després cal verificar el rang i recalcular el cost dels determinants. Les 121 columnes de marge no garanteixen el rang. L'objectiu de fons és aprofitar aquesta informació aritmètica també quan els primers centres no són propers.
