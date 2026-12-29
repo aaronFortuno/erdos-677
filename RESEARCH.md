@@ -1,6 +1,6 @@
 # Erdős 677 — quadern de recerca
 
-29 de desembre de 2026 · Tretze línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
+29 de desembre de 2026 · Catorze línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
 
 La [versió revisada de la prova i els experiments](https://github.com/aaronFortuno/erdos-677/tree/80c1d9161f4ce0e12db1040f5a4c7407f1135960) és pública. La revisió adversarial amb IA ha conclòs sense objeccions pendents. El 29 de desembre el formulari d’Erdős Problem a Day va rebutjar la tramesa per la quota diària. S’ha programat un sol reintent per al 30 de desembre. A data d’aquesta anotació no hi ha justificant de recepció ni veredicte extern.
 
@@ -580,3 +580,90 @@ Hem obtingut una altra condició necessària. **Si hi ha vuit coincidències**, 
 L'assaig directe de [eight.mjs](eight.mjs) amb quatre graus senars iguals i el patró de talls del §6 de la nota és massa gran. A grau 9 ja hi ha més condicions que monomis. El primer grau amb prou monomis per a aquest recompte brut és 33. Una matriu densa de 144.345.033 per 146.410.000 entrades, a un byte per entrada, ocuparia més de 21 petabytes. És un càlcul de dimensions. No hem construït aquesta matriu ni en deduïm cap resultat de rang.
 
 La conjectura general continua oberta. **El límit global de 21** manté les condicions sobre les exclusions finites externes de [SEVEN.md](SEVEN.md). No hem demostrat l'existència de cap coincidència.
+
+## Catorzena via. Quatre quocients simultanis
+
+**29 de desembre de 2026.** Hem estudiat la quaterna $(5/4)(5/2)(6/5)=15/4$ i també el patró de dos productes iguals, amb $6\cdot12=(6/5)\cdot60$ com a exemple. Hem obtingut un avenç per a intervals curts i hem identificat què impedeix traslladar el mètode de les ternes a l'amplada gran.
+
+### Resultat per a quatre punts
+
+La [prova amb un paràmetre comú](FOUR-AFFINE.md) funciona per a qualssevol quatre etiquetes projectives diferents dels quocients admesos. Per tant, inclou les dues famílies de quaternes que ens interessaven. Es manté el llindar $N\ge2^{10^8}$. Per a cada fila de la taula comptem els parells disjunts de blocs de set enters amb el mateix mcm i amb primer centre $X=n+4$ dins de la unió de tots els intervals indicats. L'altre centre és lliure.
+
+| Inicis dels intervals | Amplada | Intervals al llindar | Cota total |
+|---|---:|---:|---:|
+| $N$ | $N^{1/28200}$ | 1 | 3 |
+| $aN$, enters $1\le a\le N^{1/10000000}$ | $N^{1/28500}$ | 1.024 | 3 |
+| $aN$, enters $1\le a\le N^{1/5000000}$ | $N^{1/29000}$ | 1.048.576 | 3 |
+| $aN$, enters $1\le a\le N^{1/2000000}$ | $N^{1/30000}$ | 1.125.899.906.842.624 | 3 |
+
+Abans teníem amplada $N^{1/38000}$ per als mateixos inicis de la segona fila. Ara, en aquesta fila, l'exponent creix exactament un terç. Al llindar, cada interval és $2^{10^8/114000}$ vegades més ample. Els intervals múltiples tenen buits molt grans. No es pot interpretar la unió com si cobrís tot l'espai entre el primer i l'últim.
+
+Per veure com funciona la prova, suposem que hi ha quatre primers centres. Cadascun es pot escriure com $X_i=a_iT+c_i$, amb un mateix enter $T$ molt gran i uns desplaçaments petits. Triant bé $T$ fem que un dels desplaçaments sigui particularment petit. Així podem treballar amb les quatre equacions alhora mitjançant una sola variable principal.
+
+La construcció aprofita la independència **lineal** dels monomis amb exponents del 0 al 6 sobre el cos de funcions racionals demostrada a [POLYNOMIAL.md, §1](POLYNOMIAL.md). Tallem a grau 23. Hi ha 24.402 monomis i com a màxim 8.232 equacions racionals. La novetat és controlar separadament el pes dels tres desplaçaments més grans i les potències altes de la variable principal. També separem el terme polinòmic inicial de la correcció, que comença dos ordres més avall.
+
+Hem comprovat què passa si ignorem aquesta separació. El coeficient de $\log_2 A$ en el marge del recompte passa a ser $-7864,5$, cosa que impedeix justificar el mètode amb aquests paràmetres per a tot $N$. Amb la separació és $+24,5$. El recompte dona un polinomi enter no nul que hauria de prendre un valor enter de mòdul inferior a un. Per evitar que el zero sigui legítim, fem servir el producte sobre les 2.401 tries de les arrels. El polinomi resultant és no nul i hauria de tenir una arrel entera més gran del que permeten els seus coeficients. La contradicció exclou els quatre punts. La matriu de 24.402 columnes no s'ha d'eliminar per demostrar-ho.
+
+### Les sis cadenes
+
+La [nota de les sis cadenes](FOUR-CHAINS.md) segueix el camí proposat a la tretzena via. Les sis ordenacions dels tres primers factors produeixen sis punts diferents on podem estudiar el polinomi auxiliar. Per al segon patró, $r_1r_2=r_3r_4$, n'hi ha prou amb recórrer l'aresta de l'etiqueta 3 en sentit invers. Les equacions es mantenen.
+
+En restringir el polinomi apareixen tres radicals independents, cadascun amb exponents de 0 a 6. Si un monomi necessita més grau que el disponible, el coeficient corresponent ha de ser zero. Hem aplicat aquest principi tant al valor com a quatre derivades tangents. Una relació d'Euler evita comptar dues vegades una mateixa condició. La interpolació simultània dels valors i les primeres derivades demostra la independència dels tests sobre la capa formal.
+
+| Capa a grau 9 | Condicions recuperables pel valor | Addicionals per derivades | Total |
+|---|---:|---:|---:|
+| 10 | 24 | 0 | 24 |
+| 11 | 120 | 0 | 120 |
+| 12 | 336 | 24 | 360 |
+| 13 | 702 | 234 | 936 |
+| Total | 1.182 | 258 | 1.440 |
+
+Per a les dues quaternes de prova hem identificat també coordenades concretes per ometre, amb pivots verificats mòdul 31. Això dona una manera de reconstruir aquestes equacions quan s'anul·len les anteriors i les que conservem. Els rangs calculats són els dels tests sobre els coeficients, sense cap afirmació de rang complet de la matriu original.
+
+### Per què l'amplada gran continua pendent
+
+Per a l'amplada $N^{41/100}$, a grau 9 encara tenim 1.141.093 condicions per a 456.976 monomis. Amb el patró de talls assajat, a partir de grau senar comú 19 totes les capes completes tenen prou grau perquè ja no hi falti cap dels monomis que busquem. Fins i tot repeticions de les mateixes derivades deixen de donar estalvis per aquest criteri.
+
+Hem explorat també tots els repartiments dels quatre graus, admetent paritats diferents. Per al patró del §5 i els marges estudiats, fins i tot sobreestimant l'estalvi de les derivades d'ordres superiors, el primer encaix de dimensions apareix a grau total 127. La tria $(31,32,32,32)$ dona 126.140.994 condicions i 126.179.429 monomis. Una matriu densa a un byte per entrada passaria de 21,13 a 15,92 petabytes. No s'ha construït. No és un límit de memòria per a tots els algorismes possibles.
+
+### Què passa a la primera capa parcial
+
+A $(31,32,32,32)$, les capes fins a la 49 s'anul·len senceres. A la 50 el grau residual és 27 i només demanem que els coeficients de Taylor fins a l'ordre 46 siguin zero al punt central $(1,1,1)$. Hem estudiat si es pot recuperar algun d'aquests coeficients a partir de les sis cadenes. La [prova per a la capa 50](FOUR-JETS.md) dona una resposta negativa si només fem servir els valors i totes les derivades fins a l'ordre vuit de la capa als sis punts de les cadenes.
+
+La distinció important és entre dues preguntes. La primera és si les dades de les cadenes comparteixen informació amb les del punt central. Fins a ordre tres són independents per interpolació. A partir de l'ordre quatre sí que hi ha informació compartida. En una recta que surt del centre, després d'imposar els zeros centrals, el polinomi només pot contenir les potències 47 a 50. Això explica la primera relació a cada cadena. L'operador d'Euler de la nota permet comptar-les totes fins a ordre vuit.
+
+| Ordre màxim a les sis cadenes | Condicions compartides sobre el cos dels radicals | Condicions centrals recuperables només amb aquests tests |
+|---:|---:|---:|
+| 3 | 0 | 0 |
+| 4 | 6 | 0 |
+| 5 | 24 | 0 |
+| 6 | 60 | 0 |
+| 7 | 120 | 0 |
+| 8 | 210 | 0 |
+
+La segona pregunta és si les equacions originals forcen alguna anul·lació en aquesta informació compartida. Hem construït polinomis admissibles que compleixen totes les condicions anteriors i poden donar qualsevol valor a les 210 coordenades compartides. La clau ha estat passar de 128 a 216 monomis de la capa amb multiplicador arbitrari al cos dels radicals. Per representar una mateixa coordenada hi ha set tries dels exponents mòdul set. Podem admetre més d'una variable amb exponents restringits si les quatre restriccions juntes descarten com a màxim sis tries.
+
+Hem obtingut rang 210 sobre 216 columnes mòdul 10.007 en les 846 quaternes ordenades del tipus de tres factors i les 1.944 de dos contra dos. Comptem ordenacions, no conjunts diferents de quatre etiquetes. El resultat exclou aquest tipus de deducció a la capa 50. No afirma que la matriu auxiliar sencera tingui rang complet ni que siguin inútils altres relacions entre capes.
+
+### Reproducció i revisió
+
+```sh
+node four-affine.mjs
+node four-chains.mjs
+node four-chains.mjs --pivots
+node four-degrees.mjs
+node four-jets.mjs
+node four-boxes.mjs
+node remaining.mjs
+node seven.mjs
+```
+
+La variant `--pivots` escriu en JSON les coordenades recuperables de les dues quaternes. Les revisions adversarials amb IA han contrastat separadament la prova amb paràmetre comú i les sis cadenes. S'han verificat els marges amb aritmètica entera, les dues orientacions i les llistes de pivots mitjançant una segona reducció per valoracions primeres. També s'han repetit els 266 rangs de la reducció de [SEVEN.md](SEVEN.md). Una tercera revisió ha repetit els 2.790 rangs de la capa parcial amb extracció de coeficients sobre les rectes, independent de la recurrència que utilitza el verificador. No hi ha encara revisió humana externa.
+
+### Pas següent concret
+
+A l'ordre nou, la projecció de la nota té 336 coordenades sobre el cos dels radicals, és a dir, 115.248 sobre els racionals. Els 216 monomis amb multiplicador lliure ja no basten. El recompte de `four-boxes.mjs` dona 560 posicions possibles. Les altres 344 aporten 62.090 coordenades racionals amb multiplicadors restringits. En total en tenim 136.178 provinents de monomis que comencen directament a la capa 50.
+
+Començaria per $(5/4,5/2,6/5,15/4)$. Cal calcular el rang de la projecció d'ordre nou amb els 216 multiplicadors lliures, passar al quocient per la seva imatge i afegir-hi les coordenades parcials de les altres 344 posicions. Si encara falta rang, caldrà comprovar quines combinacions de monomis que comencen abans de la capa 50 poden anul·lar les capes anteriors i aportar les direccions que falten. Un dèficit en aquesta primera prova tot sol no demostraria cap estalvi.
+
+**La cota de vuit es manté a l'amplada gran.** No hem exclòs les quaternes en tot aquest rang. La cota global continua sent 21 sota les hipòtesis externes de [SEVEN.md](SEVEN.md). Les proves locals no les necessiten. El control de centres artificials de [POLYNOMIAL.md, §5](POLYNOMIAL.md) s'ha actualitzat per incloure les noves unions.

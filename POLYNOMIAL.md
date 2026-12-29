@@ -2,6 +2,8 @@
 
 **Erdős 677 · Length seven · Research note for review · 29 December 2026**
 
+**Update.** [FOUR-AFFINE.md](FOUR-AFFINE.md) improves the short-interval and multiple-interval bounds in this note, using the independence and norm arguments below.
+
 ## Statements
 
 Write $F(X)=X(X^2-1)(X^2-4)(X^2-9)$. A collision means $M(n,7)=M(m,7)$ with $0\le n$, $m\ge n+7$, where $M(n,7)$ is the least common multiple of $n+1,\ldots,n+7$. Its first centre is $X=n+4$ and the later one is $Y=m+4$.
@@ -226,7 +228,7 @@ a contradiction. This proves the third row of the statement, also for nonmonic p
 The preceding examples no longer witness the limits of the method. Here is a different control. As $N$ tends to infinity through integers, fix the 21 labels with one choice of 2 or 4. For each label, independently choose a first centre uniformly in $[N,2N)\cap\mathbb Z$ in one prescribed residue class modulo 60. With probability tending to one the centres are distinct and pass **all** the following necessary tests simultaneously.
 
 - The log-height conditions in [TRIPLES.md](TRIPLES.md).
-- The full affine estimate in [AFFINE.md](AFFINE.md) and all interval and polynomial estimates of this note.
+- The full affine estimate in [AFFINE.md](AFFINE.md) and all interval and polynomial estimates of this note and [FOUR-AFFINE.md](FOUR-AFFINE.md).
 - The spacing and rational-direction exclusions of [DIAGONAL.md](DIAGONAL.md), [PROGRESSIONS.md](PROGRESSIONS.md), [KERNEL.md](KERNEL.md), [SHIFT.md](SHIFT.md), [COVER.md](COVER.md), [ELEVEN.md](ELEVEN.md) and [EIGHT.md](EIGHT.md), including the corresponding unions.
 
 The classes can be taken to satisfy the elementary defect test of [SEVEN.md](SEVEN.md). For $r=2^i3^j5^k$ choose initial defect exponents $\max(0,-i),\max(0,-j),\max(0,-k)$ and final ones $\max(0,i),\max(0,j),\max(0,k)$. Each triple of exponents can be realized by a class of starts modulo 60 by the Chinese remainder theorem. Choose $X=n+4$ in the first such class shifted by 4 and reserve the last class for the later start. We supply no second centres satisfying (2) and no collisions. All probability bounds below are unchanged up to constant factors by restricting to the prescribed classes.
@@ -241,7 +243,7 @@ $$
 (3L^{1/(24000d)})^{d+1}\le L^{0.001},
 $$
 
-by $d+1\le 2d$ and $\log_2 L>120000d$. Summing over the $O(N)$ parameters and $O(\log N)$ degree bounds gives $O(N^{1.002}\log N)$ possible ordered pairs out of $N^2$. This excludes (1a) as a way of covering even two centres as well. Indeed for any allowed starting scale $N'$ of (1a), taking $L=\lfloor N'\rfloor$ represents every covered centre by $aZ+c$ with $a+c\le3(N')^{1/38000}$. Thus $\log_2 L>120000+24000\log_2(3(N')^{1/38000})$. A last union bound proves the assertion.
+by $d+1\le 2d$ and $\log_2 L>120000d$. Summing over the $O(N)$ parameters and $O(\log N)$ degree bounds gives $O(N^{1.002}\log N)$ possible ordered pairs out of $N^2$. This excludes both (1a) and the unions of [FOUR-AFFINE.md](FOUR-AFFINE.md) as ways of covering even two centres as well. Indeed for any allowed starting scale $N'$ of these unions, taking $L=\lfloor N'\rfloor$ represents every covered centre by $aZ+c$ with $a+c\le3(N')^{1/28200}$. Thus $\log_2 L>120000+24000\log_2(3(N')^{1/28200})$. A last union bound proves the assertion.
 
 Thus improving these geometric tests still leaves the need to use arithmetic information about the points, or to obtain exclusions of a different scale or type.
 

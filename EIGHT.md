@@ -2,6 +2,8 @@
 
 **Erdős 677 · Length seven · Research note for review · 29 December 2026**
 
+**Update.** [FOUR-CHAINS.md](FOUR-CHAINS.md) investigates the proposed four-point construction in §6. [FOUR-JETS.md](FOUR-JETS.md) analyses its first partial layer for unequal degrees. [FOUR-AFFINE.md](FOUR-AFFINE.md) gives a stronger bound on shorter intervals with a different four-point method.
+
 ## Statement
 
 Let $M(n,7)=\operatorname{lcm}(n+1,\ldots,n+7)$. For real $N\ge2^{10^8}$ there are **at most eight** integer pairs $0\le n$, $m\ge n+7$, $M(n,7)=M(m,7)$ with first centre $X=n+4$ in
