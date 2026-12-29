@@ -1,0 +1,31 @@
+Constant inequalities and discrete triangles passed.
+{ pairs: 13016, nonzero: 9687, incidences: 217734, collisions: 0 }
+Finite prime test fooled by aligned blocks for 14 primes.
+k=2048  later hits=399  Wm/(k log L)=1.02060
+  aligned 1/2            196  shared/Wm=0.49024
+  half-overlap 1/2        91  shared/Wm=0.22610
+  displaced 1/2            0  shared/Wm=0.00000
+  aligned 2/3            134  shared/Wm=0.33653
+  adjacent                 0  shared/Wm=0.00000
+  initial                  0  shared/Wm=0.00000
+k=8192  later hits=1470  Wm/(k log L)=1.00181
+  aligned 1/2            762  shared/Wm=0.51791
+  half-overlap 1/2       396  shared/Wm=0.26864
+  displaced 1/2            0  shared/Wm=0.00000
+  aligned 2/3            486  shared/Wm=0.33026
+  adjacent                 0  shared/Wm=0.00000
+  initial                  0  shared/Wm=0.00000
+k=32768  later hits=5431  Wm/(k log L)=0.98228
+  aligned 1/2           2764  shared/Wm=0.50774
+  half-overlap 1/2      1386  shared/Wm=0.25503
+  displaced 1/2            0  shared/Wm=0.00000
+  aligned 2/3           1814  shared/Wm=0.33423
+  adjacent                 0  shared/Wm=0.00000
+  initial                  0  shared/Wm=0.00000
+k=131072  later hits=20741  Wm/(k log L)=0.99134
+  aligned 1/2          10362  shared/Wm=0.49948
+  half-overlap 1/2      5162  shared/Wm=0.24875
+  displaced 1/2            0  shared/Wm=0.00000
+  aligned 2/3           7005  shared/Wm=0.33762
+  adjacent                 0  shared/Wm=0.00000
+  initial                  0  shared/Wm=0.00000
