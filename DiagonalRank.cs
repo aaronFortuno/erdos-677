@@ -6,8 +6,12 @@ using System.Diagnostics;
 using System.Runtime.Intrinsics;
 using System.Runtime.Intrinsics.X86;
 using System.Threading.Tasks;
-public static class DiagonalRank {
-#if PROGRESSIONS
+public static partial class DiagonalRank {
+#if COVER37
+    const int P=37;
+#elif COVER
+    const int P=31;
+#elif PROGRESSIONS
     const int P=11;
 #else
     const int P=43;
@@ -254,9 +258,14 @@ public static class DiagonalRank {
         Check(L<=20 && d1>=1 && d2>=1 && d3>=1 && weight>=1);
         int[] off=new int[L+2],cut=new int[L+1];
         for(int n=0;n<=L;n++){
-#if PROGRESSIONS
+#if COVER
+            int h=L==17 ? (n<=14?n:n==15?8:n==16?2:0)
+                        : (n<=10?n:n==11?8:n==12?5:n==13?1:0);
+#elif PROGRESSIONS
 #if KERNEL
-#if ODD
+#if SHIFT
+            int h=n<=17?n:n==18?15:n==19?3:0;
+#elif ODD
             int h=n<=17?n:n==18?17:n==19?7:0;
 #else
             int h=n<=16?n:n==17?16:n==18?6:0;
@@ -270,7 +279,13 @@ public static class DiagonalRank {
             cut[n]=h;
             off[n+1]=off[n]+49*(h+1)*(h+2)/2;
         }
-#if PROGRESSIONS
+#if COVER
+        Check((P==31 || P==37) && d1==d2 && d2==d3);
+        Check((d1==11 && L==17 && off[L+1]==35868) ||
+              (d1==9 && L==14 && off[L+1]==17444));
+        int[] kept=new int[off[L+1]];
+        for(int j=0;j<kept.Length;j++)kept[j]=j;
+#elif PROGRESSIONS
 #if KERNEL
         // Append coefficients in the seven powers of B after specializing A.
 #if ODD
@@ -283,7 +298,9 @@ public static class DiagonalRank {
         for(int n=0;n<=L;n++){
             int q=off[n];
             for(int i=0;i<=cut[n];i++)for(int j=0;j<=cut[n]-i;j++,q+=49){
-#if ODD
+#if SHIFT
+                if(n==18 && i+j==15)extra.Add(q);
+#elif ODD
                 if((n==18 && i+j>15)||(n==19 && i+j>5))extra.Add(q);
 #else
                 if((n==17 && i+j>14)||(n==18 && i+j>5))extra.Add(q);
@@ -292,7 +309,9 @@ public static class DiagonalRank {
             }
             Check(q==off[n+1]);
         }
-#if ODD
+#if SHIFT
+        Check(original.Count==62279 && extra.Count==16);
+#elif ODD
         Check(original.Count==63602 && extra.Count==50);
 #else
         Check(original.Count==54439 && extra.Count==40);
@@ -312,7 +331,10 @@ public static class DiagonalRank {
         cols+=7*extra.Count;
 #endif
         int stride=(cols+15)/16*16;
-#if PROGRESSIONS
+#if COVER
+        var A=Branch(cover[0],L);var B=Branch(cover[1],L);var C=Branch(cover[2],L);
+        var map=CoverProducts();
+#elif PROGRESSIONS
 #if FOURTH
         // A^7=2, B^7=4, C=B^2/A, C^7=8 in characteristic 11.
         var A=Branch(2,L);var B=Branch(4,L);var C=Branch(8,L);
@@ -332,10 +354,16 @@ public static class DiagonalRank {
             tasks.Add((a,b,c,total));
             total+=((d1-a)/2+1)*((d2-b)/2+1)*((d3-c)/2+1);
         }
-#if PROGRESSIONS
+#if COVER
+        Check((total==35937 && cols==35868 && stride==35872) ||
+              (total==17576 && cols==17444 && stride==17456));
+        Note($"p={P} cover, degrees {d1} {d2} {d3}, L={L}, {total} monomials, {cols} conditions");
+#elif PROGRESSIONS
         Note($"p={P} progressions, degrees {d1} {d2} {d3}, L={L}, {total} monomials, {cols} conditions");
 #if KERNEL
-#if ODD
+#if SHIFT
+        Check(total==64000 && cols==62391 && stride==62400);
+#elif ODD
         Check(total==64000 && cols==63952 && stride==63952);
 #else
         Check(total==54760 && cols==54719 && stride==54720);
@@ -363,7 +391,12 @@ public static class DiagonalRank {
                     for(int l=0;l<7;l++)if(z[l]!=0)
                     for(int h=0;h<7;h++)if(x[h]!=0)
                     for(int k=0;k<7;k++)if(y[k]!=0)
-#if PROGRESSIONS
+#if COVER
+                    {
+                        var product=map[h,k,l];
+                        tmp[product.index]+=x[h]*y[k]*z[l]*product.factor;
+                    }
+#elif PROGRESSIONS
 #if FOURTH
                         tmp[7*((h+7-l)%7)+(k+2*l)%7]+=x[h]*y[k]*z[l]
                             *(h<l?inverseTwo:1)*(k+2*l>=7?4:1)*(k+2*l>=14?4:1);
@@ -435,8 +468,63 @@ public static class DiagonalRank {
             }
             Check(idx==(ii+1<tasks.Count?tasks[ii+1].idx:total));
         });
+#if COVER
+        CoverCheck(rows,cols);
         return rows;
+#elif SHIFT
+        return ShiftBasis(rows,cols);
+#else
+        return rows;
+#endif
     }
+#if SHIFT
+    // At eta=+1 all first-factor monomials evaluate to 1.
+    // Subtract the row for x (a=0,u=6), keeping the other factors fixed.
+    static byte[][] ShiftBasis(byte[][] rows,int cols){
+        int[] pivot=new int[49*49];
+        Array.Fill(pivot,-1);
+        var selected=new List<int>();
+        var source=new List<int>();
+        int n=0;
+        for(int a=0;a<7;a++)for(int b=0;b<7;b++)for(int c=0;c<7;c++)
+        for(int u=0;2*u+a<=13;u++)for(int v=0;2*v+b<=13;v++)for(int w=0;2*w+c<=13;w++,n++){
+            int key=(7*b+v)*49+7*c+w;
+            if(a==0 && u==6){
+                Check(pivot[key]<0);
+                pivot[key]=n;
+            }else{
+                selected.Add(n);source.Add(key);
+            }
+        }
+        Check(n==rows.Length && selected.Count==62400);
+        var result=new byte[selected.Count][];
+        Parallel.For(0,result.Length,Options,i=>{
+            int j=pivot[source[i]];
+            Check(j>=0);
+            byte[] cur=rows[selected[i]], sub=rows[j];
+            for(int t=0;t<cols;t++)cur[t]=(byte)((cur[t]+P-sub[t])%P);
+            result[i]=cur;
+        });
+        Note($"Shifted basis: {result.Length} rows, 62279 base and {cols-62279} extra columns.");
+        CheckShiftSamples(result,cols);
+        return result;
+    }
+    static void CheckShiftSamples(byte[][] rows,int cols){
+        int[] indices={0,1,46,293,927,1234,3456,6999,9790,13773,15203,19991,27763,32971,37456,41003,48382,55011,60123,62399};
+#if FOURTH
+        int[] expected={242221024,468476362,671461338,196891015,588691634,813129499,901204055,629212245,509576549,138645809,616974152,82076757,118448953,121740822,539081429,847702477,858473581,33727206,602029302,520156086};
+#else
+        int[] expected={242221024,468476362,671461338,196891015,404721794,654613063,13285222,388459580,191749298,240527618,602843051,501902036,976836728,555680440,791887737,824780491,805002196,410097977,182760764,248405485};
+#endif
+        Check(indices.Length==expected.Length);
+        for(int j=0;j<indices.Length;j++){
+            long h=0;
+            for(int i=0;i<cols;i++)h=(h*257+rows[indices[j]][i])%1000000007;
+            Check(h==expected[j],$"Shifted row {indices[j]} mismatch: {h}");
+        }
+        Note($"Matched {indices.Length} row checksums from shift.mjs.");
+    }
+#endif
     public static bool Run(int d1,int d2,int d3,int weight,bool useScalar=false){
         clock.Restart(); scalar=useScalar;
         Note("VNNI="+(AvxVnni.IsSupported && !scalar)+", AVX2="+(Avx2.IsSupported && !scalar));

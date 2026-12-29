@@ -1,6 +1,6 @@
 # Erdős 677 — quadern de recerca
 
-29 de desembre de 2026 · Nou línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
+29 de desembre de 2026 · Onze línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
 
 La [versió revisada de la prova i els experiments](https://github.com/aaronFortuno/erdos-677/tree/80c1d9161f4ce0e12db1040f5a4c7407f1135960) és pública. La revisió adversarial amb IA ha conclòs sense objeccions pendents. El 29 de desembre el formulari d’Erdős Problem a Day va rebutjar la tramesa per la quota diària. S’ha programat un sol reintent per al 30 de desembre. A data d’aquesta anotació no hi ha justificant de recepció ni veredicte extern.
 
@@ -382,8 +382,73 @@ El §5 de la nota polinòmica dona un control que no depèn d'un patró triat a 
 
 **Bloqueig global.** La cota per a tots els inicis continua sent 21, condicionada a les exclusions finites externes de [SEVEN.md](SEVEN.md). No hem demostrat que la conjectura sigui certa per a longitud set ni per a totes les longituds.
 
-### Pas següent concret
+### Pla de la novena via
 
 El [§8 de la vuitena nota](KERNEL.md) trasllada el producte truncat a les 49 cel·les de la graella de mcd. Totes satisfan $X^{7/50}<\gcd(X-i,Y-j)<1440X^{4/25}$ per a $-3\le i,j\le3$. En el primer dels tres parells, imposar que el factor polinòmic s'anul·li a $(1,\eta)$, $\eta=\pm1$, força també el zero a $(-1,-\eta)$. Amb el zero de l'origen obtenim dos divisors més i el divisor de l'avaluació passa de $T^{21/50}$ a més de $T^{7/10}/2$.
 
 Cal provar el rang amb una base de 39 binomis en aquest parell i 40 en cadascun dels altres dos. Per als ordres $14,3,0$ hi ha 62.400 columnes i 62.279 files. El canvi de signe $\sigma$ de la primera arrel transforma $\eta$ en $\sigma\eta$. Per això es pot triar $\eta=\sigma$ a cada terna. Primer cal contrastar les files generades per diferències. Després cal verificar el rang i recalcular el cost dels determinants. Les 121 columnes de marge no garanteixen el rang. L'objectiu de fons és aprofitar aquesta informació aritmètica també quan els primers centres no són propers.
+
+## Desena via. Els mcd desplaçats i les 121 columnes de marge
+
+Hem recuperat la còpia local conservant els esborranys previs. Abans dels canvis d'aquesta iteració hem comprovat que l'arbre Git local coincideix amb el de la [versió publicada anterior](https://github.com/aaronFortuno/erdos-677/tree/c36bb7008046147b4ca621a1752f071635529317).
+
+**Resultat.** Per als blocs de set, es manté el màxim de 17 i augmenta l'amplada dels intervals on el podem garantir. La [prova amb els mcd desplaçats](SHIFT.md) dona els canvis següents.
+
+| Llindar de $N$ | Exponent anterior | Nou exponent simplificat |
+|---|---:|---:|
+| $2^{100\,000\,000}$ | $409/500$ | $33/40$ |
+| $2^{650\,000\,000}$ | $5/6$ | $169/200$ |
+
+Cada factor de la nova base del primer parell s'anul·la en tres punts. Per exemple, si el signe és positiu, el valor de cada binomi és divisible pels mcd de $(X,Y)$, $(X-1,Y-1)$ i $(X+1,Y+1)$. Fins i tot després de descomptar tots els factors repetits, el divisor garantit en els tres parells junts passa de $T^{21/50}$ a més de $T^{7/10}/2$.
+
+Hem calculat directament una ampliació de la matriu prevista. Hem conservat les 62.279 files racionals i hi hem afegit set coordenades per als 16 coeficients de grau 15 de la capa 18. Els dos grups han donat **rang 62.391 sobre 62.400 elements de base** mòdul 11. Això certifica alhora el rang original de 62.279 i la sobrejectivitat de les 112 condicions noves després d'estendre els escalars. Queden nou graus de llibertat. Aquí les sis immersions no principals també tenen zeros fins al grau 14 a la capa 18. Per això es pot emprar la mateixa majoració en totes set.
+
+Les dues execucions de PowerShell 7.6.9 a Windows amb AVX-VNNI han durat 294,2 i 460,7 segons. El programa ha comparat 20 sumes de comprovació per grup abans de l'eliminació. La revisió independent ha comparat 4.991.280 entrades amb signes i ha provat l'eliminació sobre dotze exemples petits amb rang conegut. Una altra revisió ha comprovat els determinants, l'argument de divisibilitat i els errors analítics.
+
+## Onzena via. Com repartir les 21 etiquetes
+
+La [nota sobre les set ternes](COVER.md) dona dues millores per a amplades intermèdies. Totes dues parteixen de $N\ge2^{10^8}$. Restringim només el centre del primer bloc. En cada fila el màxim és per a la unió sencera.
+
+| Amplada de cada interval | Exemple d'inicis | Màxim anterior | Màxim nou |
+|---|---|---:|---:|
+| $N^{2/3}$ | $N,153N/122,188N/122,219N/122$ | 17 per a un interval | 14 en conjunt |
+| $N^{3/8}$ | $N,226N/115$ | 17 per a un interval | 12 en conjunt |
+
+**Com passem a 14.** De les cinc ternes que ja teníem en retenim tres. Recol·loquem les etiquetes dels altres grups i cobrim totes les 21 amb set ternes disjuntes. La darrera té dues variants perquè 2 i 4 comparteixen etiqueta. Si no poden aparèixer simultàniament els tres membres de cap terna, han de faltar com a mínim set etiquetes.
+
+**Com passem a 12.** Tornem a incorporar les dues ternes antigues i n'afegim onze amb solapaments. L'enumeració dels $2^{21}$ subconjunts i un argument a mà basat en les omissions donen el mateix resultat. Un conjunt de 13 etiquetes sempre conté una terna prohibida. El recompte no construeix cap coincidència.
+
+### Càlculs, fallada i recuperació
+
+| Casos | Graus | Elements de base | Rang certificat | Primer |
+|---|---|---:|---:|---:|
+| 1–5 | 11, 11, 11 | 35.937 | 35.868 | 31 |
+| 6 | 9, 9, 9 | 17.576 | 17.444 | 37 |
+| 7–16 | 9, 9, 9 | 17.576 | 17.444 | 31 |
+
+La primera execució del cas 6 mòdul 31 només va trobar 382 pivots dels 384 del panell que comença a la posició 5.760. El programa no calcula la deficiència total quan falla un panell. Hem conservat la prova fallida com a control. El mateix sistema racional ha donat rang complet mòdul 37 en dues execucions, inclosa la del verificador definitiu. Això és suficient per al rang sobre els racionals. També explica la condició addicional per a les unions de la cota de 12, que requereixen la congruència dels quadrats mòdul $12617=11\cdot31\cdot37$. Per a la cota de 14 n'hi ha prou amb $341=11\cdot31$.
+
+Les revisions adversarials amb IA han contrastat separadament el codi, les desigualtats i els dos arguments combinatoris. La revisió del codi ha comparat més de vuit milions d'entrades per a 31 i ha comprovat el canvi de primer al cas 6. Les comprovacions parcials no substitueixen els rangs. Els revisors no han repetit les grans eliminacions. No hi ha cap veredicte humà extern sobre aquestes notes.
+
+### Reproducció
+
+Cal obrir un procés nou de PowerShell de 64 bits per a cada ordre de verificació. El programa de les ternes encadena els casos i allibera cada matriu abans de començar la següent.
+
+```sh
+node shift.mjs
+node cover.mjs
+node remaining.mjs
+pwsh -NoProfile -File ./VerifyShift.ps1 -Group I
+pwsh -NoProfile -File ./VerifyShift.ps1 -Group II
+pwsh -NoProfile -File ./VerifyCover.ps1
+```
+
+El control negatiu `pwsh -NoProfile -File ./VerifyCover.ps1 -Case 6 -Control31` ha de fallar. No forma part de la verificació positiva.
+
+### Límit i pas següent concret
+
+[remaining.mjs](remaining.mjs) troba 1.868 subconjunts de 12 etiquetes compatibles amb les vint prohibicions en cadascuna de les dues variants. També verifica una selecció de 14 ternes addicionals que, **si aconseguim justificar-les**, eliminarien aquests 1.868 subconjunts. Les tres primeres són $(15/4,5,20/3)$, $(5/4,5/2,10)$ i $(5,12/5,60)$. El pas següent és provar llurs matrius amb graus 9 i talls $8,5,1,0$. Encara no tenim la cota d'11.
+
+Hi ha també un límit combinatori a aquesta estratègia. Fins i tot prohibint hipotèticament totes les ternes alineades en què cap dels tres quocients és el producte dels altres dos, encara quedarien conjunts de nou etiquetes. Per arribar a vuit amb aquest mètode caldria afrontar les relacions de producte que generen les cadenes de [DIAGONAL.md](DIAGONAL.md), o bé introduir altres restriccions.
+
+**El màxim global continua sent 21** amb les exclusions finites externes de [SEVEN.md](SEVEN.md). No hem demostrat que existeixi cap coincidència. El [control de centres artificials](POLYNOMIAL.md) segueix vigent amb les noves amplades. Per avançar globalment cal controlar també punts que no s'acostin a les proporcions tractades.
