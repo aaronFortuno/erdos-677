@@ -2,7 +2,7 @@
 param(
     [ValidateSet('Both','Product','Balanced')][string]$Case='Both',
     [ValidateRange(1,16)][int]$Threads=7,
-    [ValidateSet('Quotient','Full','Twelve','Dual','Ceilings','Relaxed')][string]$Stage='Quotient',
+    [ValidateSet('Quotient','Full','Twelve','Dual','Ceilings','Relaxed','Boundary')][string]$Stage='Quotient',
     [string]$SaveDual='',
     [string]$ReadDual=''
 )
@@ -20,12 +20,13 @@ if ($Stage -eq 'Twelve') {
         if ($LASTEXITCODE) {throw "Failed $test"}
     }
 }
-$files='Ninth.cs','TenthRank.cs','JetLayers.cs','JetTarget.cs','PackedRank.cs','Twelfth.cs','JetDual.cs','DualTransport.cs','DualPairs.cs','PairBounds.cs','RelaxedRank.cs'
+$files='Ninth.cs','TenthRank.cs','JetLayers.cs','JetTarget.cs','PackedRank.cs','Twelfth.cs','JetDual.cs','DualTransport.cs','DualPairs.cs','PairBounds.cs','RelaxedRank.cs','Boundary.cs'
 $source=($files | ForEach-Object {Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot $_)}) -join [Environment]::NewLine
 Add-Type -TypeDefinition $source -CompilerOptions '/unsafe','/optimize'
 foreach ($sign in 1,-1) {
     if (($sign -eq 1 -and $Case -eq 'Balanced') -or ($sign -eq -1 -and $Case -eq 'Product')) { continue }
     if ($Stage -eq 'Twelve') { [Ninth]::Higher($basis,$sign) }
+    elseif ($Stage -eq 'Boundary') { [Ninth]::CheckBoundary($sign,$Threads) }
     elseif ($Stage -eq 'Relaxed') { [Ninth]::CheckRelax($sign,12,18) }
     elseif ($Stage -eq 'Ceilings') { [Ninth]::CheckPairs($sign,$Threads) }
     elseif ($Stage -eq 'Dual') { [Ninth]::CheckDual($basis,$sign,$Threads,$ReadDual) }

@@ -28,8 +28,8 @@ public static partial class Ninth {
         for(int h=0;h<6;h++){
             var z=pts[h];var tab=new int[3][][];
             for(int i=0;i<3;i++){
-                tab[i]=new int[21][];tab[i][0]=new int[13];tab[i][0][0]=1;
-                for(int l=1;l<=20;l++){
+                tab[i]=new int[24][];tab[i][0]=new int[13];tab[i][0][0]=1;
+                for(int l=1;l<=23;l++){
                     var row=tab[i][l]=new int[13];var pre=tab[i][l-1];
                     for(int t=0;t<13;t++)row[t]=Mod((long)z[i]*pre[t]+(t==0?0:pre[t-1]));
                 }

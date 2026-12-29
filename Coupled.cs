@@ -101,7 +101,7 @@ public sealed partial class Layers {
             var pass=new List<int>();
             for(int k=0;k<4;k++)if(k!=i&&k!=j)pass.Add(k);
             r=pass[0];s=pass[1];exponent[r]=x;exponent[s]=y;
-            Check(n>=4&&n<=5&&degree[r]-2*x>=6&&degree[s]-2*y>=6);
+            Check(n>=4&&n<=5&&degree[r]-2*x>=0&&degree[s]-2*y>=0);
             lateResiduals=emit==null&&(omitSide!=0||n==4&&(i!=0||j==3&&x==8&&y==11));
             a.Init(sign);
             if(emit==null){

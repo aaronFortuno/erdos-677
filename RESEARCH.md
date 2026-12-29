@@ -1109,3 +1109,38 @@ Fins i tot disposant de tot $W_{46}$, les sis famílies antigues de cinc passos 
 Entre les 96 famílies només 18 poden aportar-hi res. Són les de cinc passos en què la suma activa arriba a 32 o 33 respectivament. Només cal conservar els termes finals que no mouen cap exponent passiu. Els nuclis d'aquestes 18 famílies sumen com a màxim 1.764 dimensions. Aquí el rang modular del prefix sí que serveix directament per acotar per dalt la dimensió del nucli racional. Podem perdre com a màxim 392 dimensions si volem cobrir aquest quocient. Cadascuna de les tres famílies amb exponents $(9,9)$ ha de donar almenys 98 dimensions independents de totes les altres. Aquesta condició afecta la construcció de prefixos separats i es manté encara que hi afegim tot $W_{46}$.
 
 El pas següent és calcular sobre aquest quocient les tres famílies $(9,9)$ i les tres $(8,9)$ amb selectors complets, conservant els 343 components de la sortida. El resultat local de vuit en intervals d'amplada $N^{41/100}$ es manté. La conjectura general continua oberta.
+
+## Vint-i-unena via. Les direccions que sobreviuen a la projecció
+
+La resposta a la prova proposada és la mateixa per a les dues quaternes. A cada component hem construït el quocient per l'espai $S$ de rang 986 i hi hem conservat les quatre coordenades restants. Això dona un càlcul sobre $4\cdot343=1372$ coordenades. Les sis famílies completes de cinc passos tenen els rangs modulars següents.
+
+| Parella activa | Exponents passius | Rang individual | Rang acumulat |
+|---|---|---:|---:|
+| $(1,2)$ | $(9,9)$ | 343 | 343 |
+| $(1,3)$ | $(9,9)$ | 343 | 686 |
+| $(1,4)$ | $(9,9)$ | 343 | 1.029 |
+| $(2,3)$ | $(8,9)$ | 49 | 1.078 |
+| $(2,4)$ | $(8,9)$ | 49 | 1.127 |
+| $(3,4)$ | $(8,9)$ | 49 | 1.155 |
+
+El rang de les columnes de $S$ i el dels prefixos actius es coneixen exactament en característica zero. Per tant, el rang conjunt modular dona una **cota inferior racional de 1.155** al quocient. Dins de $S$ tenim almenys les 246.960 dimensions demostrades a l'ordre onze, perquè truncar els jets de l'ordre dotze recupera els de l'onze. Així obtenim ara **almenys 248.115 dimensions racionals després de projectar a l'ordre dotze**. Aquesta quantitat i les 325.318 d'abans de projectar mesuren espais diferents.
+
+### D'on surt el límit de 343
+
+Les tres famílies que comencen pel primer índex tenen 490 graus de llibertat cadascuna. Sospitàvem que el rang modular de 343 podia ser un efecte de la reducció. La [prova dels apartats 6 i 7](COUPLED.md) explica per què és un límit exacte sobre els racionals. Un cop eliminat el que ja pertany a $S$, cada família només pot aportar el valor d'una forma de dues variables sobre una recta fixada per la cúbica $G$. Això dona com a màxim una dimensió sobre $K$, és a dir, 343 sobre els racionals.
+
+El punt clau és que el càlcul antic del rang 986 continua donant la mateixa cota si permetem tots els múltiples de la cúbica de grau total 46 en coordenades invertides. Això permet restar-ne un múltiple i comprovar que la resta compleix les desigualtats de parelles anteriors. La revisió independent ha comprovat tant aquest pas com l'equivalència de les dues bases per a les famílies completes i l'elevació del rang del quocient. No ha repetit els 343 càlculs de cada quaterna.
+
+Les sis famílies completes poden donar com a molt 1.176 dimensions al quocient. El solapament de 21 que apareix al càlcul modular encara no és una relació demostrada sobre els racionals. Fins i tot si totes 21 es recuperessin i les dotze famílies petites aportessin les 147 dimensions que tenen com a màxim, arribaríem a 1.323. **En faltarien almenys 49**. La limitació es manté encara que hi afegim tot $W_{46}$, i afecta la construcció en què cada família anul·la el seu propi prefix. El problema general permet altres cancel·lacions.
+
+Per reproduir la projecció, després de l'etapa `Active`, executeu `pwsh -NoProfile -File ./VerifyJetRank.ps1 -Stage Boundary -Threads 4`. La prova d'impossibilitat de les 96 famílies és independent del dèficit numèric del càlcul modular.
+
+### Les altres 72 distribucions i el bloc següent
+
+Hem provat les quinze distribucions possibles de la suma passiva 18 o 17 per a cada parella activa. Tres ja eren a la taula de cada parella. Les dotze restants per parella formen 72 famílies noves, amb 450.513 entrades per quaterna. Quan el grau inicial és inferior a sis només hem utilitzat les potències disponibles. Amb la mateixa correcció triangular, totes les noves famílies tenen prefix injectiu mòdul 72.661 i, per tant, també sobre els racionals. No hi ha cap combinació no nul·la que pugui arribar sola a la capa 50. Es pot comprovar amb `pwsh -NoProfile -File ./VerifyCoupled.ps1 -Stage Splits`.
+
+Tampoc no ajuda combinar abans de temps aquestes quinze distribucions per a una mateixa parella activa i una mateixa suma extrema. Qualsevol correcció passiva que sobrevisqui en el prefix acaba amb exponent almenys 13 o 14. La suma passiva final és com a màxim 22. Això permet reconstruir unívocament la distribució inicial a partir de cada coordenada del prefix. Les diferents distribucions no comparteixen cap equació on es puguin compensar.
+
+El pas següent és canviar la suma inicial. Per exemple, per a $(1,2)$ i $(10,8)$, la correcció passiva de quatre passos arriba a $(14,8)$ a la capa 49. Cal admetre termes independents que **comencin** precisament allà, amb suma activa 27, i calcular el residu després d'eliminar les coordenades radicals que aquests termes poden cobrir. Els termes de reparació també s'han d'incorporar a la sortida de grau 50. Com que les reparacions comencen a la capa 49, cal comprovar si el nou prefix deixa més llibertat a la part extrema de la sortida.
+
+El límit local de vuit en intervals d'amplada $N^{41/100}$ es manté. Encara no tenim la surjectivitat racional de l'ordre dotze ni una resolució general del problema d'Erdős.

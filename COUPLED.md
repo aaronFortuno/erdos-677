@@ -17,6 +17,8 @@ $$
 $$
 after projection. Indeed [CUBIC.md](CUBIC.md) bounds the field span for $W_{46}$ by 985 and [PAIR-LIMIT.md](PAIR-LIMIT.md) bounds the contribution from those five-drop families after extending scalars by 1,617. Here a $K$-space of dimension 985 has rational dimension $343\cdot985$ before scalar extension.
 
+Sections 6–8 give a lower bound of **248,115 after projection** on the unrestricted $W_{45}$ and strengthen the preceding obstruction. The six old five-drop families together with all of $W_{46}$ miss at least 196 dimensions. Even with the additional families below, at least 49 dimensions are missing.
+
 ## 1. The input families
 
 Use the Faber coordinates of [LAYERS.md, `2](LAYERS.md) with $d=(31,32,32,32)$ and $\alpha_i^7=r_i$, where $r$ is the chosen quadruple and the roots are positive. We have $\alpha_4=\alpha_1\alpha_2\alpha_3^\epsilon$ with $\epsilon=1,-1$ respectively. Work in the 343-element power basis of $K=\mathbb Q(\alpha_1,\alpha_2,\alpha_3)$. A start $\ell$ at variable $k$ leaves degree $b=d_k-2\ell$. With $w=Z^{-2}/7$ and the leading factor $w^\ell$ removed, use the series
@@ -120,3 +122,88 @@ In each five-drop family the sum of an active and a passive exponent is at most 
 | $1<i<j$ | $(7,10)$ | 7,399 | 7,392 | 7 |
 
 There are three choices of active pair per type. The total is at most $3(490+14+14+49+14+7)=1764$. A necessary test for this construction, even augmented by all of $W_{46}$, is therefore a map from at most **1,764** rational dimensions onto **1,372**. Losses of more than 392 dimensions from this upper bound rule it out. Each of the three $(9,9)$ families must contribute at least $1372-(1764-490)=98$ dimensions modulo all the others in the quotient. Surjectivity there would still leave the image inside $S$ to be checked.
+
+## 6. Testing the six full families in the quotient
+
+Let $\pi:K^{990}\to K^{990}/S$ be the quotient map. For each of the two quadruples we obtain
+$$
+ \operatorname{rank}_{\mathbb Q}(\pi J_{12}|_{W_{45}})\ \ge\ 1155.
+$$
+In particular $J_{12}(W_{45})$ has rational dimension at least **248,115**. Indeed $J_{12}(W_{46})$ lies in $S$ and truncates to the full 246,960-dimensional image of $J_{11}$ by [DUAL.md](DUAL.md). We can add the lower bound in the quotient to this lower bound inside $S$.
+
+Only the six full five-drop families are used here. The following entries are ranks modulo 72,661, giving lower bounds in characteristic zero.
+
+| Pair | Passive starts | Individual | Cumulative |
+|---|---|---:|---:|
+| $(1,2)$ | $(9,9)$ | 343 | 343 |
+| $(1,3)$ | $(9,9)$ | 343 | 686 |
+| $(1,4)$ | $(9,9)$ | 343 | 1,029 |
+| $(2,3)$ | $(8,9)$ | 49 | 1,078 |
+| $(2,4)$ | $(8,9)$ | 49 | 1,127 |
+| $(3,4)$ | $(8,9)$ | 49 | 1,155 |
+
+**Proof.** Extend scalars to $L=K(\zeta_7)$, splitting into 343 evaluations as in [TWELFTH.md](TWELFTH.md). In each component put the projected columns of the 1,372 monomials satisfying the pair bounds of §5 first, followed by all required extreme monomials. Each exponent in the first list is at most 23 by summing the three pair inequalities through its index. The coincidence of the size of this list with the rational quotient dimension is incidental.
+
+Specialize using the three roots and $\zeta_7\mapsto18372$ as in [DUAL.md](DUAL.md), retaining all phase choices. [Boundary.cs](Boundary.cs) obtains 986 pivots among the first columns in **every** component. The upper bound from [CEILINGS.md](CEILINGS.md) precludes any larger minor, also after specialization. Thus after eliminating these columns, the remaining four rows give coordinates modulo the specialized span. We keep the values of these rows on the extreme monomials, separately in each component.
+
+Use the original $Y/X$ expansions and selectors of [DUAL.md, §3](DUAL.md). The selector errors at drop five now vanish in the quotient. Indeed a positive passive drop lowers the active sum to at most $E-1$, while the mixed sums are bounded as in §5. These full families have the same quotient images as their counterparts in §1 after scalar extension. On the active pair the Faber change is triangular after truncation at $E$ and preserves the first surviving form up to rational scaling. On the passive side both bases allow arbitrary leading phase indicators by the Vandermonde change. All positive passive drops vanish modulo $S$.
+
+For each family and each passive choice there are exactly seven matching components. On these seven evaluate the active prefix and all terms of active sum $E$, projecting the latter using the four rows just obtained. Each block thus has 28 output coordinates. Its prefix rank is checked to be 189 on 199 inputs for pairs containing index 1 and 150 on 151 inputs for the other pairs. These are the characteristic-zero ranks from [PAIR-LIMIT.md](PAIR-LIMIT.md). Eliminate the prefix first and place the surviving vectors in the corresponding 28 slots of the common 1,372-dimensional output. Eliminate across all blocks.
+
+Equivalently, append a basis of each copy of $S$ to the output with zero prefix, keeping independent prefixes for all the active blocks. The combined modular rank is the sum of $343\cdot986$, the prefix ranks and the final rank in the table. The first two summands agree with their characteristic-zero counterparts. A nonzero minor of the combined map lifts and subtracting these two known ranks proves the bound. The split calculation measures a rational dimension because scalar extension preserves rank. All original series and selector denominators are units at this specialization. In particular no characteristic-zero identification of modular elimination coefficients is required.
+
+The Taylor computation in [Twelfth.cs](Twelfth.cs) uses the recurrence of [TWELFTH.md](TWELFTH.md). The additional powers through 23 obey the same arithmetic bounds. For each final active output coordinate there are at most six terms before elimination. Prefix length is at most $7\cdot5\cdot10=350$. Normalized pivots and deferred reductions keep all sums in binary64 below $2000p^2<2^{53}$. Run `pwsh -NoProfile -File ./VerifyJetRank.ps1 -Stage Boundary -Threads 4` after the active checks.
+
+## 7. An obstruction even with all 96 families
+
+**Proposition.** The sum of the 96 separately constrained families and all of $W_{46}$ still misses at least **49 rational dimensions** after applying $J_{12}$. This assertion concerns the construction in §1. It leaves unrestricted $W_{45}$ open.
+
+**Proof.** Work over $K$ with the inversion and the common invertible change on jets in [CEILINGS.md, §§2–3](CEILINGS.md). Factor out $\prod t_i^{23}$ and use $y_i=1/t_i$. Write $\mathcal J$ for the six multiplicity-nine jets in these coordinates, identifying $S$ with its transform. Set $U=U_{46}(14,1)$ and $V=U_{43}(13,1)$ in the notation of that note. Thus $U$ consists of degree-46 forms spanned by monomials with pair sums at least 15 for pairs through 1 and at least 14 otherwise. All terms giving $S$ lie in $\mathcal J(U)$.
+
+We first record an equality consequence of the even-$c$ argument there. With $G$ the cubic of [CUBIC.md](CUBIC.md), let $\mathcal H_{43}$ denote *all* degree-43 forms. Then
+$$
+ \mathcal J(U+G\mathcal H_{43})=S.
+$$
+Indeed retain the plane coefficient and the first normal coefficient, with multiplicities 9 and 8. The other coordinates number 504. Modulo $L^2$, the codimension of the copy of $GV$ inside the image of $U$ in the polynomial quotient is $12\cdot9-9=99$. The extra vector $LQ^8(y_1y_2y_3y_4)^7 y_1$ is in $U$, has zero jets and is independent modulo $L^2$ of this copy, exactly as in [CEILINGS.md, §3](CEILINGS.md). So at most 98 more vectors from $U$ are needed for the retained data beyond $GV$. For the entire space $G\mathcal H_{43}$ those data factor through the multiplicity-8 and multiplicity-7 plane data of the multiplier, since $G$ vanishes at all six points. Their rank is at most $6(36+28)=384$. This bounds the enlarged image by $504+98+384=986$. It contains $S$ of that dimension, proving equality.
+
+Fix an active pair $(1,j)$ with $x=y=9$ and write $k,l$ for the passive indices. As in §5 all terms with positive passive drop lie in the pair bounds and may be discarded modulo $S$. The remaining input is
+$$
+ t_k^9 t_l^9 \sum_a h_a t_1^a t_j^{32-a}.
+$$
+Every exponent in the active pair is at most 21 since the start is at most 16 with at most five drops. In $D^4=(\sum_i\partial_{t_i})^4$ every term using an active derivative belongs after inversion to $U$. In fact it has active sum at most 31 and all other pair bounds continue to hold. Thus the remaining transformed output is
+$$
+ H(y_1,y_j)P(y_k,y_l),\qquad H=\sum_a h_a y_1^{23-a}y_j^{23-(32-a)} .
+$$
+Here $P$ is the fixed degree-32 form obtained from $(\partial_{t_k}+\partial_{t_l})^4(t_k^9t_l^9)$ by the same inversion and passive prefactor. It is divisible by $(y_k y_l)^{14}$. The binary form $H$ has degree 14 and is divisible by $(y_1 y_j)^2$.
+
+Write
+$$
+ G=y_k y_l(Ay_1+By_j)+y_1 y_j(Cy_k+Dy_l)
+$$
+with all four coefficients nonzero. If $H=(Ay_1+By_j)H_0$, the individual divisibilities by $y_1^2,y_j^2$ persist in $H_0$. Subtract
+$$
+ G H_0 P/(y_k y_l).
+$$
+This has jet in $S$ by the equality just proved, since the multiplier is a polynomial of degree $13+30=43$. The remainder $-y_1 y_j(Cy_k+Dy_l)H_0P/(y_k y_l)$ lies in $U$. Its active sum is 15, the passive sum is 31 and each mixed sum is at least $3+13=16$. Hence the map modulo $S$ factors through restriction of $H$ to $Ay_1+By_j=0$, a space of dimension one over $K$. This gives at most 343 rational dimensions per $(9,9)$ family, attained by §6.
+
+In §5 replace the three bounds of 490 by 343. The total is now at most
+$$
+ 3(343+14+14+49+14+7)=1323<1372.
+$$
+This proves the claimed deficit independently of any deficient modular rank. The six full five-drop families alone have quotient rank between 1,155 and 1,176. Whether their observed 21-dimensional overlap persists over the rationals is a separate question.
+
+Any improvement to the 96-family span that fills the quotient must supply at least 49 additional independent rational directions there. We now check the remaining splits at these extreme sums.
+
+## 8. Remaining passive splits at the extreme active sums
+
+Keep five drops and the same separate prefix requirement. For active sum 32 through index 1 or 33 otherwise, try **every** remaining split $x+y=18$ or 17, respectively, in the nonnegative degree box. Use the correction rule of §1 at all steps, starting only with the available powers $0\le e\le\min(6,b)$ on each passive index. In particular a missing correction at an earlier drop is kept in the prefix, including all products of the two residual series. This specifies one choice of passive series, without adding arbitrary later passive inputs.
+
+There are 15 splits per active pair, three already in §5. For each of the 72 remaining families the prefix alone is injective in each example. In [OtherSplits.cs](OtherSplits.cs) the first passive index has degree $d_r=32$ if the active pair contains index 1 and 31 otherwise, while the second has degree 32. The number of inputs is
+$$
+ (199\ \text{or}\ 151)\min(7,d_r-2x+1)\min(7,33-2y).
+$$
+Generate the §1 series, discard degree 50 and reduce the rational power coordinates directly modulo 72,661. The prefix key still records both passive drops separately, each between zero and four. The verifier obtains as many pivots as inputs, giving full column rank over the rationals. Run `pwsh -NoProfile -File ./VerifyCoupled.ps1 -Stage Splits`.
+
+Allowing one joint prefix for these 15 splits at a **fixed** active pair and fixed extreme sum gives the same answer. Indeed a positive passive drop in the prefix can survive only at a final passive exponent $z$ with $d_r-2z<6$, since otherwise the recursion cancels every term. Thus $z\ge13$ at an odd degree and $z\ge14$ at an even degree. The final passive sum is at most $18+4=22$. At most one index can be that high. The sum minus the initial passive sum determines the total passive drop. If positive, it occurred entirely at the unique high index. If zero, the final split is the initial one. Hence the prefix coordinates of different splits are disjoint.
+
+Thus these additional splits give zero output and leave the deficit of §7 unchanged. This check is limited to the specified passive construction with the extreme active sums. It does not exclude other active sums with large passive exponents or joint prefixes across different active pairs or different initial passive sums.
