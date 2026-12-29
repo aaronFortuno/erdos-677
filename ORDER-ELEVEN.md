@@ -17,6 +17,8 @@ Let $W_a$ denote the actual rational space at layer 50 from monomials starting a
 
 This is a separate calculation from the rational rank at order ten. It does not certify rational rank $720\cdot343=246960$ at order eleven.
 
+[LAYERS.md](LAYERS.md) subsequently determines all four rational input dimensions and proves a projected rational lower bound of 211,232, including a full quotient of dimension 30,184.
+
 ## 1. The first two ranks
 
 Let $m=(15,16,16,16)$. Write $H=t^m R(y)$ with $y_i=1/t_i$, allowing Laurent polynomials. Write $L,Q$ for the plane and conic of [NINTH.md, §2](NINTH.md). Also put $s=(1,1,\epsilon,-1)$, $c_i=2(\alpha_i^{-2}-1)$ and

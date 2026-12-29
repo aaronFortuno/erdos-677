@@ -33,7 +33,8 @@ for(let a=0;a<=17;a++)for(let b=0;b<=18;b++)for(let c=0;c<=18;c++){
   else if(j===0&&over[0]===2&&v.slice(1).every(x=>x<=14))groups[3].push(v);
   else if(j>0&&over[j]===2&&v.every((x,i)=>i===j||x<=(i===0?11:12)))groups[4].push(v);
 }
-const cols=groups.flat();
+
+let cols=groups.flat();
 const choose=Array.from({length:19},()=>new Int32Array(19));
 choose[0][0]=1;
 for(let i=1;i<=18;i++)for(let j=0;j<=i;j++)choose[i][j]=(choose[i-1][j]+(j?choose[i-1][j-1]:0))%p;
@@ -86,22 +87,44 @@ function upper(d){
      total+=Math.min(6,Math.max(0,2*(d-i-2*j-3*k)+1));
   return total;
 }
+const cases=[[1,[[5,4],[5,2],[6,5]]],[-1,[[6,1],[12,1],[6,5]]]];
 assert.deepEqual(groups.map(g=>g.length),[560,78,165,55,30]);
 assert.deepEqual([17,18,21,22,25].map(upper),[636,664,710,716,720]);
 assert.ok(p**3+720*p**2<Number.MAX_SAFE_INTEGER);
-for(const [sign,ratios] of [[1,[[5,4],[5,2],[6,5]]],[-1,[[6,1],[12,1],[6,5]]]]){
-   const result=ranks(points(ratios,sign));
-   assert.deepEqual(result,[555,632,710,716,720]);
-   console.log({sign,result});
+const exportBasis=process.argv.includes('--basis');
+if(!exportBasis){
+   for(const [sign,ratios] of cases){
+       const result=ranks(points(ratios,sign));
+       assert.deepEqual(result,[555,632,710,716,720]);
+       console.log({sign,result});
+   }
+   let cubic=0;
+   for(const [a,b,c,d] of groups[3]){
+     assert.equal(a,17);
+     cubic+=[b,c,d].reduce((z,x)=>z*Math.min(7,32-2*x-2),1);
+   }
+   assert.equal(cubic,8071);
+   const inputs=187173+cubic+groups[4].length*343;
+   assert.equal(inputs,205534);
+   assert.equal(720*343-inputs,41426);
+   console.log({cubic,inputs,target:720*343,shortfall:720*343-inputs});
 }
 
-let cubic=0;
-for(const [a,b,c,d] of groups[3]){
-  assert.equal(a,17);
-  cubic+=[b,c,d].reduce((z,x)=>z*Math.min(7,32-2*x-2),1);
+// A common K-basis. The 632 initial entries span the layer-49 image over K.
+groups[0]=groups[0].filter(([a,b,c,d])=>!(a===2||b===3||c===3||d===3||a===3&&b===15));
+groups[1]=groups[1].filter(([,b])=>b!==4);
+groups[2]=groups[2].filter(([a,b,c,d])=>
+    (a<=12&&[b,c,d].every(x=>x<=13||x===17))||
+    (a===13&&b<=13&&[c,d].every(x=>x<=13||x===17))||
+    (a===6&&b===13&&c===14&&d===17));
+groups[3]=[];
+groups[4]=groups[4].slice(0,10);
+cols=groups.flat();
+assert.deepEqual(groups.map(g=>g.length),[555,77,78,0,10]);
+assert.equal(new Set(cols.map(v=>v.join(','))).size,720);
+for(const [sign,ratios] of cases){
+   const basis=ranks(points(ratios,sign));
+   assert.deepEqual(basis,[555,632,710,710,720]);
+   if(!exportBasis)console.log({sign,basis});
 }
-assert.equal(cubic,8071);
-const inputs=187173+cubic+groups[4].length*343;
-assert.equal(inputs,205534);
-assert.equal(720*343-inputs,41426);
-console.log({cubic,inputs,target:720*343,shortfall:720*343-inputs});
+if(exportBasis)for(const [a,b,c] of cols)console.log((a*24+b)*24+c);

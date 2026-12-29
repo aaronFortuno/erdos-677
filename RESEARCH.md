@@ -1,6 +1,6 @@
 # Erdős 677 — quadern de recerca
 
-29 de desembre de 2026 · Setze línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
+29 de desembre de 2026 · Disset línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
 
 La [versió revisada de la prova i els experiments](https://github.com/aaronFortuno/erdos-677/tree/80c1d9161f4ce0e12db1040f5a4c7407f1135960) és pública. La revisió adversarial amb IA ha conclòs sense objeccions pendents. El 29 de desembre el formulari d’Erdős Problem a Day va rebutjar la tramesa per la quota diària. S’ha programat un sol reintent per al 30 de desembre. A data d’aquesta anotació no hi ha justificant de recepció ni veredicte extern.
 
@@ -802,3 +802,64 @@ Les revisions adversarials amb IA han reconstruït totes dues llistes de 181.986
 ### Pas següent concret
 
 Abans de preparar una matriu racional a l'ordre onze, cal ampliar l'espai d'entrades. Per a la primera quaterna, construir una matriu dispersa que agrupi els monomis que comencen a 47, 48, 49 o 50 per índex i classe del radical. Cal conservar els termes fins a grau tres de la sèrie de cada branca. Si $P$ dona les capes 47 a 49 i $Q$ dona la 50, la dimensió exacta disponible és el rang de la matriu apilada de $P$ i $Q$ menys el rang de $P$. Una cota inferior modular de cadascun dels dos rangs per separat no justificaria la resta sobre els racionals. El primer objectiu és obtenir vectors nous amb anul·lacions anteriors exactes i comprovar la seva independència mòdul un primer, o trobar una cota superior que obligui a incorporar la capa 46.
+
+## Dissetena via. Les quatre capes exactes i un quocient complet a l'ordre onze
+
+29 de desembre de 2026. La [demostració i el certificat](LAYERS.md) corresponen a les dues quaternes ordenades $(5/4,5/2,6/5,15/4)$ i $(6,12,6/5,60)$. Totes dues donen els mateixos nombres.
+
+### Què hem guanyat
+
+Hem resolt la pregunta que havia quedat pendent. La llista anterior tenia 205.534 entrades independents. Ara sabem que l'espai sencer en té exactament **286.258** abans de projectar. Després de projectar, hem demostrat que almenys **211.232** direccions continuen sent independents. Per cobrir les 246.960 coordenades de sortida de l'ordre onze, encara en cal certificar 35.728.
+
+La diferència entre els dos recomptes és important. Dues combinacions diferents poden donar els mateixos valors i derivades a les sis cadenes. Per això, tenir 39.298 entrades més que coordenades de sortida deixa oberta la qüestió del rang complet.
+
+### El càlcul sobre els racionals
+
+Escrivim $W_a$ per a tot el que podem obtenir a la capa 50 començant a la capa $a$ o més tard i anul·lant totes les capes anteriors. Per comptar-ho hem treballat amb els 343 coeficients racionals de cada element de $K$ i amb enters de precisió arbitrària.
+
+| Primera capa admesa | Monomis afegits | Rang fins a 49 | Rang fins a 50 | Dimensió de $W_a$ | Guany |
+|---|---:|---:|---:|---:|---:|
+| 50 | 292.418 | 0 | 136.178 | 136.178 | 136.178 |
+| 49 | 396.004 | 172.340 | 335.902 | 163.562 | 27.384 |
+| 48 | 522.571 | 418.614 | 639.177 | 220.563 | 57.001 |
+| 47 | 674.513 | 786.219 | 1.072.477 | 286.258 | 65.695 |
+
+Fins i tot esgotant totes les combinacions que comencen a 48 o més tard, manquen 26.397 direccions abans de projectar. La capa 47 és imprescindible si volem arribar al rang complet per aquesta via. Encara no sabem si és suficient.
+
+El canvi que ha facilitat el càlcul és prendre $Z_i=F(X_i)^{1/7}$ i substituir cada potència $x^k$ per la part polinòmica de $F(x)^{k/7}$ a l'infinit. Això conserva la primera capa que no s'anul·la. En mirar només tres capes més enllà de l'inici, totes les potències de grau almenys sis queden sense cap correcció. La taula necessària es redueix als graus de l'u al cinc.
+
+### Com hem garantit la independència a la sortida
+
+Hem triat 720 posicions els monomis de les quals donen una base de la sortida quan admetem coeficients de $K$. Hem comptat quines combinacions de les entrades racionals es poden concentrar només en aquestes posicions. Per fer-ho, hem conservat totes les condicions fins a 49 i hem eliminat de la matriu les coordenades seleccionades de la capa 50. La caiguda exacta del rang mesura les combinacions que només tenen suport en les posicions eliminades. Com que la projecció és injectiva en aquest espai, totes aquestes combinacions independents continuen sent-ho a la sortida.
+
+| Primeres posicions de la base | Rang després d'eliminar-les | Direccions racionals certificades | Capacitat sobre els racionals |
+|---|---:|---:|---:|
+| 555 | 909.230 | 163.247 | 190.365 |
+| 632 | 891.429 | 181.048 | 216.776 |
+| 720 | 861.245 | 211.232 | 246.960 |
+
+**Una part queda resolta del tot.** Quan considerem equivalents dues sortides que només es diferencien en les primeres 632 direccions sobre $K$, queden 88 direccions sobre $K$, és a dir, 30.184 sobre els racionals. Les cobrim totes perquè $211232-181048=30184$. La resta és vàlida perquè els espais són encaixats i el més petit és exactament el nucli de la projecció al quocient dins del més gran. La construcció també cobreix les 3.430 coordenades que quedaven fora de les primeres 710. Les 55 posicions amb primer exponent 17 han resultat prescindibles per escollir aquesta base.
+
+### Obstacles i comprovacions
+
+* L'eliminació directa s'alentia molt quan les files guanyaven milers de termes. Hem separat les reduccions costoses i les hem reprès fent servir les coordenades menys freqüents. El verificador conserva tots els residus i comprova que al final totes les files pendents s'han anul·lat.
+* Els càlculs mòdul 10.007 van suggerir les dimensions de les capes. Restar dos límits inferiors modulars no hauria provat el resultat. Les dues matrius de cada resta s'han calculat exactament.
+* Hem provat de limitar tota la capa 50 a la caixa d'exponents $(16,17,17,17)$. Hi caben exactament 234.647 entrades amb les anul·lacions anteriors, ja que el rang després de la supressió és 837.830. L'espai de sortida que genera aquesta caixa sobre $K$ té capacitat per a 243.530 direccions racionals. Si hi ha rang complet, caldrà obtenir almenys 8.883 direccions dins d'aquest espai fent servir també posicions externes.
+* Una revisió adversarial amb IA ha recalculat les quatre dimensions modulars amb el primer 10.009, un ordre diferent de les coordenades i sense reescalar la taula. Una segona revisió ha comprovat la base de 720 amb el primer 1.013 i una recurrència diferent, ha recalculat exactament la capa 49 amb les branques originals i ha contrastat l'eliminació dispersa amb una de densa en 1.500 matrius petites. No s'ha repetit amb una implementació independent tot el càlcul exacte de les matrius grans. Queda pendent la revisió humana.
+
+### Reproducció
+
+~~~powershell
+node order-eleven.mjs
+pwsh -NoProfile -File ./VerifyLayers.ps1
+~~~
+
+El primer programa verifica els rangs sobre $K$ i la base. El segon torna a verificar la base i passa les posicions exactes al càlcul racional de [Layers.cs](Layers.cs). Les opcions `-Case Product` i `-Case Balanced` permeten separar els dos exemples.
+
+### Pas següent concret
+
+Ens queden **75.026 dimensions d'entrada per explorar en un espai de sortida de 35.728**. Podem dividir la comprovació en dues parts. En oblidar provisionalment les primeres 555 direccions sobre $K$, hi ha $165\cdot343-(211232-163247)=8610$ coordenades per cobrir. Si les cobrim, caldrà calcular el nucli d'aquest primer pas i utilitzar-lo per a les $555\cdot343-163247=27118$ restants.
+
+Començarem per la primera quaterna. Cal conservar els vectors de la capa 50 de l'eliminació modular, amb les posicions externes a les 720 ordenades primer. Abans d'emprar el primer descompost de l'ordre deu, cal verificar-hi el rang del prefix, els rangs de les restriccions i la invertibilitat de la base a totes les especialitzacions. Després cal expressar les imatges en aquesta base i eliminar les direccions ja cobertes al quocient per les primeres 555 direccions. Un menor de mida 8.610 certificaria el primer pas. Un rang modular inferior necessitaria una comprovació addicional.
+
+La cota local de vuit a amplada $N^{41/100}$ es manté. Aquests resultats afecten dues quaternes i una prova concreta sobre les sis cadenes. La conjectura general continua oberta.
