@@ -1,6 +1,6 @@
 # Erdős 677 — quadern de recerca
 
-29 de desembre de 2026 · Disset línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
+29 de desembre de 2026 · Divuit línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
 
 La [versió revisada de la prova i els experiments](https://github.com/aaronFortuno/erdos-677/tree/80c1d9161f4ce0e12db1040f5a4c7407f1135960) és pública. La revisió adversarial amb IA ha conclòs sense objeccions pendents. El 29 de desembre el formulari d’Erdős Problem a Day va rebutjar la tramesa per la quota diària. S’ha programat un sol reintent per al 30 de desembre. A data d’aquesta anotació no hi ha justificant de recepció ni veredicte extern.
 
@@ -863,3 +863,71 @@ Ens queden **75.026 dimensions d'entrada per explorar en un espai de sortida de 
 Començarem per la primera quaterna. Cal conservar els vectors de la capa 50 de l'eliminació modular, amb les posicions externes a les 720 ordenades primer. Abans d'emprar el primer descompost de l'ordre deu, cal verificar-hi el rang del prefix, els rangs de les restriccions i la invertibilitat de la base a totes les especialitzacions. Després cal expressar les imatges en aquesta base i eliminar les direccions ja cobertes al quocient per les primeres 555 direccions. Un menor de mida 8.610 certificaria el primer pas. Un rang modular inferior necessitaria una comprovació addicional.
 
 La cota local de vuit a amplada $N^{41/100}$ es manté. Aquests resultats afecten dues quaternes i una prova concreta sobre les sis cadenes. La conjectura general continua oberta.
+
+## Divuitena via. Les 8.610 coordenades, la matriu conjunta i les parelles actives
+
+29 de desembre de 2026. Seguim amb les dues quaternes ordenades de la via anterior. En tots els recomptes ens referim a la capa 50 i demanem que les anteriors s'anul·lin.
+
+### Ordre onze. Quin marge queda realment
+
+**Hem completat la primera etapa.** Quan deixem de banda les 555 primeres direccions sobre $K$, queden $165\cdot343=56595$ coordenades racionals. La via anterior en cobria 47.985. Les noves combinacions han donat les 8.610 restants. Això resol el quocient sencer en totes dues quaternes.
+
+Per anar més enllà hem tornat a incloure les 555 direccions i hem fet una prova conjunta sobre les 35.728 coordenades que faltaven a la dissetena via. Els resultats d'aquesta prova ja inclouen el progrés de la primera etapa.
+
+| Quaterna | Rang nou certificat a la matriu conjunta | Rang racional mínim sobre 246.960 | Com a màxim en falten |
+|---|---:|---:|---:|
+| $(5/4,5/2,6/5,15/4)$ | 35.670 | 246.902 | 58 |
+| $(6,12,6/5,60)$ | 35.670 | 246.902 | 58 |
+
+En tots dos exemples passem del 85,53 % al 99,98 % de les direccions certificades. És una proporció de coordenades de la prova d'ordre onze. No té cap interpretació percentual sobre la resolució de la conjectura d'Erdős.
+
+Les dues matrius donen els mateixos rangs parcials. Amb 17.920 columnes encara tenim rang complet. A les 19.040, 34.048, 35.616 i 35.728 columnes falten respectivament 1, 1, 5 i 58 pivots.
+
+La [demostració del límit inferior](JET-RANK.md) explica com aprofitem el rang exacte 786.219 del prefix. Afegim les dades projectades a les condicions anteriors, certifiquem un menor mòdul 72.661 i restem el rang conegut del prefix. Això evita suposar que dos límits inferiors es puguin restar o que cada solució modular sigui automàticament racional.
+
+### Intents que han fallat i què ha canviat
+
+* A la primera quaterna hem provat 34 grups de direccions amb una sola coordenada i després 54. En tots dos casos, l'eliminació s'aturava després dels primers 8.405 pivots. Aquests experiments no determinaven el rang total. Barrejant direccions senzilles amb files de fins a 32 termes addicionals, una selecció de 10.000 files sí que ha cobert les 8.610 coordenades.
+* La primera prova conjunta s'ha aturat després de 18.871 pivots. Hem modificat el programa per saltar les columnes dependents i continuar amb la resta. També hem inclòs les 75.026 files exteriors, agrupant-les en 36.512 sumes de dues o tres files. Cada suma és una combinació legítima, però agrupar pot perdre rang.
+* La matriu de 36.512 per 35.728 té més de mil tres-cents milions d'entrades. Amb 17 bits per residu, les dades ocupen uns 2,77 GB, més la memòria de treball. Hem utilitzat enters exactes en tots els passos, incloent-hi les operacions vectoritzades dins dels límits demostrats.
+
+**Què falta aclarir.** Una columna dependent en aquest càlcul pot ser conseqüència de les sumes de files, de l'elecció del primer o d'una identitat real. Per ara el nombre que figura a l'última columna de la taula és una cota superior del dèficit.
+
+### Una simplificació vàlida per a tots els ordres
+
+Els sis punts de les cadenes pertanyen a un mateix pla que no conté el centre. Hem triat una coordenada transversal que val zero en aquest pla. La derivada $D$ es converteix en la derivada respecte d'aquesta coordenada. Això permet integrar quatre vegades des del pla i controlar simultàniament els sis punts.
+
+La [prova del quocient formal](FORMAL-JETS.md) dona una fórmula exacta per a qualsevol ordre. Les dades completes de les sis cadenes tenen la primera dependència a l'ordre 16. La part compartida amb les condicions centrals manté el rang formal complet fins al 18. A l'ordre 19, de les 4.896 direccions previstes sobre $K$, només n'hi ha 4.892 en l'espai formal. Aquestes quatre dependències ja existeixen sense imposar les restriccions aritmètiques i, per tant, no ens estalvien equacions centrals.
+
+### Ordre dotze. Per què cal retrocedir fins a la capa 45
+
+La [nota sobre les parelles actives](TWELFTH.md) dona els resultats següents sobre l'espai generat amb coeficients a $K$.
+
+| Primera capa admesa | Rang mínim sobre $K$ | Rang màxim sobre $K$ |
+|---|---:|---:|
+| 47 | 982 | 986 |
+| 46 | 985 | 989 |
+| 45 | 990 | 990 |
+
+El límit superior a la capa 46 és decisiu. Ni tan sols amb multiplicadors lliures a $K$ es pot arribar a 990 començant tan tard. La capa 45 és la darrera que permet assolir el rang complet sobre aquest cos. La pregunta sobre les 339.570 coordenades racionals continua oberta.
+
+La idea és treballar amb dues de les quatre variables alhora i fixar les altres dues mitjançant interpolació. Queden set eleccions compatibles de les arrels que cal controlar conjuntament. A la capa 46, unes matrius amb 99 o 70 columnes exclouen totes les contribucions a partir d'una determinada suma dels dos exponents. A la 45 hem pogut construir vectors just en aquestes posicions. Per justificar les cancel·lacions hem calculat el rang exacte dels prefixos amb enters i després hem comprovat els vectors finals en un cos finit.
+
+### Reproducció i revisió
+
+~~~powershell
+pwsh -NoProfile -File ./VerifyLayers.ps1
+pwsh -NoProfile -File ./VerifyJetRank.ps1 -Stage Quotient -Threads 7
+pwsh -NoProfile -File ./VerifyJetRank.ps1 -Stage Full -Threads 8
+pwsh -NoProfile -File ./VerifyJetRank.ps1 -Stage Twelve
+~~~
+
+La primera ordre verifica el certificat anterior que fem servir com a base. La segona comprova les 8.610 coordenades. La tercera executa la matriu conjunta, que és el càlcul més costós. La quarta verifica la fórmula formal, les parelles i els rangs de l'ordre dotze. Es poden separar les quaternes amb `-Case Product` i `-Case Balanced`.
+
+La revisió adversarial amb IA ha contrastat 23.040 entrades de Taylor amb una altra fórmula i ha comprovat la selecció de les branques i el pas als racionals. Durant la revisió, la prova de les arrels ha detectat que l'esborrany de l'ordre dotze havia conservat dues arrels del primer 10.007 en el càlcul mòdul 72.661 de la segona quaterna. Hem corregit les arrels i el vector que en depenia, i hem repetit el càlcul. El rang final es manté. El codi d'eliminació amb columnes dependents ha superat 118 comparacions amb una implementació independent en matrius petites, inclosos blocs sencers de zeros. No hi ha una segona execució independent de les matrius grans ni revisió humana externa.
+
+### Pas següent concret
+
+Començar per la primera quaterna. Cal conservar els vectors pivot normalitzats de la matriu conjunta i reconstruir per substitució enrere una base de les 58 formes lineals que anul·len les 36.512 files agrupades. Comprovar-les contra les 75.026 files originals sense agrupar. N'hi ha prou de calcular la seva acció sobre aquestes 58 formes. Cada pivot nou redueix en una unitat la cota del dèficit. Per a les formes que sobrevisquin, provar separadament les combinacions de les parelles actives, mantenint **les 343 avaluacions** en lloc de quedar-nos només amb la principal. Un segon primer pot donar un altre límit inferior, però no certificaria per si sol una identitat racional.
+
+La cota local de vuit coincidències a l'amplada $N^{41/100}$ es manté. La conjectura general continua oberta.

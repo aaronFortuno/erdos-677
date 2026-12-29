@@ -16,7 +16,7 @@ Use the notation of [ORDER-ELEVEN.md](ORDER-ELEVEN.md). In particular $W_a$ cons
 2. There is a specified subspace $V\subset W_{47}$ of dimension 211,232 over $\mathbb Q$ on which $J$ is injective. The image of $V$ in $T/T_{632}$ is the entire quotient, of rational dimension 30,184.
 3. The rank on $W_{47}$ equals 211,232 plus the rank of an induced rational map from 75,026 to 35,728 dimensions.
 
-This locates the remaining test. The rank of the induced map is unknown. The earlier order-ten rank and the local bound of eight at width $N^{41/100}$ are unchanged.
+This locates the remaining test. The [later calculation](JET-RANK.md) proves rank at least 35,670 for the induced map and settles the 8,610-dimensional quotient in §6. The earlier order-ten rank and the local bound of eight at width $N^{41/100}$ are unchanged.
 
 ## 1. Turning a layer condition into a rank difference
 

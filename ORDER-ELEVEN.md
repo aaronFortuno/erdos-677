@@ -17,7 +17,7 @@ Let $W_a$ denote the actual rational space at layer 50 from monomials starting a
 
 This is a separate calculation from the rational rank at order ten. It does not certify rational rank $720\cdot343=246960$ at order eleven.
 
-[LAYERS.md](LAYERS.md) subsequently determines all four rational input dimensions and proves a projected rational lower bound of 211,232, including a full quotient of dimension 30,184.
+[LAYERS.md](LAYERS.md) subsequently determines all four rational input dimensions and proves a projected rational lower bound of 211,232, including a full quotient of dimension 30,184. [JET-RANK.md](JET-RANK.md) raises the rational lower bound to 246,902 and enlarges the full quotient to 56,595 dimensions.
 
 ## 1. The first two ranks
 
