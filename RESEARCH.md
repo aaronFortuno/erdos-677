@@ -1,6 +1,6 @@
 # Erdős 677 — quadern de recerca
 
-29 de desembre de 2026 · Cinc línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
+29 de desembre de 2026 · Sis línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
 
 La [versió revisada de la prova i els experiments](https://github.com/aaronFortuno/erdos-677/tree/80c1d9161f4ce0e12db1040f5a4c7407f1135960) és pública. La revisió adversarial amb IA ha conclòs sense objeccions pendents. El 29 de desembre el formulari d’Erdős Problem a Day va rebutjar la tramesa per la quota diària. S’ha programat un sol reintent per al 30 de desembre. A data d’aquesta anotació no hi ha justificant de recepció ni veredicte extern.
 
@@ -195,4 +195,59 @@ Executeu `node triples.mjs`. El programa verifica marges amb aritmètica entera,
 
 **Bloqueig comprovat.** La família de centres enters $L^2+iL$, amb $0\le i\le20$ i $L$ prou gran, supera alhora les condicions necessàries de mida dels dos textos. Ho justifiquem al final d’AFFINE.md. No hi ha cap segon centre $Y$ construït en aquest control. Això mostra que, si ens quedem només amb aquestes desigualtats, no podem descartar el 21.
 
-**Pas següent concret.** Per als quocients 3, 5 i 15, estudiar les cancel·lacions quan diversos pesos gairebé coincideixen. Normalitzar per $X_1$ i mantenir les dues proporcions $X_1^2/X_2^2$ i $X_1^2/X_3^2$ en els coeficients principals. Primer cal determinar si els polinomis homogenis del primer grau supervivent tenen algun zero comú positiu a prop de $(1,1)$. Un certificat d’absència de zeros i una cota efectiva del mínim permetrien cobrir una zona que s’escapa de la prova afí. En preparar-lo caldrà conservar els coeficients de les branques de les corbes que s’han perdut en passar només a desigualtats de mides.
+**Pla de la cinquena via.** Per als quocients 3, 5 i 15, estudiar les cancel·lacions quan diversos pesos gairebé coincideixen. Normalitzar per $X_1$ i mantenir les dues proporcions $X_1^2/X_2^2$ i $X_1^2/X_3^2$ en els coeficients principals. Primer cal determinar si els polinomis homogenis del primer grau supervivent tenen algun zero comú positiu a prop de $(1,1)$. Un certificat d’absència de zeros i una cota efectiva del mínim permetrien cobrir una zona que s’escapa de la prova afí. En preparar-lo caldrà conservar els coeficients de les branques de les corbes que s’han perdut en passar només a desigualtats de mides.
+
+## Sisena via. Recuperar els coeficients de les equacions originals
+
+29 de desembre de 2026 · [Demostració i certificat](DIAGONAL.md) · [Càlcul del rang](DiagonalRank.cs) · [Execució](VerifyDiagonal.ps1) · [Comprovacions aritmètiques](diagonal.mjs)
+
+### Què ha canviat
+
+Per a la terna de quocients 3, 5 i 15, siguin $X_i$ els primers centres i $T$ el més petit. Si $T\ge 2^{100\,000\,000}$, les tres equacions $F(Y_i)=r_iF(X_i)$ amb $Y_i>X_i$ enters impliquen
+
+$$
+\max X_i-T>2^{-600000}T^{4/7}>T^{13/23}.
+$$
+
+En particular, per a qualsevol $N$ a partir del mateix llindar, dins de $[N,N+N^{13/23}]$ hi pot haver **com a màxim 20 coincidències de mcm en total** per a blocs de set. També val per a l’interval una mica més ample que dona la primera desigualtat. Per arribar a 21 caldria esgotar els 21 llocs possibles, amb el 2 i el 4 compartint-ne un. Això obligaria a tenir alhora el 3, el 5 i el 15. Ara almenys un dels tres ha de quedar fora de l’interval. La unicitat per quocient ve de [SEVEN.md](SEVEN.md).
+
+L’amplada anterior per a aquesta terna era $N^{1/40000}$. En aquella escala més petita es manté la cota de 8 perquè l’argument afí s’aplica a les 152 ternes. La nova demostració d’espaiament s’ha fet només per a una terna. **La cota global continua sent 21.** Per als inicis per sota del llindar mantenim la dependència dels treballs de Julsgaard o Cheung Wang esmentats més amunt. La nova cota local n’és independent.
+
+### On es perdia la informació
+
+Prenem $F(x)=x(x^2-1)(x^2-4)(x^2-9)$. Si $F(y)=3F(x)$ i $F(z)=5F(y)$, automàticament $F(z)=15F(x)$. També podem intercanviar els dos passos. Això dona dues famílies algebraiques sobre les quals restringir qualsevol polinomi auxiliar. En normalitzar les coordenades per $X_3$ conservem les proporcions $s=(X_3/X_1)^2$ i $t=(X_3/X_2)^2$. El subíndex segueix l’ordre dels quocients 3, 5 i 15.
+
+La proposta inicial de graus $(23,23,23)$ pretenia deixar viu un sol monomi a la capa 35 després d’anul·lar totes les anteriors. **És impossible.** Les dues cadenes obliguen la primera capa a anul·lar-se en els dos punts positius $(1,3^{-2/7})$ i $(5^{-2/7},1)$. Un sol monomi no ho pot fer. És una obstrucció demostrada sobre els racionals, independent de la mida de l’ordinador.
+
+Hem aprofitat aquestes restriccions per eliminar 44 condicions redundants. N’hem obtingut tres més a partir dels set zeros enters de $F$, la paritat i la derivada a l’origen. Als ordres més alts només anul·lem els primers termes del desenvolupament de Taylor al voltant de $(1,1)$. Així podem imposar que el valor final en aquest punt sigui un enter no nul. Si els tres centres fossin massa propers, el polinomi avaluat en els punts enters tindria valor absolut estrictament entre 0 i 1.
+
+### Proves intermèdies i comprovacions reproduïbles
+
+- Amb graus $(10,11,12)$, ordre 17 i pes 4, les 34.888 condicions inicials queden en 34.841 després de les 47 omissions. El rang complet es va verificar mòdul 43 i 101. Augmentar el pes a 4,5 mantenint els graus no va donar rang complet mòdul 43. Un fracàs modular per si sol no demostra una dependència sobre els racionals.
+- Amb graus $(12,11,12)$, ordre 18 i pes 4,5, hi ha 45.177 monomis i 41.944 condicions inicials. Després de les 47 omissions, les 41.897 restants són independents tant mòdul 43 com mòdul 101. Un sol menor no nul mòdul 43 ja és suficient per a l’afirmació central. El segon primer estén la família de direccions racionals que podem excloure al §5.
+- L’estimació del determinant dona 8.241.610 bits. Inicialment vam obtenir l’exponent $9/16$. Separant els quatre termes d’error, els exponents de $T$ per a l’escala final són $-3/7,-1/7,-2/7,0$. L’últim terme incorpora el factor $(2^{-600000})^{14}$, suficient per dominar el cost del determinant. Això dona l’exponent $4/7$ amb constant explícita i, per damunt del llindar, $13/23$ amb constant 1.
+
+```sh
+node diagonal.mjs
+pwsh -NoProfile -File ./VerifyDiagonal.ps1
+pwsh -NoProfile -File ./VerifyDiagonal.ps1 -SecondPrime
+node seven.mjs
+node triples.mjs
+```
+
+Les dues execucions de PowerShell 7.6 de 64 bits fan servir aproximadament 1,90 GB cadascuna per a la matriu, més memòria de treball. Convé fer-les seguides en processos separats. El primer programa de Node comprova omissions, mides i marges. Els dos últims verifiquen els resultats previs, inclosos els 266 casos de rang. Dues revisions adversarials amb IA han examinat la demostració i la implementació per separat. La revisió del codi ha contrastat 2.765.202 entrades de la matriu per a cada primer amb una altra implementació i ha comparat l’eliminació amb Gauss en casos petits. Les revisions han motivat la comparació exacta de les dues cadenes i l’ajust de l’exponent. Continua pendent la revisió matemàtica externa.
+
+### Què impedeix encara el 20 global
+
+Els 21 centres artificials $L^2+iL$ de la cinquena via ja queden descartats. En canvi, $L^4+iL^3$ amb $0\le i\le20$ i $L$ prou gran passen les desigualtats de mides, el test afí i els de la nova nota, fins i tot el de les altres direccions racionals. La justificació figura al final de [DIAGONAL.md](DIAGONAL.md). En cap dels dos exemples s’han construït segons centres. Són controls dels límits del mètode.
+
+Hi ha una via per evitar haver de resoldre el cas de les cadenes en cada terna per separat. Si hi hagués 21 coincidències grans, hi serien els quatre quocients $3,5,15,5/3$. Escrivim $C_r$ per al primer centre del quocient $r$. Les dues ternes comparteixen $C_3,C_5$. El valor exacte $S=F(C_5)/F(C_3)$ hauria de pertànyer a conjunts disjunts si totes dues fossin cadenes.
+
+| Terna | Valors de $S$ en les dues cadenes exactes |
+|---|---|
+| $3,5,15$ | $3,\ 1/5$ |
+| $3,5/3,5$ | $1,\ 3/5$ |
+
+La distància mínima és $2/5$. Per tant $R=(C_5/C_3)^7$ ha de quedar almenys a $1/5$ d’un dels dos conjunts. Per baixar a 20 globalment seria suficient excloure, per a cada terna, totes les solucions grans amb $R$ a distància almenys $1/5$ del seu conjunt. L’existència dels dos zeros forçats no garanteix que les solucions hi siguin a prop.
+
+**Pas següent concret.** Treballar amb diverses formes inicials simultànies que s’anul·lin als dos punts forçats. Per a cada terna, calcular l’espai de formes obtingudes després d’anul·lar totes les capes anteriors i comprovar si tenen altres zeros comuns positius. Si no n’hi ha, cal una cota inferior efectiva fora de les dues zones i controlar també les proporcions molt grans o molt petites. Un test de rang en una llista finita de direccions no cobreix aquest darrer pas.
