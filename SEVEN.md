@@ -17,9 +17,9 @@ $$
 aF(Y)=bF(X),\qquad Y>X\ge2^{100\,000\,000} \tag{1}
 $$
 
-has at most one integer solution $(X,Y)$. The proof uses the finite rank checks in [seven.mjs](seven.mjs). No search of large continued fractions is needed for this statement.
+has at most one integer solution $(X,Y)$. In addition, the curves for $r=2$ and $r=4$ have at most one such solution **between them** (§5). The proof uses the finite rank checks in [seven.mjs](seven.mjs). No search of large continued fractions is needed for this statement.
 
-**Application.** Let $M(n,7)$ denote the LCM of $n+1,\ldots,n+7$. There are at most **22** disjoint equal-LCM pairs $0\le n$, $m\ge n+7$, $M(n,7)=M(m,7)$ with $n+4\ge 2^{100\,000\,000}$. Taking as input either of the previously reported finite exclusions [1,2], this bound of 22 holds **over all starts**. We have not rerun those large computations. The theorem alone does not exclude a single isolated point on any of the curves.
+**Application.** Let $M(n,7)$ denote the LCM of $n+1,\ldots,n+7$. There are at most **21** disjoint equal-LCM pairs $0\le n$, $m\ge n+7$, $M(n,7)=M(m,7)$ with $n+4\ge 2^{100\,000\,000}$. Taking as input either of the previously reported finite exclusions [1,2], this bound of 21 holds **over all starts**. We have not rerun those large computations. The theorem alone does not exclude a single isolated point on any of the curves.
 
 Indeed, with $X=n+4$, the defect $F(X)/M(n,7)$ equals $12\cdot2^{e_2}3^{e_3}5^{e_5}$. Here $e_2$ is respectively $0,2,1,2$ for $n$ modulo 4 in increasing order, $e_3$ indicates $n\equiv2\bmod3$ and $e_5$ indicates $n\equiv3,4\bmod5$. This follows by counting multiples of each prime power less than seven, with the first multiple contributing nothing to the defect. Hence an equality puts $X=n+4,Y=m+4$ on (1) with the height restriction removed, for one of $(5\cdot3\cdot3-1)/2=22$ ratios. In particular $ab\le60$ and $a+b\le61$. The reduction and the symmetric approximation below are due to Julsgaard [1]. For comparison, Theorem H of [2] gives an explicit general count which at length seven evaluates to about $4.95\cdot10^{25}$.
 
@@ -133,7 +133,7 @@ $$
 l-i+\min\{L(m-j),H'(m-j)\}\le0. \tag{5}
 $$
 
-**Finite certificate.** For all 22 ratios and all eleven rows of the table the matrix has full row rank modulo 10007. The accompanying [verifier](seven.mjs) generates the table of ranks in [seven-output.txt](seven-output.txt). Run `node seven.mjs` without dependencies. It expands (3) in the seven-dimensional algebra $\mathbb F_{10007}[A]/(A^7-r)$. Only scalar pivots are inverted in elimination. No irreducibility over this finite field is required. In the recurrence the linear term in the next coefficient is $7A^6$, with inverse $A/(7r)$. The code rechecks the series by multiplication and substitution. Endpoints are integers in tenths. Integer intermediates are exact in binary64, since each convolution accumulates at most $7\cdot29$ products of magnitude at most $7\cdot10007^3$, and elimination accumulates at most 350 products of magnitude below $10007^2$ per entry. All divisors of the clearing factors are units modulo 10007.
+**Finite certificate.** For all 22 ratios and all eleven rows of the table the matrix has full row rank modulo 10007. The accompanying [verifier](seven.mjs) generates the table of ranks in [seven-output.txt](seven-output.txt). Run `node seven.mjs` without dependencies. It expands (3) in the seven-dimensional algebra $\mathbb F_{10007}[A]/(A^7-r)$. Only scalar pivots are inverted in elimination. No irreducibility over this finite field is required. In the recurrence the linear term in the next coefficient is $7A^6$, with inverse $A/(7r)$. The code rechecks the series by multiplication and substitution. Endpoints are integers in tenths. Integer intermediates are exact in binary64, since each convolution accumulates at most $7\cdot29$ products of magnitude at most $7\cdot10007^3$, and elimination accumulates at most 370 products of magnitude below $10007^2$ per entry, including the extension in §5. Pivot normalization costs at most $(370\cdot10007^2+10007)10007<2^{53}$. All divisors of the clearing factors are units modulo 10007.
 
 In (5) we have $l+m\le28$, and also $i+\lambda j\le28$. There are at most 294 rows. Choose a nonsingular square minor after clearing rows by $D_{l+m}$. Its adjugate, applied to the coordinate vector of the target constant basis element multiplied by $D_{i+j}$, gives an integer polynomial $P$ with $L_{ij}$ a nonzero integer and every other selected coefficient zero. Indeed the target is precisely the determinant of the cleared minor. We have $\|P\|\le2^{500000}$ by the determinant bound since all entries and clearing factors are at most $2^{816}$.
 
@@ -260,7 +260,23 @@ $$
 
 The resultant in $y$ of $W$ with the first curve is nonzero. Its norm is at most $2^{13\cdot41D+7\cdot50000D}<2^{360000D}$. By the polynomial resultant identity, substitution of the analytic branch makes the resultant a multiple of the restricted $W$, so it has a root at $X$ of multiplicity at least $D/25$. After removing initial zero coefficients its nonzero integral constant term therefore has absolute value at least $X^{D/25}\ge2^{4000000D}$, a contradiction.
 
-This proves the theorem.
+This establishes the individual bound on each curve.
+
+## 5. The ratios 2 and 4 cannot both occur above the threshold
+
+Suppose there were points on both, ordered with $X\le Z$ and with $X$ above the threshold in (1). The fields at infinity agree. Put $\gamma=2^{1/7}$, take $q=1$ or $2$ according to the order, and use the analytic series of (3) for the two ratios $2^q$ and $2^{3-q}$ with constant terms $\gamma^q,\gamma^{3-q}$, respectively. All coefficients are taken in the common basis $1,\gamma,\ldots,\gamma^6$.
+
+Here $\lambda\ge1$ and we do not use §1's gap. The coefficient argument of §2 works for both series. Before reduction, powers of $\gamma$ in the product at total index $n$ are between $-4n$ and 24. A common clearing factor is $7^{2n}2^{n+4}$, which preserves the bound $2^{28n+32}$. All seven simultaneous conjugates satisfy the same analytic estimates.
+
+For $1\le\lambda\le16$, repeat §3 in **both** orders with an extra first row
+
+| $L$ | $H'$ | $d$ | $e$ | $i$ | $j$ | rows |
+|---:|---:|---:|---:|---:|---:|---:|
+|1|1.7|8|6|5|3|336|
+
+The verifier checks full row rank in these $2\cdot12$ additional cases in $\mathbb F_{10007}[A]/(A^7-2)$, using constant terms $A^q,A^{3-q}$. For a branch starting at $A^q$ the inverse derivative is $A^q/(7\cdot 2^q)$. The extra row has 368 columns, $l+m\le10$ in (5), and target weight $-2$. Even with 336 rows the bound $2^{500000}$ on the polynomial norm holds by the same minor estimate. This proves the contradiction throughout this range.
+
+For $\lambda\ge16$, apply (6) to the product of the two different series. The number of rational conditions per index remains seven, so (7) and (8) hold with the same constants. In §4.2 use the first curve for the critical values, the integral derivatives and the tangent derivation. In §4.3 the specialization at $Z,T$ is nonzero by the resultant with the **second** curve, since its equation still has degree seven, norm below $2^{13}$ and irreducible leading form. The Wronskian and its resultant concern only the first curve. This completes the proof, giving $20+1=21$ for the application.
 
 ## Dependencies and limitations
 

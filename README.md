@@ -10,7 +10,7 @@ For a block of $k$ successive positive integers starting after $n$, write $M(n,k
 
 ## Length seven, at most one large point per ratio
 
-For $F(x)=x(x^2-1)(x^2-4)(x^2-9)$ the [third note](SEVEN.md) proves a count on the 22 candidate curves $F(Y)=rF(X)$. For each ratio there is at most one integral point with $Y>X\ge 2^{100\,000\,000}$. Using either previously reported finite exclusion by Julsgaard or Cheung Wang below that threshold gives at most **22 disjoint equal-LCM pairs in total** at length seven. We did not rerun their searches. We have no example, and the argument cannot exclude the first point on a curve.
+For $F(x)=x(x^2-1)(x^2-4)(x^2-9)$ the [third note](SEVEN.md) proves a count on the 22 candidate curves $F(Y)=rF(X)$. For each ratio there is at most one integral point with $Y>X\ge 2^{100\,000\,000}$. The ratios 2 and 4 have at most one such point between them. Using either previously reported finite exclusion by Julsgaard or Cheung Wang below that threshold gives at most **21 disjoint equal-LCM pairs in total** at length seven. We did not rerun their searches. We have no example, and the argument cannot exclude the first point on a curve.
 
 ## Almost every starting point, all lengths at once
 
@@ -54,7 +54,7 @@ Run `node check.mjs` with Node.js 20 or later from the repository directory. The
 
 Run `node density.mjs` to check the second note. It tests product defects and concavity, rational spacing and LCM coverage on 14,976 block pairs, and covariance on 720 choices of two prime powers and a window length. Finite tests use small integer cutoffs to produce shared factors. A separate floating-point illustration measures the variation of the truncated sum at $X=4{,}000{,}000$.
 
-For the third note run `node seven.mjs`. It verifies 242 full-rank assertions by exact modular elimination. See [seven-output.txt](seven-output.txt). The finite calculation applies to a whole range of ratios of logarithmic heights.
+For the third note run `node seven.mjs`. It verifies 266 full-rank assertions by exact modular elimination. See [seven-output.txt](seven-output.txt). The finite calculation applies to a whole range of ratios of logarithmic heights.
 
 ## Contribution and limits
 
