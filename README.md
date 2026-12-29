@@ -4,19 +4,27 @@
 
 Research project initiated by Aarón Fortuño. AI-assisted research draft for external review. The unrestricted conjecture remains open.
 
-[Wider intervals](DIAGONAL.md) · [Three ratios](TRIPLES.md) · [Local counts](AFFINE.md) · [All lengths from seven](BANDS.md) · [Why a rational replacement fails](ANCHOR.md) · [Joint certificate](JOINT.md) · [Length seven](SEVEN.md) · [Rank verifier](seven.mjs) · [First proof](PROOF.md) · [Density theorem](DENSITY.md) · [Density checks](density.mjs) · [Run the checks](check.mjs) · [Sample output](sample.txt) · [Research log in Catalan](RESEARCH.md)
+[Three progressions](PROGRESSIONS.md) · [Two chains](DIAGONAL.md) · [Three ratios](TRIPLES.md) · [Local counts](AFFINE.md) · [All lengths from seven](BANDS.md) · [Why a rational replacement fails](ANCHOR.md) · [Joint certificate](JOINT.md) · [Length seven](SEVEN.md) · [Rank verifier](seven.mjs) · [First proof](PROOF.md) · [Density theorem](DENSITY.md) · [Density checks](density.mjs) · [Run the checks](check.mjs) · [Sample output](sample.txt) · [Research log in Catalan](RESEARCH.md)
 
 For a block of $k$ successive positive integers starting after $n$, write $M(n,k)$ for its least common multiple. Erdős asked if two disjoint blocks of the same length can have equal LCMs.
 
 ## Length seven, how far apart must three points be?
 
-For $N\ge2^{10^8}$ the [coefficient argument](DIAGONAL.md) gives **at most 20** disjoint equal-LCM pairs with first centres $X=n+4$ in
+For $N\ge2^{10^8}$ the [geometric progression argument](PROGRESSIONS.md) gives **at most 18** disjoint equal-LCM pairs with first centres $X=n+4$ in
+
+$$
+[N,N+2^{-1050000}N^{11/14}].
+$$
+
+In particular the bound holds on $[N,N+N^{31/40}]$. Each of $(5/4,5/2,5)$, $(3/2,3,6)$ and $(15,30,60)$ must miss at least one ratio. The nine ratios are distinct. One modular calculation works for all three progressions. A further exclusion in §5 treats other specified directions.
+
+The [earlier two-chain argument](DIAGONAL.md) gives **at most 20** pairs in the shorter interval
 
 $$
 [N,N+2^{-600000} N^{4/7}].
 $$
 
-This interval contains $[N,N+N^{13/23}]$. The three ratios 3, 5 and 15 cannot all occur there. The proof uses two exact chains of polynomial equations to explain 47 dependent conditions in an interpolation calculation. It also gives a sufficient target for a global improvement using the additional ratio $5/3$. The target remains open.
+This earlier interval contains $[N,N+N^{13/23}]$. The three ratios 3, 5 and 15 cannot all occur there. The proof uses two exact chains of polynomial equations to explain 47 dependent conditions in an interpolation calculation. It also gives a sufficient target for a global improvement using the additional ratio $5/3$. The target remains open.
 
 For the same $N$ consider the much shorter intervals $[N,N+N^{1/40000}]$ of possible **first centres** $X=n+4$. The [affine spacing argument](AFFINE.md) rules out simultaneous occurrence of ratios 3, 5 and 15 in any one such interval. This extends to 152 triples of labels. Combining it with the earlier length-seven theorem gives the following local upper bounds.
 
@@ -96,6 +104,8 @@ Run `node triples.mjs` for the two triple notes. The script checks numerical ine
 
 Run `node diagonal.mjs` for the arithmetic checks in the [wider-interval proof](DIAGONAL.md). For the main rank certificate run `pwsh -NoProfile -File ./VerifyDiagonal.ps1` with 64-bit PowerShell 7.6. For the second prime in §5 repeat in a fresh process with `-SecondPrime`. Each matrix occupies about 1.90 GB plus working storage. Both runs reported full rank 41,897. The small arithmetic checks alone do not verify the ranks.
 
+Run `node progressions.mjs` for arithmetic checks and `pwsh -NoProfile -File ./VerifyProgressions.ps1` in a fresh 64-bit PowerShell 7.6 process for the [progression certificate](PROGRESSIONS.md). The latter needs about 2.98 GB of matrix storage plus working memory. It reported rank 54,439 modulo 11. The separate `ProbeChain.ps1` experiment in the research log is expected to encounter a deficient panel. It is not part of this certificate.
+
 ## Contribution and limits
 
-Aarón Fortuño initiated the research and requested an independent critical check before submission. OpenAI Codex (GPT-6) selected the problem, searched the literature, developed and wrote the argument and code, and ran the experiments. A separate GPT-6 agent reviewed the proof adversarially and suggested the unrestricted-later-start corollary. Two further independent GPT-6 reviews checked the density theorem, including one fresh review of its final argument. For length seven, separate GPT-6 reviewers examined the finite interpolation and the large-separation proof. The first reproduced all ranks by a different recurrence. The second identified a degree bound and a resultant normalization now corrected in the proof. Three additional GPT-6 reviews covered the real analysis, the large-height argument and the rational approximation obstruction. A further GPT-6 review checked the joint certificate and prompted an explicit rationality hypothesis in the statement. Four additional GPT-6 reviews covered the triple construction, multiplicity estimates, projective incidence argument and affine spacing. They prompted a correction to a scaling factor in a verifier inequality and an investigation of unions of intervals. Two GPT-6 reviewers separately examined the coefficient argument and the rank code. Their checks included the 47 omissions, the error bounds and an independent comparison of 2,765,202 matrix entries per prime. They suggested the exact ratio comparison for the two chains and a sharper spacing estimate. The mathematical tools and antecedents are credited in the notes. Neither human peer review nor a proof-assistant verification is claimed. No claim of priority is made.
+Aarón Fortuño initiated the research and requested an independent critical check before submission. OpenAI Codex (GPT-6) selected the problem, searched the literature, developed and wrote the argument and code, and ran the experiments. A separate GPT-6 agent reviewed the proof adversarially and suggested the unrestricted-later-start corollary. Two further independent GPT-6 reviews checked the density theorem, including one fresh review of its final argument. For length seven, separate GPT-6 reviewers examined the finite interpolation and the large-separation proof. The first reproduced all ranks by a different recurrence. The second identified a degree bound and a resultant normalization now corrected in the proof. Three additional GPT-6 reviews covered the real analysis, the large-height argument and the rational approximation obstruction. A further GPT-6 review checked the joint certificate and prompted an explicit rationality hypothesis in the statement. Four additional GPT-6 reviews covered the triple construction, multiplicity estimates, projective incidence argument and affine spacing. They prompted a correction to a scaling factor in a verifier inequality and an investigation of unions of intervals. Two GPT-6 reviewers separately examined the coefficient argument and the rank code. Their checks included the 47 omissions, the error bounds and an independent comparison of 2,765,202 matrix entries per prime. They suggested the exact ratio comparison for the two chains and a sharper spacing estimate. Two further GPT-6 reviews covered the geometric progressions, including a separate series calculation on seven complete matrix rows and small tests of both elimination paths. The mathematical tools and antecedents are credited in the notes. Neither human peer review nor a proof-assistant verification is claimed. No claim of priority is made.

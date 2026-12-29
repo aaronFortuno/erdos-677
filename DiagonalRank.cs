@@ -7,7 +7,11 @@ using System.Runtime.Intrinsics;
 using System.Runtime.Intrinsics.X86;
 using System.Threading.Tasks;
 public static class DiagonalRank {
+#if PROGRESSIONS
+    const int P=11;
+#else
     const int P=43;
+#endif
     const int K=384;
     static readonly Stopwatch clock=new Stopwatch();
     static readonly ParallelOptions Options=new ParallelOptions {MaxDegreeOfParallelism=6};
@@ -242,14 +246,31 @@ public static class DiagonalRank {
         Check(L<=20 && d1>=1 && d2>=1 && d3>=1 && weight>=1);
         int[] off=new int[L+2],cut=new int[L+1];
         for(int n=0;n<=L;n++){
+#if PROGRESSIONS
+            int h=n<=16?n:n==17?14:n==18?5:0;
+#else
             int h=Math.Min(n,weight*(L-n)/100);
+#endif
             cut[n]=h;
             off[n+1]=off[n]+49*(h+1)*(h+2)/2;
         }
+#if PROGRESSIONS
+        // Every coordinate must be retained for PROGRESSIONS.md.
+        Check(d1==12 && d2==13 && d3==12 && L==19 && off[L+1]==54439);
+        int[] kept=new int[off[L+1]];
+        for(int j=0;j<kept.Length;j++)kept[j]=j;
+#else
         int[] kept=Kept(off,cut,L,d1,d2,d3);
+#endif
         cols=kept.Length;
         int stride=(cols+15)/16*16;
+#if PROGRESSIONS
+        // A^7=4, B^7=3, C=B^2/A, C^7=5 in characteristic 11.
+        var A=Branch(4,L);var B=Branch(3,L);var C=Branch(5,L);
+        int inverseFour=Inv(4);
+#else
         var A=Branch(3,L);var B=Branch(5,L);var C=Branch(15,L);
+#endif
         var tasks=new List<(int a,int b,int c,int idx)>();
         int total=0;
         for(int a=0;a<=Math.Min(d1,6);a++)for(int b=0;b<=Math.Min(d2,6);b++)
@@ -257,8 +278,13 @@ public static class DiagonalRank {
             tasks.Add((a,b,c,total));
             total+=((d1-a)/2+1)*((d2-b)/2+1)*((d3-c)/2+1);
         }
+#if PROGRESSIONS
+        Note($"p={P} progressions, degrees {d1} {d2} {d3}, L={L}, {total} monomials, {cols} conditions");
+        Check(total==54760 && stride==54448);
+#else
         Note($"p={P} degrees {d1} {d2} {d3}, L={L}, weight={weight}/100, {total} monomials, {cols} conditions");
         Check(total>=cols && (long)total*stride<1950000000L);
+#endif
         var rows=new byte[total][];
         int[,] ch=new int[L+1,L+1];
         for(int i=0;i<=L;i++)for(int j=0;j<=i;j++)ch[i,j]=Choose(i,j);
@@ -275,7 +301,12 @@ public static class DiagonalRank {
                     for(int l=0;l<7;l++)if(z[l]!=0)
                     for(int h=0;h<7;h++)if(x[h]!=0)
                     for(int k=0;k<7;k++)if(y[k]!=0)
+#if PROGRESSIONS
+                        tmp[7*((h+7-l)%7)+(k+2*l)%7]+=x[h]*y[k]*z[l]
+                            *(h<l?inverseFour:1)*(k+2*l>=7?3:1)*(k+2*l>=14?3:1);
+#else
                         tmp[7*((h+l)%7)+(k+l)%7]+=x[h]*y[k]*z[l]*(h+l>=7?3:1)*(k+l>=7?5:1);
+#endif
                     for(int m=0;m<49;m++)arr[cur++]=(byte)(tmp[m]%P);
                 }
             }

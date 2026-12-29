@@ -1,6 +1,6 @@
 # Erdős 677 — quadern de recerca
 
-29 de desembre de 2026 · Sis línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
+29 de desembre de 2026 · Set línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
 
 La [versió revisada de la prova i els experiments](https://github.com/aaronFortuno/erdos-677/tree/80c1d9161f4ce0e12db1040f5a4c7407f1135960) és pública. La revisió adversarial amb IA ha conclòs sense objeccions pendents. El 29 de desembre el formulari d’Erdős Problem a Day va rebutjar la tramesa per la quota diària. S’ha programat un sol reintent per al 30 de desembre. A data d’aquesta anotació no hi ha justificant de recepció ni veredicte extern.
 
@@ -250,4 +250,71 @@ Hi ha una via per evitar haver de resoldre el cas de les cadenes en cada terna p
 
 La distància mínima és $2/5$. Per tant $R=(C_5/C_3)^7$ ha de quedar almenys a $1/5$ d’un dels dos conjunts. Per baixar a 20 globalment seria suficient excloure, per a cada terna, totes les solucions grans amb $R$ a distància almenys $1/5$ del seu conjunt. L’existència dels dos zeros forçats no garanteix que les solucions hi siguin a prop.
 
-**Pas següent concret.** Treballar amb diverses formes inicials simultànies que s’anul·lin als dos punts forçats. Per a cada terna, calcular l’espai de formes obtingudes després d’anul·lar totes les capes anteriors i comprovar si tenen altres zeros comuns positius. Si no n’hi ha, cal una cota inferior efectiva fora de les dues zones i controlar també les proporcions molt grans o molt petites. Un test de rang en una llista finita de direccions no cobreix aquest darrer pas.
+**Pla de la sisena via.** Treballar amb diverses formes inicials simultànies que s’anul·lin als dos punts forçats. Per a cada terna, calcular l’espai de formes obtingudes després d’anul·lar totes les capes anteriors i comprovar si tenen altres zeros comuns positius. Si no n’hi ha, cal una cota inferior efectiva fora de les dues zones i controlar també les proporcions molt grans o molt petites. Un test de rang en una llista finita de direccions no cobreix aquest darrer pas.
+
+## Setena via. Tres progressions geomètriques disjuntes
+
+29 de desembre de 2026 · [Demostració](PROGRESSIONS.md) · [Certificat](VerifyProgressions.ps1) · [Matriu](DiagonalRank.cs) · [Comprovacions petites](progressions.mjs)
+
+### Resultat i abast
+
+Per a $N\ge2^{100\,000\,000}$, dins de $[N,N+N^{31/40}]$ hi ha com a màxim **18** parelles de blocs disjunts de llargada set amb el mateix mcm, comptant pel primer centre $X=n+4$. El resultat precís admet una amplada de $2^{-1050000}N^{11/14}$. La cota anterior de 20 es referia a una amplada més petita. En els intervals molt curts d’amplada $N^{1/40000}$ continua sent millor la cota de 8.
+
+La restricció a un interval és essencial. **El màxim global que sabem demostrar continua sent 21** per damunt del llindar. Per sota, l’extensió a tots els inicis fa servir els càlculs externs ja citats a [SEVEN.md](SEVEN.md). No intervenen en el nou recompte local.
+
+### L’intent amb les cadenes
+
+Vaig començar amb $3,5,15$ i l’objectiu d’anul·lar també la capa 15 completa per als graus $(12,11,12)$. En aplicar la regla de la part principal de [DIAGONAL.md, §2](DIAGONAL.md) queda grau $35-2\cdot15=5$ sobre cada cadena. La prova exploratòria imposa 56 restriccions pels monomis absents, dues pels eixos i quatre per les coincidències de signes a la graella d’arrels. Són 62 en total, a més de les 47 dels graus anteriors.
+
+Vaig provar 18 restriccions addicionals. La derivació tangent $F'(y_i)\partial_{x_i}+r_i F'(x_i)\partial_{y_i}$ conserva l’equació de la parella i augmenta el grau com a màxim en cinc. En grau 10 queden tres índexs prohibits $(5,6),(6,5),(6,6)$ per derivada i cadena. Sobre la primera cadena, la part principal de cada derivació multiplica per l’exponent corresponent i per un dels factors $7y^6/x,7z^6/y,7z^6/x$. Sobre la segona s’intercanvien les dues primeres parelles. El programa calcula els pivots d’aquestes restriccions mòdul 43. Són proves de diagnòstic, independents del certificat de la nova cota.
+
+| Prova mòdul 43 | Graus | Condicions retirades | Primer panell fallit, índex inicial | Rang dins del panell |
+|---|---|---:|---:|---:|
+| Gran | $(12,11,12)$ | $47+62$ | 39.552 | 326 de 384 |
+| Petita | $(10,9,10)$ | $47+80$ | 21.888 | 344 de 384 |
+
+Aquests dèficits de 58 i 40 pertanyen al primer panell que falla en cadascuna de les dues proves. No són mesures del dèficit total sobre els racionals. La segona prova també canvia els graus i les condicions finals, de manera que la diferència de 18 no es pot atribuir només a les derivades. No s’ha resolt el problema dels zeros comuns de les dues cadenes. Per reproduir aquests experiments hi ha [probe-chain.mjs](probe-chain.mjs) i [ProbeChain.ps1](ProbeChain.ps1). L’aturada en un panell amb rang insuficient és el resultat esperat.
+
+### Canvi d’estratègia
+
+En comptes de requerir un producte de dos quocients igual al tercer, es pot exigir que el producte dels extrems sigui el quadrat del central. Si hi hagués 21 coincidències, les nou etiquetes següents hi serien totes.
+
+| Terna | Residus mòdul 11 |
+|---|---|
+| $5/4,\ 5/2,\ 5$ | $4,-3,5$ |
+| $3/2,\ 3,\ 6$ | $-4,3,-5$ |
+| $15,\ 30,\ 60$ | $4,-3,5$ |
+
+Com que $F$ és senar, els canvis de signe es poden absorbir en els coeficients i en la base de les arrels setenes quan es redueix la matriu. No cal intercanviar els dos centres. Així una sola comprovació serveix per a les tres ternes. En cada terna, els tres primers centres no poden cabre dins de l’interval indicat. Com que les ternes no comparteixen cap etiqueta, dins d’aquest interval falten almenys tres de les 21 possibilitats.
+
+El primer assaig per a $3,6,12$ va donar rang complet mòdul 43 amb graus $(10,9,10)$ i 23.226 condicions. El mateix disseny petit va funcionar mòdul 11 per al patró $4,3,5$. El certificat definitiu treballa amb graus $(12,13,12)$ i conserva totes les capes fins a la 16. A les capes 17, 18 i 19 conserva els coeficients de Taylor fins als ordres totals 14, 5 i 0. No s’elimina cap coordenada.
+
+L’altra millora consisteix a tenir cinc polinomis enters disponibles. Segons la desviació més gran $\epsilon$ de les dues proporcions quadràtiques respecte d’1, es tria un terme de mida màxima entre $X_3^4\epsilon^{14},X_3^2\epsilon^5,1$. Així podem demostrar que el valor enter és diferent de zero fins i tot quan la constant deixa de dominar. L’acotació superior continua sent inferior a 1. El §5 de la nota també exclou entorns d’altres direccions racionals amb les dues coordenades congruents a 1 mòdul 11, amb les condicions d’alçada que s’hi especifiquen.
+
+### Comprovacions reproduïbles
+
+```sh
+node progressions.mjs
+pwsh -NoProfile -File ./VerifyProgressions.ps1
+node seven.mjs
+```
+
+La matriu transposada té 54.760 files i 54.439 columnes. L’execució completa ha retornat rang 54.439 mòdul 11. Calen aproximadament 2,98 GB per a la matriu, més memòria de treball, amb PowerShell 7.6 de 64 bits. El límit de Hadamard és de 12.006.339 bits. També s’han tornat a comprovar els 266 casos de [SEVEN.md](SEVEN.md). L’altra branca de compilació del codi compartit conserva el càlcul anterior.
+
+Dues revisions adversarials amb IA han comprovat per separat la demostració i el certificat. La segona ha contrastat 381.073 entrades de set files completes amb una expansió diferent i vuit proves petites d’eliminació amb rang conegut, tant per la via vectorial com per l’escalar. Els revisors no han repetit el càlcul gran. No hi ha objeccions obertes de les dues revisions. Continua pendent la revisió externa.
+
+Experiments opcionals de les cadenes, cadascun en un procés separat.
+
+```sh
+node probe-chain.mjs
+pwsh -NoProfile -File ./ProbeChain.ps1
+pwsh -NoProfile -File ./ProbeChain.ps1 -Large
+```
+
+### Límit i pas següent
+
+L’exemple anterior $L^4+iL^3$ per a $0\le i\le20$ queda descartat perquè l’amplada $20L^3$ és inferior a $L^{31/10}$. Amb $L^5+iL^4$ les distàncies ja superen la nova cota i l’exemple passa també els altres tests de mides, tal com es comprova al §7. Aquests centres artificials no satisfan necessàriament les congruències dels defectes i no hem construït cap segon centre $Y$.
+
+**Bloqueig.** Amb els graus actuals, demanar totes les coordenades fins a la capa 19 requeriria 75.460 sortides per a 54.760 incògnites. Això impossibilita la sobrejectivitat de l’aplicació completa però deixa oberta la possibilitat d’obtenir alguna forma concreta. La prova local no exclou que les 21 coincidències es reparteixin entre intervals diferents.
+
+**Pas següent concret.** Aprofitar els 321 graus de llibertat de la matriu actual. Després d’imposar que les 54.439 sortides siguin nul·les, calcular sobre el nucli les formes de grau 15 de la capa 17 en les desviacions $s-1,t-1$. Comprovar si tenen un zero projectiu comú. Si no en tenen, caldrà convertir el resultat modular en una cota real efectiva per a les formes i controlar els denominadors. L’objectiu de fons és poder tractar una regió sencera de proporcions, incloses les que no s’acosten a 1. Fer créixer només l’exponent local no bastarà per resoldre el problema global.
