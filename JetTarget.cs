@@ -30,8 +30,8 @@ public static partial class Ninth {
         for(int h=0;h<6;h++){
             var z=pts[h];var tab=new int[3][][];
             for(int i=0;i<3;i++){
-                tab[i]=new int[20][];tab[i][0]=new int[12];tab[i][0][0]=1;
-                for(int l=1;l<=19;l++){
+                tab[i]=new int[22][];tab[i][0]=new int[12];tab[i][0][0]=1;
+                for(int l=1;l<=21;l++){
                     var row=tab[i][l]=new int[12];var pre=tab[i][l-1];
                     for(int t=0;t<12;t++)row[t]=Mod((long)z[i]*pre[t]+(t==0?0:pre[t-1]));
                 }
@@ -154,7 +154,7 @@ public static partial class Ninth {
         },tmp=>{});
         return Q;
     }
-    public void Test(int[] basis,int[] roots,bool full){
+    public void Test(int[] basis,int[] roots,bool full,string path=null){
         int free=full?0:555,n=full?35728:8610;
         var pool=Enumerable.Range(Begin,Inner-Begin).Where(i=>piv[i]!=null).ToArray();
         Check(pool.Length==75026,"Outer dimension");
@@ -175,12 +175,14 @@ public static partial class Ninth {
         piv=null;
         GC.Collect();
         Log("Starting rank");
-        int rank=PackedRank(Q,n);
+        var positions=path==null?null:new int[n];
+        int rank=PackedRank(Q,n,positions);
         Check(rank==(full?35670:8610),"Residual rank");
+        if(path!=null)SaveNull(Q,n,rank,positions,sign,path);
         Log($"Sign {sign} extra rank {rank} of {n}, rational rank at least {211232+rank}");
     }
     }
-    public static void TestSplit(int[] basis,int sign,bool full,int threads){
+    public static void TestSplit(int[] basis,int sign,bool full,int threads,string path=null){
         Check(sign==1||sign==-1,"Sign");
         Check(basis.Length==720&&basis.Distinct().Count()==720,"Monomial basis");
         for(int i=2;i*i<=P;i++)Check(P%i!=0,"Composite");
@@ -192,6 +194,6 @@ public static partial class Ninth {
         var solver=new Sparse();
         Log($"P={P}, roots={string.Join(",",roots)}, FMA={fast}, full={full}");
         solver.Run(sign,basis,roots);
-        solver.Test(basis,roots,full);
+        solver.Test(basis,roots,full,path);
     }
 }

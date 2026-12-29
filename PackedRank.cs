@@ -56,7 +56,7 @@ public static partial class Ninth {
     }
     // Earlier dependent columns need not be pivots. A panel of width w
     // with u pivots has an update of inner dimension u, not w.
-    static int PackedRank(Packed[] Q,int n){
+    static int PackedRank(Packed[] Q,int n,int[] positions=null){
         int m=Q.Length,padded=Q[0].Width;
         Check(n<=padded&&n<=m&&padded%8==0&&Kblock%8==0,"Alignment");
         double[][] panel=Enumerable.Range(0,m).Select(i=>new double[Kblock]).ToArray();
@@ -85,6 +85,13 @@ public static partial class Ninth {
                     for(int l=end;l<padded;l++)t[l]=r.At(l);
                     for(int h=0;h<u;h++)Add(t,tails[h],v[used[h]],end,padded);
                     for(int l=end;l<padded;l++)t[l]=Mod((long)Mod((long)t[l])*iv);
+                }
+                if(positions!=null){
+                    positions[pos]=start+j;
+                    var a=new int[padded-start];
+                    for(int h=j;h<width;h++)a[h]=(int)v[h];
+                    if(end<n)for(int h=end;h<padded;h++)a[h-start]=(int)tails[u][h];
+                    r.Write(start,a);
                 }
                 for(int i=pos+1;i<m;i++){
                     var row=panel[i];

@@ -1,6 +1,6 @@
 # Erdős 677 — quadern de recerca
 
-29 de desembre de 2026 · Divuit línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
+29 de desembre de 2026 · Dinou línies de recerca amb resultats parcials per a revisió externa. La conjectura general continua oberta.
 
 La [versió revisada de la prova i els experiments](https://github.com/aaronFortuno/erdos-677/tree/80c1d9161f4ce0e12db1040f5a4c7407f1135960) és pública. La revisió adversarial amb IA ha conclòs sense objeccions pendents. El 29 de desembre el formulari d’Erdős Problem a Day va rebutjar la tramesa per la quota diària. S’ha programat un sol reintent per al 30 de desembre. A data d’aquesta anotació no hi ha justificant de recepció ni veredicte extern.
 
@@ -929,5 +929,135 @@ La revisió adversarial amb IA ha contrastat 23.040 entrades de Taylor amb una a
 ### Pas següent concret
 
 Començar per la primera quaterna. Cal conservar els vectors pivot normalitzats de la matriu conjunta i reconstruir per substitució enrere una base de les 58 formes lineals que anul·len les 36.512 files agrupades. Comprovar-les contra les 75.026 files originals sense agrupar. N'hi ha prou de calcular la seva acció sobre aquestes 58 formes. Cada pivot nou redueix en una unitat la cota del dèficit. Per a les formes que sobrevisquin, provar separadament les combinacions de les parelles actives, mantenint **les 343 avaluacions** en lloc de quedar-nos només amb la principal. Un segon primer pot donar un altre límit inferior, però no certificaria per si sol una identitat racional.
+
+La cota local de vuit coincidències a l'amplada $N^{41/100}$ es manté. La conjectura general continua oberta.
+
+## Dinovena via. Les 58 formes lineals, la cúbica i els límits per parelles
+
+### Quin és el progrés
+
+El problema continua sent descartar dues tires disjuntes d'enters consecutius amb el mateix mínim comú múltiple. Aquí estudiem què ens poden dir sis maneres d'encadenar quatre quocients per a tires de set enters. Treballem amb les mateixes dues quaternes ordenades, $(5/4,5/2,6/5,15/4)$ i $(6,12,6/5,60)$, i els graus $(31,32,32,32)$.
+
+Pensem en la capa 50 com la fila de coeficients que ens interessa. Si permetem començar abans, entren polinomis nous. Els seus primers termes s'han de cancel·lar tots abans d'arribar a la capa 50. Com més aviat comencem, més possibilitats tenim de crear combinacions. L'ordre indica fins a quines derivades mirem les sis cadenes. A mesura que l'apugem, hi ha més dades per prescriure.
+
+**A l'ordre onze hem completat les 246.960 coordenades racionals de la primera quaterna.** La capa 46 és suficient. La 48 ja queda descartada perquè només ofereix 220.563 dimensions racionals. La 47 és l'única que falta decidir per saber fins on podem endarrerir l'inici. A l'ordre dotze hem tancat els dos rangs que teníem en un interval quan permetem multiplicar per elements de $K$. Del 13 al 18 hem trobat límits necessaris i hem identificat fins on arriben les restriccions per parelles.
+
+### Ordre onze. Què passa amb les files sense agrupar
+
+Els resultats d'aquest apartat són per a la primera quaterna. De la segona hem verificat la matriu agrupada i la creació de les 58 formes lineals. La connexió local s'ha interromput abans de poder comprovar el registre de la fase final. L'esborrany local de la nota dual anticipava el resultat per a les dues quaternes. La versió publicada limita el resultat a la primera fins a completar la comprovació. Per tant, mantenim la cota inferior de 246.902 per a la segona.
+
+La [nota sobre les formes lineals](DUAL.md) descriu la construcció. Hem modificat l'eliminació per conservar les files pivot normalitzades a l'espai de la mateixa matriu. A les 58 coordenades que havien quedat lliures hi posem, una a una, les 58 coordenades bàsiques. Desfent les equacions en ordre invers obtenim 58 regles que donen zero en aplicar-les a totes les files agrupades. Cada direcció independent que detectin en una família nova ens fa guanyar una unitat de rang.
+
+Això ens permet comprovar les 75.026 files sense agrupar amb només 58 resultats per fila. També comprovem que en repetir les sumes anteriors es recupera zero a les 36.512 files. Per passar a les parelles actives, ara conservem les 343 avaluacions, repartides en 49 grups de set.
+
+**L'agrupació no havia perdut cap direcció mòdul 72.661.** Totes les files originals donen zero. Això determina el rang exacte de la projecció de la capa 47 en aquest càlcul modular, 246.902. No demostra que les 58 dependències existeixin sobre els racionals.
+
+El primer assaig amb les tres parelles que inclouen el primer índex i els exponents passius $(10,10)$ tampoc no ha fet guanyar res. A la capa 45, amb $(9,9)$, cadascuna de les tres recupera les 58 direccions per si sola. Hem tornat a la 46 i hem canviat el repartiment dels exponents fins a trobar el resultat de la taula per a la primera quaterna.
+
+| Parella activa | Exponents passius | Guany per separat | Guany acumulat | Coordenades cobertes |
+|---|---|---:|---:|---:|
+| $(1,2)$ | $(9,10)$ | 40 | 40 | 246.942 |
+| $(1,3)$ | $(9,10)$ | 40 | 54 | 246.956 |
+| $(1,4)$ | $(9,10)$ | 40 | 58 | 246.960 |
+
+**Fins i tot n'hi ha prou amb dues famílies.** Les parelles $(2,3)$ i $(2,4)$ amb exponents passius $(8,10)$ donen 54 direccions cadascuna. En comparteixen 50 i entre totes dues en donen 58. També serveix prendre $(1,2)$ amb $(9,10)$ i $(3,4)$ amb $(8,10)$. Hem comprovat les quinze combinacions de dues famílies de la llista de sis de la nota.
+
+Per passar als racionals utilitzem els rangs exactes dels blocs que cal anul·lar. Amb les dues primeres famílies de l'exemple anterior hi ha 799.939 direccions independents en aquests blocs i la matriu conjunta en té almenys 1.046.899. La diferència és 246.960. Hem cobert totes les coordenades possibles i, per tant, la cota inferior ja és una igualtat. Les dimensions de les interseccions de parelles descriuen el càlcul modular.
+
+Per al problema original, això tanca una possibilitat d'estalvi. Les sis cadenes, fins a l'ordre onze, no detecten per si soles cap equació central que es pugui suprimir mitjançant aquesta projecció.
+
+### Un control que detecta termes fàcils d'oblidar
+
+El mecanisme per triar una arrel passiva anul·la les altres branques fins a la capa 49. Just a la 50 una branca descartada pot contribuir. Hem calculat aquesta correcció per separat per a cadascuna de les dues variables passives. El producte de les dues correccions requeriria més passos dels disponibles.
+
+Amb els índexs tercer i quart del càlcul anterior, si ens quedem a l'avaluació principal i fixem els exponents passius a $(8,9)$, recuperem una direcció, amb els sis coeficients exactes de l'experiment anterior. Si sumem per a cada exponent de la tercera variable totes les posicions passives, en surten dues. Això passa a les dues quaternes. Aquest control posa de manifest la diferència entre observar només la posició escollida i observar tota la capa.
+
+### Ordre dotze. Dos intervals de valors es converteixen en igualtats
+
+| Primera capa admesa | Abans, sobre $K$ | Ara, sobre $K$ | Dèficit respecte de 990 |
+|---|---:|---:|---:|
+| 47 | 982 a 986 | 982 | 8 |
+| 46 | 985 a 989 | 985 | 5 |
+| 45 | 990 | 990 | 0 |
+
+La pista ha sortit d'un experiment. Hem deixat entrar qualsevol monomi que respectés els límits de cada exponent i de cada parella d'exponents. Fins i tot amb aquesta llibertat hem obtingut els mateixos rangs mòdul 72.661 que amb les combinacions originals. En treure el límit de parelles, el rang tornava a pujar quatre unitats en cada cas. Això suggeria on buscar la prova de la cota superior.
+
+La [demostració amb una cúbica](CUBIC.md) explica aquestes quatre unitats. Invertim les coordenades i separem el valor al pla de les sis cadenes i el primer coeficient en una direcció transversal. Dels 990 valors n'hi ha 486 en aquestes dues parts. Una mateixa cúbica s'anul·la als sis punts i cada monomi seu ja compleix una unitat de totes les restriccions per parelles. Multiplicant per aquesta cúbica obtenim moltes combinacions que donen zero. Una combinació independent addicional surt de la cònica elevada a la vuitena potència. El recompte deixa com a màxim 478 o 481 valors independents dels 486. Els 504 restants, fins i tot si fossin tots independents, només permetrien arribar a 982 o 985. Com que ja els havíem assolit, el rang queda determinat.
+
+Els valors d'aquesta taula permeten multiplicar per elements del cos $K$ **després** d'imposar les anul·lacions racionals. La pregunta sobre les 339.570 coordenades racionals de l'ordre dotze continua oberta.
+
+### Fins a l'ordre divuit. Quan cal començar
+
+Les [restriccions per parelles](CEILINGS.md) s'han verificat per a les sis parelles de cada quaterna, entre 4 i 18 passos, és a dir, 180 comprovacions en total. Cada càlcul aprofita totes les columnes de la prova anterior. A partir de les desigualtats de parelles, la mateixa cúbica permet comptar les direccions que falten al pla. En tres dels ordres parells, la cònica ens permet excloure encara una capa més.
+
+| Ordre | Coordenades sobre $K$ | Inici que ja és massa tard | Falten com a mínim | Cal començar com a molt tard a |
+|---|---:|---:|---:|---:|
+| 12 | 990 | 46 | 5 | 45 |
+| 13 | 1.320 | 44 | 4 | 43 |
+| 14 | 1.716 | 41 | 1 | 40 |
+| 15 | 2.184 | 40 | 4 | 39 |
+| 16 | 2.730 | 37 | 1 | 36 |
+| 17 | 3.360 | 36 | 4 | 35 |
+| 18 | 4.080 | 33 | 1 | 32 |
+
+A l'ordre dotze sabem que la capa 45 és suficient sobre $K$. Del 13 al 18 l'última columna és una condició necessària. Per exemple, si volem arribar a totes les 4.080 coordenades de l'ordre divuit, podem descartar d'entrada qualsevol estratègia que només admeti inicis a partir de la capa 33.
+
+### Fins on arriba el criteri de les parelles
+
+Hem repetit la prova en un espai més ampli que només imposa les sis desigualtats de parelles i permet triar tots els coeficients a $K$. Això ens permet saber si val la pena insistir en aquestes desigualtats soles. La primera versió de la prova donava un mínim de tres direccions perdudes. En calcular-ne el rang sempre en faltaven quatre. La quarta apareix de dues maneres diferents segons la paritat. En un cas cal aplicar dues vegades la cúbica al pla. En l'altre cal conservar també el primer coeficient transversal. En tots dos casos hi ha una combinació independent que conté una potència de la cònica.
+
+| Ordre | Primera capa de la prova | Rang en aquest espai ampliat | Una capa abans | Dues capes abans, si cal |
+|---|---:|---:|---:|---:|
+| 12 | 46 | 986 | 990 | |
+| 13 | 44 | 1.316 | 1.320 | |
+| 14 | 42 | 1.712 | 1.715 | 1.716 |
+| 15 | 40 | 2.180 | 2.184 | |
+| 16 | 38 | 2.726 | 2.729 | 2.730 |
+| 17 | 36 | 3.356 | 3.360 | |
+| 18 | 34 | 4.076 | 4.079 | 4.080 |
+
+Els valors de la taula són exactes en aquest espai ampliat. A l'ordre 12 i la capa 46 podem distingir els dos efectes. Amb les restriccions de parelles soles arribem a 986 i, quan també limitem cada exponent per separat, baixem a 985. Per exemple, a l'ordre 13 les sis desigualtats permeten omplir les 1.320 coordenades començant a la 43. Si els polinomis originals no ho aconsegueixen, hi ha d'haver alguna restricció addicional. Aquesta distinció ens indica què hem de buscar a continuació.
+
+### Un límit que afecta directament l'ordre dotze racional
+
+Hem comptat també què passaria si afegíssim a tot l'espai de la capa 47 **totes** les famílies amb dos índexs actius i dos selectors independents com els que han funcionat a l'ordre onze. Només cal considerar 24 possibilitats. A partir de sis passos, les restriccions de grau dels selectors obliguen a començar tan amunt en les variables actives que les seves equacions ja són injectives. No queda cap combinació útil.
+
+El primer recompte sobreestimava l'aportació perquè incloïa les combinacions que comencen un pas més tard. Amb quatre passos, aquestes combinacions ja pertanyen a la capa 47. Hem calculat els rangs exactes d'aquests subespais amb enters. El [límit de les parelles](PAIR-LIMIT.md) dona com a màxim 33.222 dimensions addicionals. Sumant-les a les 286.258 inicials obtenim 319.480. Fins i tot si la projecció les conservés totes, faltarien **20.090 de les 339.570 coordenades**.
+
+Això descarta resoldre l'ordre dotze racional acumulant més casos de la mateixa construcció. El límit només s'aplica al mètode dels dos selectors complets amb les anul·lacions imposades separadament a cada grup.
+
+### Reproducció i revisió
+
+Els detalls dels càlculs i les referències són a [DUAL.md](DUAL.md), [CUBIC.md](CUBIC.md), [CEILINGS.md](CEILINGS.md) i [PAIR-LIMIT.md](PAIR-LIMIT.md).
+
+~~~powershell
+node cubic-count.mjs
+node pair-lift.mjs
+pwsh -NoProfile -File ./VerifyJetRank.ps1 -Stage Ceilings -Threads 2
+pwsh -NoProfile -File ./VerifyJetRank.ps1 -Stage Relaxed
+foreach ($cas in 'Product') {
+    $fitxer = "../jet11-$cas.bin"
+    pwsh -NoProfile -File ./VerifyJetRank.ps1 -Case $cas -Stage Full -Threads 8 -SaveDual $fitxer
+    if ($LASTEXITCODE) {throw 'Error de rang'}
+    pwsh -NoProfile -File ./VerifyJetRank.ps1 -Case $cas -Stage Dual -Threads 8 -ReadDual $fitxer
+    if ($LASTEXITCODE) {throw 'Error de la comprovació dual'}
+}
+~~~
+
+La prova parteix dels certificats de capes anteriors, reproduïbles amb `VerifyLayers.ps1` i l'etapa `Twelve`. L'etapa `Full` continua sent la més costosa. La primera vegada hem perdut un fitxer temporal quan s'ha tancat la sessió. Hem refet el càlcul desant els vectors fora de la carpeta temporal i hem separat la comprovació dual. Cada fitxer ocupa 8.289.140 bytes. S'ha de triar un nom nou per generar-lo i es pot tornar a utilitzar amb `ReadDual`. No cal publicar els fitxers intermedis.
+
+La revisió adversarial amb IA ha comprovat la prova de la cúbica, els dos casos de paritat, el recompte de monomis, 4.642 coeficients de Taylor i els 60 rangs petits de les parelles amb un altre primer. La revisió del mètode dual ha mostrat que el control de rang dos podia passar encara que faltés una de les correccions. Hem afegit un control de rang tres amb les posicions separades i una comprovació dels coeficients de les dues correccions en les 49 eleccions. Tots dos controls han passat a les dues quaternes. El programa verifica també el rang de les tres famílies de quatre passos sense utilitzar les de cinc. Els revisors no han repetit les grans eliminacions. No hi ha encara revisió humana externa.
+
+### Pas següent concret
+
+Primer cal comprovar el registre de la fase dual de la segona quaterna o repetir només aquesta fase amb el fitxer que ja s'ha generat.
+
+~~~powershell
+pwsh -NoProfile -File ./VerifyJetRank.ps1 -Case Balanced -Stage Dual -Threads 8 -ReadDual ../E677-jet11-Balanced-37e9fe02.bin
+~~~
+
+A l'ordre dotze provarem d'acoblar set grups abans d'imposar totes les anul·lacions. Un primer assaig concret és fixar la parella activa $(1,2)$, els exponents passius $(11,10)$ i quatre passos. A l'índex amb exponent 11 queden deu graus. Hi caben els set poders per fixar l'arrel als passos 0, 1 i 2, però al pas 3 només en caben cinc. En lloc de descartar el cas, cal escriure les contribucions d'aquest pas a la capa 49 i anul·lar-les conjuntament entre les set eleccions de la primera arrel passiva. El primer càlcul serà el rang exacte d'aquest prefix acoblat i del subespai que comença un pas més tard. Després caldrà mesurar què aporta realment sobre l'espai anterior.
+
+A l'ordre onze queda una altra pregunta ben delimitada. Per decidir si la capa 47 ja és suficient, cal provar que alguna de les 58 formes lineals es pot definir en característica zero o trobar un certificat de rang racional complet en aquesta capa. Repetir la mateixa agrupació a 72.661 no pot millorar el resultat.
 
 La cota local de vuit coincidències a l'amplada $N^{41/100}$ es manté. La conjectura general continua oberta.

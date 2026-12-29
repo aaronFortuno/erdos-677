@@ -174,4 +174,23 @@ for(const sign of [1,-1]){
         }
         console.log({sign,active:[i+1,j+1],num,rank,added:out.length});
     }
+    for(let i=0;i<3;i++)for(let j=i+1;j<4;j++){
+        for(const [x,y,rank,num] of (i===0?[[9,10,147,199]]:[[9,10,168,276],[8,10,140,151]])){
+            assert.deepEqual(exact(sign,i,j,x,y,4),{rank,num});
+            console.log({sign,active:[i+1,j+1],E:50-x-y,rank,num});
+        }
+    }
+    // Starts one step later in each four-drop family already belong
+    // to W47. Check the dimensions used in the order-twelve obstruction.
+    for(let i=0;i<3;i++)for(let j=i+1;j<4;j++){
+        const tests=i===0?[[10,10,105,197],[9,10,81,99]]:[[9,10,98,150],[8,10,66,70]];
+        for(const [x,y,rank,num] of tests){
+            assert.deepEqual(exact(sign,i,j,x,y,3),{rank,num});
+        }
+        if(i>0)assert.deepEqual(exact(sign,i,j,8,9,5),{rank:150,num:151});
+    }
 }
+const extra=49*(3*(169-92)+6*(52-18)+3*(108-52)+6*(11-4)+3*10+3);
+assert.equal(extra,33222);
+assert.equal(339570-286258-extra,20090);
+console.log({extra,upper:286258+extra,deficit:339570-286258-extra});
