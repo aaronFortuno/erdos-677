@@ -8,7 +8,7 @@ $$
  \ \ge\ 343 .
  \tag{1}
 $$
-In particular $\dim_{\mathbb Q}J_{22}(W_{24})\ge\dim_{\mathbb Q}J_{22}(W_{25})+343$ by the caps at start 25. This gives the last required direction **if** the earlier image is already within 343 dimensions of the target. That additional hypothesis has not been proved. Sections 1–2 give a reduction at all four orders. Sections 3–4 prove (1) without that hypothesis.
+In particular $\dim_{\mathbb Q}J_{22}(W_{24})\ge\dim_{\mathbb Q}J_{22}(W_{25})+343$ by the caps at start 25. This gives the last required direction **if** the earlier image is already within 343 dimensions of the target. That additional hypothesis has not been proved. The later [proof at order 22](TWENTYTWO.md) attains the full target at 24 without that hypothesis. Sections 1–2 give a reduction at all four orders. Sections 3–4 prove (1) without that hypothesis.
 
 ## 1. The local calculation
 

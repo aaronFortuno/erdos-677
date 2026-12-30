@@ -12,7 +12,7 @@ $$
  68-2k& k\text{ even}.
  \end{cases}
 $$
-This matches the exact cutoffs at orders 12 through 21 in [README.md](README.md) and [TWENTYONE.md](TWENTYONE.md). Here we prove the **necessary** half of the pattern through order 25, using the finite pair tests in §1 and §7. The proof uses a single formula for the loss on a thickening of a plane cubic. Section 5 explains why this argument stops. Section 6 gives separate necessary conditions on how far the coordinate minima must fall. For a conditional sufficiency criterion and a strict gain at order 22, see [NEXTEDGES.md](NEXTEDGES.md).
+This matches the exact cutoffs at orders 12 through 22 in [README.md](README.md) and [TWENTYTWO.md](TWENTYTWO.md). Here we prove the **necessary** half of the pattern through order 25, using the finite pair tests in §1 and §7. The proof uses a single formula for the loss on a thickening of a plane cubic. Section 5 explains why this argument stops. Section 6 gives separate necessary conditions on how far the coordinate minima must fall. For a conditional sufficiency criterion and a strict gain at order 22, see [NEXTEDGES.md](NEXTEDGES.md).
 
 ## 1. Pair caps and statements
 

@@ -4,7 +4,7 @@
 
 Research project initiated by Aarón Fortuño. AI-assisted research draft for external review. The unrestricted conjecture remains open.
 
-[Alternating layers and verification guide](ALTERNATING.md) · [Order 21](TWENTYONE.md) · [Alternating starts](PATTERN.md) · [Boundary at orders 22–25](NEXTEDGES.md) · [Rational obstruction at start 45](RATIONAL-45.md) · [Repairing five-drop families](REPAIRS.md) · [Coupled selectors and the order-twelve quotient](COUPLED.md) · [Full rational rank at order eleven](DUAL.md) · [Exact field ranks at order twelve](CUBIC.md) · [Starting layers through order eighteen](CEILINGS.md) · [Limit of the pair construction](PAIR-LIMIT.md) · [Order eleven within 58](JET-RANK.md) · [The common plane in all orders](FORMAL-JETS.md) · [Order twelve and pairs](TWELFTH.md) · [Exact layer ranks and the order-eleven quotient](LAYERS.md) · [Rational rank at order ten](TENTH-RANK.md) · [Field ranks at order eleven](ORDER-ELEVEN.md) · [The conic at order nine](NINTH.md) · [Three ranks at order ten](TENTH.md) · [Four ratios, shorter intervals](FOUR-AFFINE.md) · [Six chains and their limits](FOUR-CHAINS.md) · [First partial layer](FOUR-JETS.md) · [Eight by completing the fourth group](EIGHT.md) · [Nine in wider unions](ELEVEN.md) · [Seven disjoint triples](COVER.md) · [Shifted gcds](SHIFT.md) · [Three per short interval](POLYNOMIAL.md) · [Seventeen in wider intervals](KERNEL.md) · [Three progressions](PROGRESSIONS.md) · [Two chains](DIAGONAL.md) · [Three ratios](TRIPLES.md) · [Local counts](AFFINE.md) · [All lengths from seven](BANDS.md) · [Why a rational replacement fails](ANCHOR.md) · [Joint certificate](JOINT.md) · [Length seven](SEVEN.md) · [Rank verifier](seven.mjs) · [First proof](PROOF.md) · [Density theorem](DENSITY.md) · [Density checks](density.mjs) · [Run the checks](check.mjs) · [Sample output](sample.txt) · [Research log in Catalan](RESEARCH.md)
+[Alternating layers and verification guide](ALTERNATING.md) · [Order 22](TWENTYTWO.md) · [Order 21](TWENTYONE.md) · [Alternating starts](PATTERN.md) · [Boundary at orders 22–25](NEXTEDGES.md) · [Rational obstruction at start 45](RATIONAL-45.md) · [Repairing five-drop families](REPAIRS.md) · [Coupled selectors and the order-twelve quotient](COUPLED.md) · [Full rational rank at order eleven](DUAL.md) · [Exact field ranks at order twelve](CUBIC.md) · [Starting layers through order eighteen](CEILINGS.md) · [Limit of the pair construction](PAIR-LIMIT.md) · [Order eleven within 58](JET-RANK.md) · [The common plane in all orders](FORMAL-JETS.md) · [Order twelve and pairs](TWELFTH.md) · [Exact layer ranks and the order-eleven quotient](LAYERS.md) · [Rational rank at order ten](TENTH-RANK.md) · [Field ranks at order eleven](ORDER-ELEVEN.md) · [The conic at order nine](NINTH.md) · [Three ranks at order ten](TENTH.md) · [Four ratios, shorter intervals](FOUR-AFFINE.md) · [Six chains and their limits](FOUR-CHAINS.md) · [First partial layer](FOUR-JETS.md) · [Eight by completing the fourth group](EIGHT.md) · [Nine in wider unions](ELEVEN.md) · [Seven disjoint triples](COVER.md) · [Shifted gcds](SHIFT.md) · [Three per short interval](POLYNOMIAL.md) · [Seventeen in wider intervals](KERNEL.md) · [Three progressions](PROGRESSIONS.md) · [Two chains](DIAGONAL.md) · [Three ratios](TRIPLES.md) · [Local counts](AFFINE.md) · [All lengths from seven](BANDS.md) · [Why a rational replacement fails](ANCHOR.md) · [Joint certificate](JOINT.md) · [Length seven](SEVEN.md) · [Rank verifier](seven.mjs) · [First proof](PROOF.md) · [Density theorem](DENSITY.md) · [Density checks](density.mjs) · [Run the checks](check.mjs) · [Sample output](sample.txt) · [Research log in Catalan](RESEARCH.md)
 
 For a block of $k$ successive positive integers starting after $n$, write $M(n,k)$ for its least common multiple. Erdős asked if two disjoint blocks of the same length can have equal LCMs.
 
@@ -48,7 +48,7 @@ The earlier note limits all centres $h(L)$ together to three collisions for one 
 
 ### Rational interpolation for the two length-seven test configurations
 
-For $(5/4,5/2,6/5,15/4)$ and $(6,12,6/5,60)$ the latest sufficient starts are now exact through order twenty-one. A larger start allows fewer inputs. These are ranks of projected linear systems. The count of at most eight collisions in a single interval of width $N^{41/100}$ is unchanged.
+For $(5/4,5/2,6/5,15/4)$ and $(6,12,6/5,60)$ the latest sufficient starts are now exact through order twenty-two. A larger start allows fewer inputs. These are ranks of projected linear systems. The count of at most eight collisions in a single interval of width $N^{41/100}$ is unchanged.
 
 | Order | Start | Rational rank | Target | At the next larger start |
 |---:|---:|---:|---:|---:|
@@ -62,6 +62,7 @@ For $(5/4,5/2,6/5,15/4)$ and $(6,12,6/5,60)$ the latest sufficient starts are no
 | [19](APEX19.md) | 31 | 1,677,956 | 1,677,956 | 1,654,289–1,676,584 |
 | [20](RANKS20.md) | 28 | 1,982,197 | 1,982,197 | 1,981,854 |
 | [21](TWENTYONE.md) | 27 | 2,304,960 | 2,304,960 | 2,302,559–2,303,588 |
+| [22](TWENTYTWO.md) | 24 | 2,639,042 | 2,639,042 | at most 2,638,699 |
 
 The [three coordinate faces](FACES.md) give the final 3,430 dimensions at both orders 17 and 18. The target is the rank on unrestricted degree-50 forms. At [order 19](NINETEEN.md) the raw output array has four dependencies over the radical field even on this formal space. The [first coordinate face](APEX19.md) closes the full gap at start 31. See [the interior computation](INTERIOR19.md), [a second upper bound](RAW19.md) and [the exact all-five rational ranks](FIVE19.md) for what happens if each terminal exponent is required to be at least five.
 
@@ -69,7 +70,7 @@ At [order 20](RANKS20.md) the array has 35 intrinsic dependencies. The [pair sum
 
 At [order 21](TWENTYONE.md) a first exponent of three suffices together with the [two types of boundary strips](STRIPS21.md). A dual reduction leaves 8,848 equations on 7,105 parameters and proves surjectivity on 112,700 outputs in each configuration. At start 28 the rational defect is between 1,372 and 2,401.
 
-The [alternating pattern](PATTERN.md) $a_*(k)=68-2k+(k\bmod 2)$ is exact for orders 12–21. The upper bound on the latest sufficient start extends through order 25. At order 26 the argument gives only $a\le17$ and the pattern would require $a\le16$. The [next boundary calculations](NEXTEDGES.md) give a sufficient criterion with hypotheses on the rest of the image. At order 22 we prove that start 24 gains at least 343 rational dimensions over start 25. Full rank at start 24 remains open.
+The [alternating pattern](PATTERN.md) $a_*(k)=68-2k+(k\bmod 2)$ is exact for orders 12–22. The upper bound on the latest sufficient start extends through order 25. At order 26 the argument gives only $a\le17$ and the pattern would require $a\le16$. The [next boundary calculations](NEXTEDGES.md) give a sufficient criterion with hypotheses on the rest of the image. At [order 22](TWENTYTWO.md) the [new face](TRIPLE22.md) supplies 179,046 outputs over the passive field. The [pair strips](STRIPS22.md) raise the projection rank from 7,680 through 7,693 to 7,694 over the radical field. Start 24 gains at least 343 rational dimensions over start 25.
 
 For the new certificates, run the following in a fresh PowerShell 7 process with Node.js 24 available.
 
@@ -105,6 +106,12 @@ pwsh -NoProfile -File .\VerifyFuture.ps1 -Threads 3
 node .\pattern.mjs
 pwsh -NoProfile -File .\VerifyEdges.ps1 -Threads 3
 node .\nextedges.mjs
+pwsh -NoProfile -File .\VerifyTriple22.ps1 -Sign 1 -Passive 2 -Threads 3
+pwsh -NoProfile -File .\VerifyTriple22.ps1 -Sign -1 -Passive 2 -Threads 3
+node .\strip-supports22.mjs
+node .\strips22.mjs
+node .\core22.mjs
+pwsh -NoProfile -File .\VerifyCore22.ps1
 ~~~
 
 Separate AI agents checked the order-twelve and order-thirteen arguments, including the additional boundary calculation, and reviewed the extension through sixteen. Further AI reviews checked the coordinate faces, the composition of the order-eighteen certificates, the upper bounds at order nineteen and the additional exterior relations in the first-face calculation without independently rerunning all the large calculations. At order twenty, AI reviews checked the phase transformations, linear elimination, support restrictions, raw upper bounds and combination of pair contributions. They did not independently repeat all six large rank calculations. Separate AI checks of order 21 and the order-22 gain covered the proofs, the passage to rational inputs and independent counts of the matrix sizes. These reviews did not repeat the large eliminations. The new results remain research drafts without human or proof-assistant verification.
