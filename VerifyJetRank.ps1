@@ -2,7 +2,7 @@
 param(
     [ValidateSet('Both','Product','Balanced')][string]$Case='Both',
     [ValidateRange(1,16)][int]$Threads=7,
-    [ValidateSet('Quotient','Full','Twelve','Dual','Ceilings','Relaxed','Boundary')][string]$Stage='Quotient',
+    [ValidateSet('Quotient','Full','Twelve','Dual','Ceilings','Relaxed','Nineteen','Boundary')][string]$Stage='Quotient',
     [string]$SaveDual='',
     [string]$ReadDual=''
 )
@@ -28,6 +28,7 @@ foreach ($sign in 1,-1) {
     if ($Stage -eq 'Twelve') { [Ninth]::Higher($basis,$sign) }
     elseif ($Stage -eq 'Boundary') { [Ninth]::CheckBoundary($sign,$Threads) }
     elseif ($Stage -eq 'Relaxed') { [Ninth]::CheckRelax($sign,12,18) }
+    elseif ($Stage -eq 'Nineteen') { [Ninth]::CheckRelax($sign,19,19) }
     elseif ($Stage -eq 'Ceilings') { [Ninth]::CheckPairs($sign,$Threads) }
     elseif ($Stage -eq 'Dual') { [Ninth]::CheckDual($basis,$sign,$Threads,$ReadDual) }
     elseif ($SaveDual) { [Ninth]::TestSplit($basis,$sign,$true,$Threads,$SaveDual) }

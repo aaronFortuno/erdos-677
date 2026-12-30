@@ -1,10 +1,10 @@
 # Shared primes of disjoint intervals
 
-**Partial results on [Erdős problem 677](https://erdosproblemaday.com/problem/677)** · 29 December 2026
+**Partial results on [Erdős problem 677](https://erdosproblemaday.com/problem/677)** · 30 December 2026
 
 Research project initiated by Aarón Fortuño. AI-assisted research draft for external review. The unrestricted conjecture remains open.
 
-[Rational obstruction at start 45](RATIONAL-45.md) · [Repairing five-drop families](REPAIRS.md) · [Coupled selectors and the order-twelve quotient](COUPLED.md) · [Full rational rank at order eleven](DUAL.md) · [Exact field ranks at order twelve](CUBIC.md) · [Starting layers through order eighteen](CEILINGS.md) · [Limit of the pair construction](PAIR-LIMIT.md) · [Order eleven within 58](JET-RANK.md) · [The common plane in all orders](FORMAL-JETS.md) · [Order twelve and pairs](TWELFTH.md) · [Exact layer ranks and the order-eleven quotient](LAYERS.md) · [Rational rank at order ten](TENTH-RANK.md) · [Field ranks at order eleven](ORDER-ELEVEN.md) · [The conic at order nine](NINTH.md) · [Three ranks at order ten](TENTH.md) · [Four ratios, shorter intervals](FOUR-AFFINE.md) · [Six chains and their limits](FOUR-CHAINS.md) · [First partial layer](FOUR-JETS.md) · [Eight by completing the fourth group](EIGHT.md) · [Nine in wider unions](ELEVEN.md) · [Seven disjoint triples](COVER.md) · [Shifted gcds](SHIFT.md) · [Three per short interval](POLYNOMIAL.md) · [Seventeen in wider intervals](KERNEL.md) · [Three progressions](PROGRESSIONS.md) · [Two chains](DIAGONAL.md) · [Three ratios](TRIPLES.md) · [Local counts](AFFINE.md) · [All lengths from seven](BANDS.md) · [Why a rational replacement fails](ANCHOR.md) · [Joint certificate](JOINT.md) · [Length seven](SEVEN.md) · [Rank verifier](seven.mjs) · [First proof](PROOF.md) · [Density theorem](DENSITY.md) · [Density checks](density.mjs) · [Run the checks](check.mjs) · [Sample output](sample.txt) · [Research log in Catalan](RESEARCH.md)
+[Alternating layers and verification guide](ALTERNATING.md) · [Order 21](TWENTYONE.md) · [Alternating starts](PATTERN.md) · [Boundary at orders 22–25](NEXTEDGES.md) · [Rational obstruction at start 45](RATIONAL-45.md) · [Repairing five-drop families](REPAIRS.md) · [Coupled selectors and the order-twelve quotient](COUPLED.md) · [Full rational rank at order eleven](DUAL.md) · [Exact field ranks at order twelve](CUBIC.md) · [Starting layers through order eighteen](CEILINGS.md) · [Limit of the pair construction](PAIR-LIMIT.md) · [Order eleven within 58](JET-RANK.md) · [The common plane in all orders](FORMAL-JETS.md) · [Order twelve and pairs](TWELFTH.md) · [Exact layer ranks and the order-eleven quotient](LAYERS.md) · [Rational rank at order ten](TENTH-RANK.md) · [Field ranks at order eleven](ORDER-ELEVEN.md) · [The conic at order nine](NINTH.md) · [Three ranks at order ten](TENTH.md) · [Four ratios, shorter intervals](FOUR-AFFINE.md) · [Six chains and their limits](FOUR-CHAINS.md) · [First partial layer](FOUR-JETS.md) · [Eight by completing the fourth group](EIGHT.md) · [Nine in wider unions](ELEVEN.md) · [Seven disjoint triples](COVER.md) · [Shifted gcds](SHIFT.md) · [Three per short interval](POLYNOMIAL.md) · [Seventeen in wider intervals](KERNEL.md) · [Three progressions](PROGRESSIONS.md) · [Two chains](DIAGONAL.md) · [Three ratios](TRIPLES.md) · [Local counts](AFFINE.md) · [All lengths from seven](BANDS.md) · [Why a rational replacement fails](ANCHOR.md) · [Joint certificate](JOINT.md) · [Length seven](SEVEN.md) · [Rank verifier](seven.mjs) · [First proof](PROOF.md) · [Density theorem](DENSITY.md) · [Density checks](density.mjs) · [Run the checks](check.mjs) · [Sample output](sample.txt) · [Research log in Catalan](RESEARCH.md)
 
 For a block of $k$ successive positive integers starting after $n$, write $M(n,k)$ for its least common multiple. Erdős asked if two disjoint blocks of the same length can have equal LCMs.
 
@@ -42,7 +42,74 @@ The earlier note limits all centres $h(L)$ together to three collisions for one 
 
 [At order eleven](ORDER-ELEVEN.md) the two examples have field ranks 555, 632, 710 and 720 as we admit monomials starting one layer earlier at each step. The [exact rational layer dimensions](LAYERS.md) are 136,178, 163,562, 220,563 and 286,258. The [rational lower bound](JET-RANK.md) for start 47 is 246,902 out of 246,960 in both cases. [Testing the missing directions](DUAL.md) proves **full rational rank 246,960 at start 46** for both examples. Two four-drop families suffice in addition to the earlier rows. Whether start 47 suffices over the rationals remains open.
 
-[The common plane](FORMAL-JETS.md) gives an exact formula for the formal quotient in every order. The first formal defect in that quotient occurs at order 19. [At order twelve](TWELFTH.md) the two examples require a start at 45 or earlier to span all 990 projected coordinates over the radical field. Layer 45 suffices for this field span. [A cubic](CUBIC.md) gives exact field ranks **982, 985, 990** at starts 47, 46, 45. [Over the rationals](RATIONAL-45.md), even the entire start-45 space misses **at least 189 dimensions**. Its rank lies between **248,115 and 339,381** out of 339,570. Rational surjectivity needs a start at 44 or earlier. Sufficiency there is open.
+[The common plane](FORMAL-JETS.md) gives an exact formula for the formal quotient in every order. The first formal defect in that quotient occurs at order 19. [At order twelve](TWELFTH.md) the two examples require a start at 45 or earlier to span all 990 projected coordinates over the radical field. Layer 45 suffices for this field span. [A cubic](CUBIC.md) gives exact field ranks **982, 985, 990** at starts 47, 46, 45. [Over the rationals](RATIONAL-45.md), even the entire start-45 space misses **at least 189 dimensions**. Its rank lies between **339,353 and 339,381** out of 339,570. [The full-rank construction](FULL-TWELVE.md) proves sufficiency at start 44 and an unprojected dimension of at least 392,686.
+
+[The order-twelve quotient](LAYER-44.md) was the first step at start 44. Its 1,372 projected coordinates are attainable, and the earlier construction gave at least 315,581 full projected coordinates. On the entire start-47 space the projection loses at most 14 dimensions out of 286,258. Run `node layer-44.mjs` and `pwsh -NoProfile -File ./VerifyInterior.ps1 -Threads 4` for those checks.
+
+### Rational interpolation for the two length-seven test configurations
+
+For $(5/4,5/2,6/5,15/4)$ and $(6,12,6/5,60)$ the latest sufficient starts are now exact through order twenty-one. A larger start allows fewer inputs. These are ranks of projected linear systems. The count of at most eight collisions in a single interval of width $N^{41/100}$ is unchanged.
+
+| Order | Start | Rational rank | Target | At the next larger start |
+|---:|---:|---:|---:|---:|
+| [12](FULL-TWELVE.md) | 44 | 339,570 | 339,570 | 339,353–339,381 |
+| [13](FULL-THIRTEEN.md) | 43 | 452,760 | 452,760 | [451,388](W44-THIRTEEN.md) |
+| [14](HIGHER.md) | 40 | 588,588 | 588,588 | 588,245 |
+| [15](HIGHER.md) | 39 | 749,112 | 749,112 | at most 747,740 |
+| [16](HIGHER.md) | 36 | 936,390 | 936,390 | at most 936,047 |
+| [17](FACES.md) | 35 | 1,152,480 | 1,152,480 | at most 1,151,108 |
+| [18](Tangent18.md) | 32 | 1,399,440 | 1,399,440 | 1,399,097 |
+| [19](APEX19.md) | 31 | 1,677,956 | 1,677,956 | 1,654,289–1,676,584 |
+| [20](RANKS20.md) | 28 | 1,982,197 | 1,982,197 | 1,981,854 |
+| [21](TWENTYONE.md) | 27 | 2,304,960 | 2,304,960 | 2,302,559–2,303,588 |
+
+The [three coordinate faces](FACES.md) give the final 3,430 dimensions at both orders 17 and 18. The target is the rank on unrestricted degree-50 forms. At [order 19](NINETEEN.md) the raw output array has four dependencies over the radical field even on this formal space. The [first coordinate face](APEX19.md) closes the full gap at start 31. See [the interior computation](INTERIOR19.md), [a second upper bound](RAW19.md) and [the exact all-five rational ranks](FIVE19.md) for what happens if each terminal exponent is required to be at least five.
+
+At [order 20](RANKS20.md) the array has 35 intrinsic dependencies. The [pair sums of 41](PAIRS41.md) and the [three additional faces](SHELL20.md) fill the formal image at start 28. The [triple calculation](TRIPLE20.md) uses 4,357 free parameters and 6,335 equations in each of six tests. Start 29 falls short by exactly 343 rational dimensions and start 30 by 1,372. At start 31 the remaining uncertainty is at most 686. The [restricted images](ASYMMETRY20.md) also exhibit a rational codimension of 147 inside one field span. The next-start obstructions use [pair ceilings](CEILINGS.md) and the ranks on transverse jets in [NINETEEN.md](NINETEEN.md) and [TWENTY.md](TWENTY.md).
+
+At [order 21](TWENTYONE.md) a first exponent of three suffices together with the [two types of boundary strips](STRIPS21.md). A dual reduction leaves 8,848 equations on 7,105 parameters and proves surjectivity on 112,700 outputs in each configuration. At start 28 the rational defect is between 1,372 and 2,401.
+
+The [alternating pattern](PATTERN.md) $a_*(k)=68-2k+(k\bmod 2)$ is exact for orders 12–21. The upper bound on the latest sufficient start extends through order 25. At order 26 the argument gives only $a\le17$ and the pattern would require $a\le16$. The [next boundary calculations](NEXTEDGES.md) give a sufficient criterion with hypotheses on the rest of the image. At order 22 we prove that start 24 gains at least 343 rational dimensions over start 25. Full rank at start 24 remains open.
+
+For the new certificates, run the following in a fresh PowerShell 7 process with Node.js 24 available.
+
+~~~powershell
+pwsh -NoProfile -File .\VerifyBox.ps1
+node .\box-crosscheck.mjs
+node .\order13.mjs
+node .\W44.mjs
+pwsh -NoProfile -File .\VerifyBox.ps1 -Triple16
+node .\higher.mjs
+node .\higher.mjs --second
+pwsh -NoProfile -File .\VerifyFaces.ps1
+pwsh -NoProfile -File .\VerifyFaces.ps1 -Second
+node .\Tangent18.mjs
+node .\Tangent18.mjs --second
+node .\Tangent18.mjs --projection
+pwsh -NoProfile -File .\VerifyFaces18.ps1
+pwsh -NoProfile -File .\VerifyJetRank.ps1 -Stage Ceilings -Threads 2
+pwsh -NoProfile -File .\VerifyJetRank.ps1 -Stage Nineteen -Threads 2
+pwsh -NoProfile -File .\VerifyFaces18.ps1 -Order19
+pwsh -NoProfile -File .\VerifyApex.ps1
+pwsh -NoProfile -File .\VerifyApex.ps1 -PairsOnly
+node .\Five19.mjs
+node .\wide20.mjs
+pwsh -NoProfile -File .\VerifyWide.ps1
+# See RANKS20.md for the other order-20 tests.
+node .\supports21.mjs
+pwsh -NoProfile -File .\VerifyTriple21.ps1 -Threads 4
+node .\strips21.mjs
+node .\strips21.mjs --second
+pwsh -NoProfile -File .\VerifyOrder21.ps1
+pwsh -NoProfile -File .\VerifyFuture.ps1 -Threads 3
+node .\pattern.mjs
+pwsh -NoProfile -File .\VerifyEdges.ps1 -Threads 3
+node .\nextedges.mjs
+~~~
+
+Separate AI agents checked the order-twelve and order-thirteen arguments, including the additional boundary calculation, and reviewed the extension through sixteen. Further AI reviews checked the coordinate faces, the composition of the order-eighteen certificates, the upper bounds at order nineteen and the additional exterior relations in the first-face calculation without independently rerunning all the large calculations. At order twenty, AI reviews checked the phase transformations, linear elimination, support restrictions, raw upper bounds and combination of pair contributions. They did not independently repeat all six large rank calculations. Separate AI checks of order 21 and the order-22 gain covered the proofs, the passage to rational inputs and independent counts of the matrix sizes. These reviews did not repeat the large eliminations. The new results remain research drafts without human or proof-assistant verification.
+
+### Earlier partial constructions
 
 [Even all full pair selectors](PAIR-LIMIT.md) together with the entire space from start 47 leave a codimension of at least **20,090** in the rational target at order twelve. [Coupling the passive variables](COUPLED.md) gives at least **307,027** dimensions from start 46 and **325,318** from start 45 before projection, for both examples. [Adding independent starts at 49](REPAIRS.md) raises the start-45 lower bound to **328,552**. [After projection](COUPLED.md#6-testing-the-six-full-families-in-the-quotient), six families supply at least **1,155** dimensions in a 1,372-dimensional quotient. The entire start-45 space supplies at most **1,183** in this quotient. All 96 separately constrained families together with the whole start-46 space still miss **at least 49** rational dimensions. [Further necessary starting layers](CEILINGS.md) for orders 13 through 18 are 43, 40, 39, 36, 35, 32 or earlier, respectively.
 

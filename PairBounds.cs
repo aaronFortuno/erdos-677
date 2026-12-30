@@ -1,5 +1,5 @@
 // Simultaneous two-variable prefix tests, including earlier starts.
-// Uses the same original power series as DualPairs.cs, now to order 17.
+// Uses the same original power series as DualPairs.cs, now to order 22.
 public static partial class Ninth {
     sealed partial class Sparse {
     // Compare the full pair computation at h=0 with pair-lift.mjs.
@@ -52,14 +52,14 @@ public static partial class Ninth {
         Check(Pow(Omega,7)==1&&Omega!=1,"Root of unity");
         int last=Mod((long)roots[0]*roots[1]*(sg==1?roots[2]:Inv(roots[2])));
         int[] s={1,1,sg,-1};
-        var C=roots.Append(last).Select(z=>Branches(z,17)).ToArray();
+        var C=roots.Append(last).Select(z=>Branches(z,22)).ToArray();
         for(int i=0;i<3;i++)for(int j=i+1;j<4;j++){
-            int cap=Deg(i)/2+Deg(j)/2,lo=cap-10,end=cap+8;
+            int cap=Deg(i)/2+Deg(j)/2,lo=19,end=42;
             int width=cap-lo+1;
             int Key(int l){int r=l-lo;return 7*(r*width+r*(r-1)/2);}
             var rows=new double[Key(end)][];
             int inputs=0;
-            var bounds=Enumerable.Repeat(50,19).ToArray();
+            var bounds=Enumerable.Repeat(50,23).ToArray();
             for(int l=cap;l>=lo;l--){
                 for(int a=l-Deg(j)/2;a<=Deg(i)/2;a++){
                     int b=l-a;
@@ -75,10 +75,10 @@ public static partial class Ninth {
                 }
                 if(RankOf(rows)!=inputs)continue;
                 int lastPivot=Array.FindLastIndex(rows,r=>r!=null);
-                for(int n=4;n<=18&&l+n<=end;n++)if(lastPivot<Key(l+n))
+                for(int n=4;n<=22&&l+n<=end;n++)if(lastPivot<Key(l+n))
                     bounds[n]=Math.Min(bounds[n],l+n-1);
             }
-            for(int n=4;n<=18;n++){
+            for(int n=4;n<=22;n++){
                 int required=i==0?29+(n+1)/2:(n==5?33:30+n/2);
                 Check(bounds[n]<=required,"Two-index ceiling");
             }

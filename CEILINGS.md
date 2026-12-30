@@ -14,11 +14,11 @@ For either ordered quadruple in [TWELFTH.md](TWELFTH.md), let $J_k=B_{k-4}D^4$. 
 | 17 | 3,360 | 36 | 4 | $a\le35$ |
 | 18 | 4,080 | 33 | 1 | $a\le32$ |
 
-The first row uses the sharper [two-coefficient argument](CUBIC.md), which gives the exact field rank and, together with the lower bound at 45, the precise cutoff. No sufficiency for orders 13–18 is claimed. A defect of $b$ over $K$ gives rational codimension at least $343b$ in the full rational target.
+The first row uses the sharper [two-coefficient argument](CUBIC.md), which gives the exact field rank and, together with the lower bound at 45, the precise cutoff. The matching sufficiency results for orders 13–18 are collected in [README.md](README.md). [NINETEEN.md](NINETEEN.md) treats the first order with a formal defect. A defect of $b$ over $K$ gives rational codimension at least $343b$ in the full rational target.
 
 ## 1. Testing the sums of two exponents
 
-Write $n=50-a$. For $4\le n\le18$ the pair ceilings used here are
+Write $n=50-a$. For $4\le n\le22$ the pair ceilings used here are
 $$
  A_n=29+\lceil n/2\rceil,\qquad
  B_n=\begin{cases}33&n=5,\\30+\lfloor n/2\rfloor&n\ne5.\end{cases}
@@ -29,9 +29,9 @@ To prove this fix the two passive exponents and suppose the active sum $E$ is at
 
 [PairBounds.cs](PairBounds.cs) verifies these finite injectivity statements. Specialize at $p=72661$ and use the least roots and $\omega=18372$ of [JET-RANK.md](JET-RANK.md). With $s=(1,1,\epsilon,-1)$ use roots $\rho_i\omega^h,\rho_j\omega^{-s_i s_j h}$ for $0\le h<7$, where $\rho_4=\rho_1\rho_2\rho_3^\epsilon$. This is a reduction of the seven compatible choices at the principal passive values, as in [TWELFTH.md](TWELFTH.md). A full column rank lifts since the series denominators are units there.
 
-Specifically, include starts $l=b,b-1,\ldots,b-10$, with exponents $u+v=l$ in the two variables. For each of the allowed powers $e,f$ of $Y_i,Y_j$, the coefficients at $(u+r,v+t)$ and evaluation $h$ are the products of the two order-$r,t$ coefficients of $(Y_i/X_i)^e,(Y_j/X_j)^f$. Use the original branch recurrence through degree 17. Sort outputs by total degree, first exponent, then evaluation. Keep degrees below $b+8$. At output degree $m$ the possible first exponents are contained in the interval from $b-10-\lfloor d_j/2\rfloor$ to $\lfloor d_i/2\rfloor+m-(b-10)$. This gives the offsets in the verifier.
+Specifically, include starts $l=b,b-1,\ldots,19$, with exponents $u+v=l$ in the two variables. For each of the allowed powers $e,f$ of $Y_i,Y_j$, the coefficients at $(u+r,v+t)$ and evaluation $h$ are the products of the two order-$r,t$ coefficients of $(Y_i/X_i)^e,(Y_j/X_j)^f$. Use the original branch recurrence through degree 22. Sort outputs by total degree, first exponent, then evaluation. Keep degrees below 42. At output degree $m$ the possible first exponents are contained in the interval from $19-\lfloor d_j/2\rfloor$ to $\lfloor d_i/2\rfloor+m-19$. This gives the offsets in the verifier.
 
-Insert each input as a row. At each completed group of starts check whether every row so far is independent and all pivots precede the specified output cutoff. Such a check gives full rank on the truncated outputs by triangularity. A certificate with an even smaller ceiling at the same $n$ implies the stated one by restricting columns of inputs and retaining additional outputs. The two types of lists have 1,816 and 1,642 inputs respectively. There are at most 2,457 outputs. All elimination entries before reduction are bounded by $p+2457p^2<2^{53}$ since each pivot contributes at most once to a row. The series recurrence uses signed 64-bit integers, with every power reduced and at most four products of size at most $49p^2$ in its defining equation.
+Insert each input as a row. At each completed group of starts check whether every row so far is independent and all pivots precede the specified output cutoff. Such a check gives full rank on the truncated outputs by triangularity. A certificate with an even smaller ceiling at the same $n$ implies the stated one by restricting columns of inputs and retaining additional outputs. The two types of lists have 2,747 and 3,049 inputs respectively. There are at most 4,025 outputs. All elimination entries before reduction are bounded by $p+4025p^2<2^{53}$ since each pivot contributes at most once to a row. The series recurrence uses signed 64-bit integers, with every power reduced and at most four products of size at most $49p^2$ in its defining equation.
 
 ## 2. A plane restriction
 
@@ -49,7 +49,7 @@ Write $m=k-3$ for the required multiplicity. On the plane we seek $3m(m+1)$ jet 
 $$
  v(d,c,h)-v(d-3,c-1,h)+3m(m-1).
 $$
-Direct counting for the fifteen values of $n$ gives
+Direct counting for $4\le n\le18$ gives
 $$
  v(d,c,h)-v(d-3,c-1,h)=3(A_n+B_n)-138 .
 $$
